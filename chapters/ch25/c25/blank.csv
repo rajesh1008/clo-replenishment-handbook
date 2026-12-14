@@ -1,0 +1,13 @@
+scenario_id,structure_id,bank,jurisdiction,trustee_oc_ratio,trustee_ic_ratio,retained_economic_usd,off_tranche_absent_usd,pre_rwa_usd,recognized_rwa_usd,recognized_rwa_relief_usd,reporting_rwa,reporting_ccy,capital_status
+S01_TRAD_PROVEN,,,,,,,,,,,,,
+S02_TRAD_NO_TRUE_SALE,,,,,,,,,,,,,
+S03_TRAD_NO_SRT_QUANT,,,,,,,,,,,,,
+S04_TRAD_IMPLICIT_SUPPORT,,,,,,,,,,,,,
+S05_TRAD_INDIA_MRR_FAIL,,,,,,,,,,,,,
+S06_SRT_PROVEN_CLN,,,,,,,,,,,,,
+S07_SRT_UNFUNDED_GUAR_50RW,,,,,,,,,,,,,
+S08_SRT_NO_SRT_QUANT,,,,,,,,,,,,,
+S09_SRT_IMPLICIT_OR_CRM_FAIL,,,,,,,,,,,,,
+S10_INV_DD_PROVEN_ERBA,,,,,,,,,,,,,
+S11_INV_SEC_SA_FALLBACK,,,,,,,,,,,,,
+S12_INV_DD_FAILED_1250,,,,,,,,,,,,,

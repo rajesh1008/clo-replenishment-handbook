@@ -1,0 +1,901 @@
+{
+  "paid-A": {
+    "c": 100000000,
+    "trace": {
+      "Loans": {
+        "face": 94000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 94000000,
+        "cut": 0
+      },
+      "Principal": {
+        "face": 6000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 6000000,
+        "cut": 0
+      }
+    },
+    "report": {
+      "S": {
+        "covered": 80000000,
+        "threshold_pct": 120,
+        "ratio": "5/4",
+        "margin_cents": 400000000,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 90000000,
+        "threshold_pct": 110,
+        "ratio": "10/9",
+        "margin_cents": 100000000,
+        "status": "pass"
+      }
+    }
+  },
+  "held-A": {
+    "c": 96000000,
+    "trace": {
+      "Loans": {
+        "face": 90000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 90000000,
+        "cut": 0
+      },
+      "Principal": {
+        "face": 10000000,
+        "restricted": 4000000,
+        "standalone": {},
+        "used": [],
+        "counted": 6000000,
+        "cut": 4000000
+      }
+    },
+    "report": {
+      "S": {
+        "covered": 80000000,
+        "threshold_pct": 120,
+        "ratio": "6/5",
+        "margin_cents": 0,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 90000000,
+        "threshold_pct": 110,
+        "ratio": "16/15",
+        "margin_cents": -300000000,
+        "status": "fail"
+      }
+    }
+  },
+  "before-A": {
+    "c": 105000000,
+    "trace": {
+      "Other": {
+        "face": 89000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 89000000,
+        "cut": 0
+      },
+      "Tile": {
+        "face": 12000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 12000000,
+        "cut": 0
+      },
+      "Principal": {
+        "face": 4000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 4000000,
+        "cut": 0
+      }
+    },
+    "report": {
+      "S": {
+        "covered": 80000000,
+        "threshold_pct": 120,
+        "ratio": "21/16",
+        "margin_cents": 900000000,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 90000000,
+        "threshold_pct": 110,
+        "ratio": "7/6",
+        "margin_cents": 600000000,
+        "status": "pass"
+      }
+    },
+    "full": {
+      "order": "F11",
+      "opening": {
+        "S": {
+          "covered": 80000000,
+          "threshold_pct": 120,
+          "ratio": "21/16",
+          "margin_cents": 900000000,
+          "status": "pass"
+        },
+        "M": {
+          "covered": 90000000,
+          "threshold_pct": 110,
+          "ratio": "7/6",
+          "margin_cents": 600000000,
+          "status": "pass"
+        }
+      },
+      "decision": {
+        "payment": 0,
+        "equity": 3000000,
+        "held": 0
+      },
+      "journal": [
+        [
+          "expenses",
+          100000,
+          4500000
+        ],
+        [
+          "S interest",
+          1200000,
+          3300000
+        ],
+        [
+          "M interest",
+          300000,
+          3000000
+        ],
+        [
+          "S principal",
+          0,
+          3000000
+        ],
+        [
+          "equity",
+          3000000,
+          0
+        ]
+      ],
+      "closing": {
+        "S": {
+          "covered": 80000000,
+          "threshold_pct": 120,
+          "ratio": "21/16",
+          "margin_cents": 900000000,
+          "status": "pass"
+        },
+        "M": {
+          "covered": 90000000,
+          "threshold_pct": 110,
+          "ratio": "7/6",
+          "margin_cents": 600000000,
+          "status": "pass"
+        }
+      },
+      "senior_after": 80000000
+    }
+  },
+  "after-A": {
+    "c": 97000000,
+    "trace": {
+      "Other": {
+        "face": 89000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 89000000,
+        "cut": 0
+      },
+      "Tile": {
+        "face": 12000000,
+        "restricted": 0,
+        "standalone": {
+          "default": 4000000
+        },
+        "used": [
+          "default"
+        ],
+        "counted": 4000000,
+        "cut": 8000000
+      },
+      "Principal": {
+        "face": 4000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 4000000,
+        "cut": 0
+      }
+    },
+    "report": {
+      "S": {
+        "covered": 80000000,
+        "threshold_pct": 120,
+        "ratio": "97/80",
+        "margin_cents": 100000000,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 90000000,
+        "threshold_pct": 110,
+        "ratio": "97/90",
+        "margin_cents": -200000000,
+        "status": "fail"
+      }
+    },
+    "full": {
+      "order": "F11",
+      "opening": {
+        "S": {
+          "covered": 80000000,
+          "threshold_pct": 120,
+          "ratio": "97/80",
+          "margin_cents": 100000000,
+          "status": "pass"
+        },
+        "M": {
+          "covered": 90000000,
+          "threshold_pct": 110,
+          "ratio": "97/90",
+          "margin_cents": -200000000,
+          "status": "fail"
+        }
+      },
+      "decision": {
+        "payment": 3000000,
+        "equity": 0,
+        "held": 0
+      },
+      "journal": [
+        [
+          "expenses",
+          100000,
+          4500000
+        ],
+        [
+          "S interest",
+          1200000,
+          3300000
+        ],
+        [
+          "M interest",
+          300000,
+          3000000
+        ],
+        [
+          "S principal",
+          3000000,
+          0
+        ],
+        [
+          "equity",
+          0,
+          0
+        ]
+      ],
+      "closing": {
+        "S": {
+          "covered": 77000000,
+          "threshold_pct": 120,
+          "ratio": "97/77",
+          "margin_cents": 460000000,
+          "status": "pass"
+        },
+        "M": {
+          "covered": 87000000,
+          "threshold_pct": 110,
+          "ratio": "97/87",
+          "margin_cents": 130000000,
+          "status": "pass"
+        }
+      },
+      "senior_after": 77000000
+    }
+  },
+  "loom-A": {
+    "c": 99000000,
+    "trace": {
+      "Other": {
+        "face": 89000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 89000000,
+        "cut": 0
+      },
+      "Loom": {
+        "face": 10000000,
+        "restricted": 0,
+        "standalone": {
+          "default": 6000000,
+          "discount": 7000000
+        },
+        "used": [
+          "default"
+        ],
+        "counted": 6000000,
+        "cut": 4000000
+      },
+      "Principal": {
+        "face": 4000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 4000000,
+        "cut": 0
+      }
+    },
+    "report": {
+      "S": {
+        "covered": 80000000,
+        "threshold_pct": 120,
+        "ratio": "99/80",
+        "margin_cents": 300000000,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 90000000,
+        "threshold_pct": 110,
+        "ratio": "11/10",
+        "margin_cents": 0,
+        "status": "pass"
+      }
+    },
+    "full": {
+      "order": "F11",
+      "opening": {
+        "S": {
+          "covered": 80000000,
+          "threshold_pct": 120,
+          "ratio": "99/80",
+          "margin_cents": 300000000,
+          "status": "pass"
+        },
+        "M": {
+          "covered": 90000000,
+          "threshold_pct": 110,
+          "ratio": "11/10",
+          "margin_cents": 0,
+          "status": "pass"
+        }
+      },
+      "decision": {
+        "payment": 0,
+        "equity": 3000000,
+        "held": 0
+      },
+      "journal": [
+        [
+          "expenses",
+          100000,
+          4500000
+        ],
+        [
+          "S interest",
+          1200000,
+          3300000
+        ],
+        [
+          "M interest",
+          300000,
+          3000000
+        ],
+        [
+          "S principal",
+          0,
+          3000000
+        ],
+        [
+          "equity",
+          3000000,
+          0
+        ]
+      ],
+      "closing": {
+        "S": {
+          "covered": 80000000,
+          "threshold_pct": 120,
+          "ratio": "99/80",
+          "margin_cents": 300000000,
+          "status": "pass"
+        },
+        "M": {
+          "covered": 90000000,
+          "threshold_pct": 110,
+          "ratio": "11/10",
+          "margin_cents": 0,
+          "status": "pass"
+        }
+      },
+      "senior_after": 80000000
+    }
+  },
+  "loom-B": {
+    "c": 96000000,
+    "trace": {
+      "Other": {
+        "face": 89000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 89000000,
+        "cut": 0
+      },
+      "Loom": {
+        "face": 10000000,
+        "restricted": 0,
+        "standalone": {
+          "default": 6000000,
+          "discount": 7000000
+        },
+        "used": [
+          "default",
+          "discount"
+        ],
+        "counted": 3000000,
+        "cut": 7000000
+      },
+      "Principal": {
+        "face": 4000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 4000000,
+        "cut": 0
+      }
+    },
+    "report": {
+      "S": {
+        "covered": 80000000,
+        "threshold_pct": 120,
+        "ratio": "6/5",
+        "margin_cents": 0,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 90000000,
+        "threshold_pct": 110,
+        "ratio": "16/15",
+        "margin_cents": -300000000,
+        "status": "fail"
+      }
+    },
+    "full": {
+      "order": "F11",
+      "opening": {
+        "S": {
+          "covered": 80000000,
+          "threshold_pct": 120,
+          "ratio": "6/5",
+          "margin_cents": 0,
+          "status": "pass"
+        },
+        "M": {
+          "covered": 90000000,
+          "threshold_pct": 110,
+          "ratio": "16/15",
+          "margin_cents": -300000000,
+          "status": "fail"
+        }
+      },
+      "decision": {
+        "payment": 3000000,
+        "equity": 0,
+        "held": 0
+      },
+      "journal": [
+        [
+          "expenses",
+          100000,
+          4500000
+        ],
+        [
+          "S interest",
+          1200000,
+          3300000
+        ],
+        [
+          "M interest",
+          300000,
+          3000000
+        ],
+        [
+          "S principal",
+          3000000,
+          0
+        ],
+        [
+          "equity",
+          0,
+          0
+        ]
+      ],
+      "closing": {
+        "S": {
+          "covered": 77000000,
+          "threshold_pct": 120,
+          "ratio": "96/77",
+          "margin_cents": 360000000,
+          "status": "pass"
+        },
+        "M": {
+          "covered": 87000000,
+          "threshold_pct": 110,
+          "ratio": "32/29",
+          "margin_cents": 30000000,
+          "status": "pass"
+        }
+      },
+      "senior_after": 77000000
+    }
+  },
+  "second-A": {
+    "c": 89000000,
+    "trace": {
+      "Other": {
+        "face": 80000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 80000000,
+        "cut": 0
+      },
+      "Twelve": {
+        "face": 12000000,
+        "restricted": 0,
+        "standalone": {
+          "default": 8000000,
+          "discount": 5000000
+        },
+        "used": [
+          "discount"
+        ],
+        "counted": 5000000,
+        "cut": 7000000
+      },
+      "Principal": {
+        "face": 4000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 4000000,
+        "cut": 0
+      }
+    },
+    "report": {
+      "S": {
+        "covered": 70000000,
+        "threshold_pct": 120,
+        "ratio": "89/70",
+        "margin_cents": 500000000,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 80000000,
+        "threshold_pct": 110,
+        "ratio": "89/80",
+        "margin_cents": 100000000,
+        "status": "pass"
+      }
+    }
+  },
+  "second-B": {
+    "c": 85000000,
+    "trace": {
+      "Other": {
+        "face": 80000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 80000000,
+        "cut": 0
+      },
+      "Twelve": {
+        "face": 12000000,
+        "restricted": 0,
+        "standalone": {
+          "default": 8000000,
+          "discount": 5000000
+        },
+        "used": [
+          "default",
+          "discount"
+        ],
+        "counted": 1000000,
+        "cut": 11000000
+      },
+      "Principal": {
+        "face": 4000000,
+        "restricted": 0,
+        "standalone": {},
+        "used": [],
+        "counted": 4000000,
+        "cut": 0
+      }
+    },
+    "report": {
+      "S": {
+        "covered": 70000000,
+        "threshold_pct": 120,
+        "ratio": "17/14",
+        "margin_cents": 100000000,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 80000000,
+        "threshold_pct": 110,
+        "ratio": "17/16",
+        "margin_cents": -300000000,
+        "status": "fail"
+      }
+    }
+  },
+  "cure-3000000-1": {
+    "order": "C11",
+    "opening": {
+      "S": {
+        "covered": 80000000,
+        "threshold_pct": 120,
+        "ratio": "97/80",
+        "margin_cents": 100000000,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 90000000,
+        "threshold_pct": 110,
+        "ratio": "97/90",
+        "margin_cents": -200000000,
+        "status": "fail"
+      }
+    },
+    "decision": {
+      "payment": 1818182,
+      "held": 0,
+      "equity": 1181818,
+      "remaining_failures": [],
+      "previous": {
+        "S": {
+          "covered": 78181819,
+          "threshold_pct": 120,
+          "ratio": "97000000/78181819",
+          "margin_cents": 318181720,
+          "status": "pass"
+        },
+        "M": {
+          "covered": 88181819,
+          "threshold_pct": 110,
+          "ratio": "97000000/88181819",
+          "margin_cents": -90,
+          "status": "fail"
+        }
+      }
+    },
+    "journal": [
+      [
+        "expenses",
+        100000,
+        4500000
+      ],
+      [
+        "S interest",
+        1200000,
+        3300000
+      ],
+      [
+        "M interest",
+        300000,
+        3000000
+      ],
+      [
+        "S principal",
+        1818182,
+        1181818
+      ],
+      [
+        "equity",
+        1181818,
+        0
+      ]
+    ],
+    "closing": {
+      "S": {
+        "covered": 78181818,
+        "threshold_pct": 120,
+        "ratio": "48500000/39090909",
+        "margin_cents": 318181840,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 88181818,
+        "threshold_pct": 110,
+        "ratio": "48500000/44090909",
+        "margin_cents": 20,
+        "status": "pass"
+      }
+    },
+    "senior_after": 78181818
+  },
+  "cure-3000000-100000": {
+    "order": "C11",
+    "opening": {
+      "S": {
+        "covered": 80000000,
+        "threshold_pct": 120,
+        "ratio": "97/80",
+        "margin_cents": 100000000,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 90000000,
+        "threshold_pct": 110,
+        "ratio": "97/90",
+        "margin_cents": -200000000,
+        "status": "fail"
+      }
+    },
+    "decision": {
+      "payment": 1900000,
+      "held": 0,
+      "equity": 1100000,
+      "remaining_failures": [],
+      "previous": {
+        "S": {
+          "covered": 78200000,
+          "threshold_pct": 120,
+          "ratio": "485/391",
+          "margin_cents": 316000000,
+          "status": "pass"
+        },
+        "M": {
+          "covered": 88200000,
+          "threshold_pct": 110,
+          "ratio": "485/441",
+          "margin_cents": -2000000,
+          "status": "fail"
+        }
+      }
+    },
+    "journal": [
+      [
+        "expenses",
+        100000,
+        4500000
+      ],
+      [
+        "S interest",
+        1200000,
+        3300000
+      ],
+      [
+        "M interest",
+        300000,
+        3000000
+      ],
+      [
+        "S principal",
+        1900000,
+        1100000
+      ],
+      [
+        "equity",
+        1100000,
+        0
+      ]
+    ],
+    "closing": {
+      "S": {
+        "covered": 78100000,
+        "threshold_pct": 120,
+        "ratio": "970/781",
+        "margin_cents": 328000000,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 88100000,
+        "threshold_pct": 110,
+        "ratio": "970/881",
+        "margin_cents": 9000000,
+        "status": "pass"
+      }
+    },
+    "senior_after": 78100000
+  },
+  "cure-1850000-100000": {
+    "order": "C11",
+    "opening": {
+      "S": {
+        "covered": 80000000,
+        "threshold_pct": 120,
+        "ratio": "97/80",
+        "margin_cents": 100000000,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 90000000,
+        "threshold_pct": 110,
+        "ratio": "97/90",
+        "margin_cents": -200000000,
+        "status": "fail"
+      }
+    },
+    "decision": {
+      "payment": 1800000,
+      "held": 50000,
+      "equity": 0,
+      "remaining_failures": [
+        "M"
+      ],
+      "previous": {
+        "S": {
+          "covered": 78300000,
+          "threshold_pct": 120,
+          "ratio": "970/783",
+          "margin_cents": 304000000,
+          "status": "pass"
+        },
+        "M": {
+          "covered": 88300000,
+          "threshold_pct": 110,
+          "ratio": "970/883",
+          "margin_cents": -13000000,
+          "status": "fail"
+        }
+      }
+    },
+    "journal": [
+      [
+        "expenses",
+        100000,
+        3350000
+      ],
+      [
+        "S interest",
+        1200000,
+        2150000
+      ],
+      [
+        "M interest",
+        300000,
+        1850000
+      ],
+      [
+        "S principal",
+        1800000,
+        50000
+      ],
+      [
+        "equity",
+        0,
+        50000
+      ]
+    ],
+    "closing": {
+      "S": {
+        "covered": 78200000,
+        "threshold_pct": 120,
+        "ratio": "485/391",
+        "margin_cents": 316000000,
+        "status": "pass"
+      },
+      "M": {
+        "covered": 88200000,
+        "threshold_pct": 110,
+        "ratio": "485/441",
+        "margin_cents": -2000000,
+        "status": "fail"
+      }
+    },
+    "senior_after": 78200000
+  }
+}

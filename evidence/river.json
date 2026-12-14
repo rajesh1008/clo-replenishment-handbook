@@ -1,0 +1,11 @@
+{
+  "unit": "USD",
+  "principal_outstanding": 4500000,
+  "gross_coupon": 23250.0,
+  "principal_receipt": 900000.0,
+  "interest_receipt": 13950.0,
+  "unexplained_claim": 0.0,
+  "free": 660000.0,
+  "gap": 15000.0,
+  "state": "SHORT"
+}

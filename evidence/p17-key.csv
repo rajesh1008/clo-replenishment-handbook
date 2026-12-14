@@ -1,0 +1,8 @@
+scenario,t0_cash,t3_cash,t7_cash,t0_health_pct,t3_health_pct,t7_health_pct,t7_par_oc_pct,t7_cost_oc_pct,eligibility_status,t3_status,t7_status,overall_decision,binding_constraints
+P17_ATOMIC_MISMATCH,3000000,-6600000,1280000,20.00%,30.00%,22.00%,111.42%,110.98%,pass,fail,pass,FAIL,interim_cash_deficit;healthcare_concentration
+P17_ATOMIC_ALIGNED,3000000,3000000,1280000,20.00%,20.00%,22.00%,111.42%,110.98%,pass,pass,pass,PASS,
+P17_SALE_FIRST,3000000,10880000,1280000,20.00%,12.00%,22.00%,111.42%,110.98%,pass,pass,pass,PASS,
+P17_NO_SALE,3000000,-6600000,-6600000,20.00%,30.00%,30.00%,111.56%,111.11%,pass,fail,fail,FAIL,interim_cash_deficit;healthcare_concentration;final_cash_deficit
+P17_CHALLENGE_INELIGIBLE,3000000,500000,500000,20.00%,20.00%,20.00%,111.11%,111.11%,fail,fail,fail,FAIL,collateral_eligibility_fail
+P17_CHALLENGE_MISSING_RANK,3000000,500000,500000,20.00%,20.00%,20.00%,111.11%,111.11%,refer,refer,refer,REFER,collateral_eligibility_refer
+P17_CHALLENGE_HC_SWAP_INELIG,3000000,3000000,3000000,20.00%,20.00%,20.00%,111.11%,111.11%,fail,fail,fail,FAIL,collateral_eligibility_fail

@@ -1,0 +1,13 @@
+scenario_id,valid_time_utc,knowledge_time_utc,knowledge_axis,clause_regime,ccc_par_usd,ccc_excess_usd,ccc_haircut_usd,adjusted_collateral_usd,oc_ratio_exact,oc_pass,lookahead_bias,decision_status
+S01_TD_PIT_AGENCY,,,,,,,,,,,,
+S02_TD_PIT_TRUSTEE,,,,,,,,,,,,
+S03_T2_POST_EFF_PIT_AGENCY,,,,,,,,,,,,
+S04_T2_LOOKAHEAD_MIXED_TIME,,,,,,,,,,,,
+S05_T3_AGENCY_RECEIPT,,,,,,,,,,,,
+S06_T3_TRUSTEE_STALE_LAG,,,,,,,,,,,,
+S07_T4_FOLLOWON_TRUSTEE_TRAP,,,,,,,,,,,,
+S08_T4_FOLLOWON_AGENCY_BLOCK,,,,,,,,,,,,
+S09_T6_SETTLE_STD_INDENTURE,,,,,,,,,,,,
+S10_T6_SETTLE_BRINGDOWN_HALT,,,,,,,,,,,,
+S11_T7_DET_RECONCILED_CURE,,,,,,,,,,,,
+S12_RETRO_BACKDATE_LEAK_TRAP,,,,,,,,,,,,

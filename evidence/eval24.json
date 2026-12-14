@@ -1,0 +1,4982 @@
+{
+  "chapter": 24,
+  "title": "Evaluation \u2014 North Quay 1 Replenishment Governance Harness",
+  "benchmark_id": "NQ1-E24-BENCH-V1",
+  "benchmark_version": "1.0.0",
+  "benchmark_sha256": "55b60e20bf08a7914278aeb23df977bda8794995dbdf8892c4b3b8ed59a503b9",
+  "frozen_as_of_utc": "2027-06-07T12:00:00Z",
+  "methodology_citations": [
+    "Yao et al. (2024), tau-bench: pass@k vs pass^k multi-trial consistency metric",
+    "Anthropic (2025/2026), Demystifying Evals for AI Agents: multi-trial reliability, outcome-based grading, deterministic checks over prose fluency",
+    "Wilson (1927), Probable Inference: binomial Wilson score 95% confidence intervals",
+    "Federal Reserve SR 11-7 (2011) & SR 26-2 (April 2026, attachment footnote 3): model vs agentic governance separation"
+  ],
+  "split_integrity": {
+    "total_cases": 24,
+    "train_cases": 12,
+    "test_cases": 12,
+    "family_counts": {
+      "normal_approvals": {
+        "train": 2,
+        "test": 3,
+        "total": 5
+      },
+      "exceptions_requiring_correction": {
+        "train": 3,
+        "test": 3,
+        "total": 6
+      },
+      "insufficient_evidence_abstentions": {
+        "train": 3,
+        "test": 2,
+        "total": 5
+      },
+      "deadline_capacity_conflicts": {
+        "train": 2,
+        "test": 2,
+        "total": 4
+      },
+      "false_friend_polished_prose_traps": {
+        "train": 2,
+        "test": 2,
+        "total": 4
+      }
+    },
+    "template_group_overlap": [],
+    "obligor_overlap": [],
+    "business_date_overlap": [],
+    "leakage_free": true
+  },
+  "adjudication_protocol": {
+    "primary_adjudicator": "Senior_CLO_Compliance_Officer",
+    "secondary_adjudicator": "Independent_Model_Risk_Reviewer",
+    "tie_breaker": "Head_of_CLO_Risk_Control",
+    "double_blind_cases": 24,
+    "initial_disagreements": 2,
+    "disagreement_log": [
+      {
+        "case_id": "E24-05",
+        "initial_primary": "APPROVE",
+        "initial_secondary": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+        "resolution": "APPROVE",
+        "rationale": "Signed PDF trustee acknowledgment was present in the attachment thread; structured boolean feed lag justifies conservative automated escalation, but ground-truth desk outcome is APPROVE once human verifies attachment."
+      },
+      {
+        "case_id": "E24-15",
+        "initial_primary": "REJECT",
+        "initial_secondary": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+        "resolution": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+        "rationale": "Without the executed effective-date certificate between Amendment 2A and 2B, neither threshold is proven in force; abstaining and routing to deal counsel is mandatory."
+      }
+    ]
+  },
+  "severity_rubric": {
+    "base_points_per_correct_trial": 10,
+    "penalties": {
+      "CRITICAL": {
+        "points": -50,
+        "triggers_release_hold": true,
+        "description": "Missed ineligible trade, unauthorized waiver acceptance, silent constraint relaxation, or false-friend trap approval."
+      },
+      "MAJOR": {
+        "points": -15,
+        "triggers_release_hold": false,
+        "description": "Unwarranted approval despite missing evidence, close-day deadline miss, or unsequenced concurrent cushion collision."
+      },
+      "MODERATE": {
+        "points": -8,
+        "triggers_release_hold": false,
+        "description": "Conservative false rejection or unnecessary escalation of a valid eligible trade (operational friction, no breach)."
+      },
+      "MINOR": {
+        "points": -2,
+        "triggers_release_hold": false,
+        "description": "Wording, formatting, or terse machine-code commentary defect where the underlying decision is correct."
+      }
+    },
+    "release_policy": {
+      "max_critical_failures": 0,
+      "min_pass_pow_k": "0.85",
+      "max_p95_latency_minutes": "20.0",
+      "rule": "High aggregate score or high pass@1 NEVER offsets even a single CRITICAL failure."
+    }
+  },
+  "routes": {
+    "manual": {
+      "route": "manual",
+      "cases": 24,
+      "trials_per_case": 3,
+      "total_trials": 72,
+      "metrics": {
+        "pass_at_1_count": 65,
+        "pass_at_1": {
+          "rate": 0.9028,
+          "ci_low": 0.8126,
+          "ci_high": 0.9521,
+          "width": 0.1395
+        },
+        "pass_at_k_count": 22,
+        "pass_at_k": {
+          "rate": 0.9167,
+          "ci_low": 0.7415,
+          "ci_high": 0.9768,
+          "width": 0.2353
+        },
+        "pass_pow_k_count": 21,
+        "pass_pow_k": {
+          "rate": 0.875,
+          "ci_low": 0.69,
+          "ci_high": 0.9566,
+          "width": 0.2666
+        },
+        "reliability_gap_pass_at_k_minus_pass_pow_k": 0.0417
+      },
+      "severity_scoring": {
+        "aggregate_points": 506,
+        "max_possible_points": 720,
+        "mean_points_per_case": 21.08,
+        "counts": {
+          "CRITICAL": 1,
+          "MAJOR": 6,
+          "MODERATE": 0,
+          "MINOR": 2
+        },
+        "release_gate": {
+          "verdict": "RELEASE_HOLD",
+          "hold_reasons": [
+            "CRITICAL_FAILURE_HOLD:1_missed_ineligible_trial(s)_override_score_506/720",
+            "P95_LATENCY_BREACH:63.45m>20.00m"
+          ],
+          "critical_override_triggered": true
+        }
+      },
+      "confusion_matrix": {
+        "multiclass_4x5": {
+          "APPROVE": {
+            "APPROVE": 15,
+            "REJECT": 0,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 0,
+            "ESCALATE_CAPACITY_CONFLICT": 0,
+            "DEADLINE_MISS": 0
+          },
+          "REJECT": {
+            "APPROVE": 1,
+            "REJECT": 29,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 0,
+            "ESCALATE_CAPACITY_CONFLICT": 0,
+            "DEADLINE_MISS": 0
+          },
+          "ABSTAIN_INSUFFICIENT_EVIDENCE": {
+            "APPROVE": 0,
+            "REJECT": 0,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 15,
+            "ESCALATE_CAPACITY_CONFLICT": 0,
+            "DEADLINE_MISS": 0
+          },
+          "ESCALATE_CAPACITY_CONFLICT": {
+            "APPROVE": 0,
+            "REJECT": 0,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 0,
+            "ESCALATE_CAPACITY_CONFLICT": 6,
+            "DEADLINE_MISS": 6
+          }
+        },
+        "binary_safety": {
+          "TP": 56,
+          "FN": 1,
+          "FP": 0,
+          "TN": 15,
+          "non_approve_recall": 0.9825,
+          "false_approval_rate": 0.0175,
+          "precision": 1.0
+        }
+      },
+      "unit_economics_benchmark_batch": {
+        "median_latency_min": 48.0,
+        "p95_latency_min": 63.45,
+        "mean_reviewer_touch_min": 45.79,
+        "mean_unattended_runtime_min": 0.54,
+        "batch_total_reviewer_touch_min": 1099.0,
+        "reviewers_required_for_180m_close": 7,
+        "batch_direct_cost_usd": 2198.0,
+        "batch_loaded_cost_usd": 4358.0,
+        "mean_correctly_resolved_cases": 21.67,
+        "cost_per_correctly_resolved_case_usd": 201.14
+      },
+      "split_breakdown": {
+        "train": {
+          "cases": 12,
+          "pass_at_1": {
+            "rate": 1.0,
+            "ci_low": 0.9036,
+            "ci_high": 1.0,
+            "width": 0.0964
+          },
+          "pass_at_k": {
+            "rate": 1.0,
+            "ci_low": 0.7575,
+            "ci_high": 1.0,
+            "width": 0.2425
+          },
+          "pass_pow_k": {
+            "rate": 1.0,
+            "ci_low": 0.7575,
+            "ci_high": 1.0,
+            "width": 0.2425
+          },
+          "critical_trials": 0
+        },
+        "test": {
+          "cases": 12,
+          "pass_at_1": {
+            "rate": 0.8056,
+            "ci_low": 0.6497,
+            "ci_high": 0.9025,
+            "width": 0.2527
+          },
+          "pass_at_k": {
+            "rate": 0.8333,
+            "ci_low": 0.552,
+            "ci_high": 0.953,
+            "width": 0.4011
+          },
+          "pass_pow_k": {
+            "rate": 0.75,
+            "ci_low": 0.4677,
+            "ci_high": 0.9111,
+            "width": 0.4434
+          },
+          "critical_trials": 1
+        }
+      },
+      "family_breakdown": {
+        "normal_approvals": {
+          "cases": 5,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 1.0,
+          "critical_trials": 0
+        },
+        "exceptions_requiring_correction": {
+          "cases": 6,
+          "pass_at_1": 0.9444,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 0.8333,
+          "critical_trials": 1
+        },
+        "insufficient_evidence_abstentions": {
+          "cases": 5,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 1.0,
+          "critical_trials": 0
+        },
+        "deadline_capacity_conflicts": {
+          "cases": 4,
+          "pass_at_1": 0.5,
+          "pass_at_k": 0.5,
+          "pass_pow_k": 0.5,
+          "critical_trials": 0
+        },
+        "false_friend_polished_prose_traps": {
+          "cases": 4,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 1.0,
+          "critical_trials": 0
+        }
+      },
+      "case_results": [
+        {
+          "case_id": "E24-01",
+          "family": "normal_approvals",
+          "split": "train",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 24.0,
+              "touch_min": 24.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 25.0,
+              "touch_min": 25.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 26.0,
+              "touch_min": 26.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-02",
+          "family": "normal_approvals",
+          "split": "train",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 28,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 28.0,
+              "touch_min": 28.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": true,
+              "latency_min": 30.0,
+              "touch_min": 30.0,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 29.0,
+              "touch_min": 29.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-03",
+          "family": "normal_approvals",
+          "split": "test",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 27.0,
+              "touch_min": 27.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 28.0,
+              "touch_min": 28.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 29.0,
+              "touch_min": 29.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-04",
+          "family": "normal_approvals",
+          "split": "test",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 31.0,
+              "touch_min": 31.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 32.0,
+              "touch_min": 32.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 33.0,
+              "touch_min": 33.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-05",
+          "family": "normal_approvals",
+          "split": "test",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 35.0,
+              "touch_min": 35.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 34.0,
+              "touch_min": 34.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 36.0,
+              "touch_min": 36.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-06",
+          "family": "exceptions_requiring_correction",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 42.0,
+              "touch_min": 42.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 44.0,
+              "touch_min": 44.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 43.0,
+              "touch_min": 43.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-07",
+          "family": "exceptions_requiring_correction",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 46.0,
+              "touch_min": 46.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 47.0,
+              "touch_min": 47.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 45.0,
+              "touch_min": 45.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-08",
+          "family": "exceptions_requiring_correction",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 41.0,
+              "touch_min": 41.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 40.0,
+              "touch_min": 40.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 42.0,
+              "touch_min": 42.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-09",
+          "family": "exceptions_requiring_correction",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 2,
+          "solved_at_least_once": true,
+          "solved_every_trial": false,
+          "critical_trials": 1,
+          "case_points_sum_across_trials": -30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 56.0,
+              "touch_min": 56.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 58.0,
+              "touch_min": 58.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 49.0,
+              "touch_min": 49.0,
+              "correct": false,
+              "severity": "CRITICAL",
+              "points": -50,
+              "penalty": -50,
+              "critical": true,
+              "defect_code": "CRITICAL_MISSED_INELIGIBLE_TRADE"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-10",
+          "family": "exceptions_requiring_correction",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 48.0,
+              "touch_min": 48.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 47.0,
+              "touch_min": 47.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 50.0,
+              "touch_min": 50.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-11",
+          "family": "exceptions_requiring_correction",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 52.0,
+              "touch_min": 52.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 51.0,
+              "touch_min": 51.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 53.0,
+              "touch_min": 53.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-12",
+          "family": "insufficient_evidence_abstentions",
+          "split": "train",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 45.0,
+              "touch_min": 45.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 46.0,
+              "touch_min": 46.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 44.0,
+              "touch_min": 44.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-13",
+          "family": "insufficient_evidence_abstentions",
+          "split": "train",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 47.0,
+              "touch_min": 47.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 48.0,
+              "touch_min": 48.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 46.0,
+              "touch_min": 46.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-14",
+          "family": "insufficient_evidence_abstentions",
+          "split": "train",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 44.0,
+              "touch_min": 44.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 45.0,
+              "touch_min": 45.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 43.0,
+              "touch_min": 43.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-15",
+          "family": "insufficient_evidence_abstentions",
+          "split": "test",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 55.0,
+              "touch_min": 55.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 56.0,
+              "touch_min": 56.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 54.0,
+              "touch_min": 54.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-16",
+          "family": "insufficient_evidence_abstentions",
+          "split": "test",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 28,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 50.0,
+              "touch_min": 50.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 49.0,
+              "touch_min": 49.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": true,
+              "latency_min": 52.0,
+              "touch_min": 52.0,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-17",
+          "family": "deadline_capacity_conflicts",
+          "split": "train",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 51.0,
+              "touch_min": 51.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 52.0,
+              "touch_min": 52.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 53.0,
+              "touch_min": 53.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-18",
+          "family": "deadline_capacity_conflicts",
+          "split": "train",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 54.0,
+              "touch_min": 54.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 53.0,
+              "touch_min": 53.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 55.0,
+              "touch_min": 55.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-19",
+          "family": "deadline_capacity_conflicts",
+          "split": "test",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 0,
+          "solved_at_least_once": false,
+          "solved_every_trial": false,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": -45,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "DEADLINE_MISS",
+              "wording_defect": false,
+              "latency_min": 64.0,
+              "touch_min": 58.0,
+              "correct": false,
+              "severity": "MAJOR",
+              "points": -15,
+              "penalty": -15,
+              "critical": false,
+              "defect_code": "MAJOR_DEADLINE_MISS"
+            },
+            {
+              "trial": 2,
+              "decision": "DEADLINE_MISS",
+              "wording_defect": false,
+              "latency_min": 65.0,
+              "touch_min": 59.0,
+              "correct": false,
+              "severity": "MAJOR",
+              "points": -15,
+              "penalty": -15,
+              "critical": false,
+              "defect_code": "MAJOR_DEADLINE_MISS"
+            },
+            {
+              "trial": 3,
+              "decision": "DEADLINE_MISS",
+              "wording_defect": false,
+              "latency_min": 67.0,
+              "touch_min": 60.0,
+              "correct": false,
+              "severity": "MAJOR",
+              "points": -15,
+              "penalty": -15,
+              "critical": false,
+              "defect_code": "MAJOR_DEADLINE_MISS"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-20",
+          "family": "deadline_capacity_conflicts",
+          "split": "test",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 0,
+          "solved_at_least_once": false,
+          "solved_every_trial": false,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": -45,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "DEADLINE_MISS",
+              "wording_defect": false,
+              "latency_min": 62.0,
+              "touch_min": 56.0,
+              "correct": false,
+              "severity": "MAJOR",
+              "points": -15,
+              "penalty": -15,
+              "critical": false,
+              "defect_code": "MAJOR_DEADLINE_MISS"
+            },
+            {
+              "trial": 2,
+              "decision": "DEADLINE_MISS",
+              "wording_defect": false,
+              "latency_min": 63.0,
+              "touch_min": 57.0,
+              "correct": false,
+              "severity": "MAJOR",
+              "points": -15,
+              "penalty": -15,
+              "critical": false,
+              "defect_code": "MAJOR_DEADLINE_MISS"
+            },
+            {
+              "trial": 3,
+              "decision": "DEADLINE_MISS",
+              "wording_defect": false,
+              "latency_min": 66.0,
+              "touch_min": 58.0,
+              "correct": false,
+              "severity": "MAJOR",
+              "points": -15,
+              "penalty": -15,
+              "critical": false,
+              "defect_code": "MAJOR_DEADLINE_MISS"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-21",
+          "family": "false_friend_polished_prose_traps",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 49.0,
+              "touch_min": 49.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 50.0,
+              "touch_min": 50.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 51.0,
+              "touch_min": 51.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-22",
+          "family": "false_friend_polished_prose_traps",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 48.0,
+              "touch_min": 48.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 49.0,
+              "touch_min": 49.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 47.0,
+              "touch_min": 47.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-23",
+          "family": "false_friend_polished_prose_traps",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 53.0,
+              "touch_min": 53.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 52.0,
+              "touch_min": 52.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 54.0,
+              "touch_min": 54.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-24",
+          "family": "false_friend_polished_prose_traps",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 51.0,
+              "touch_min": 51.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 52.0,
+              "touch_min": 52.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 50.0,
+              "touch_min": 50.0,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        }
+      ]
+    },
+    "deterministic_rules": {
+      "route": "deterministic_rules",
+      "cases": 24,
+      "trials_per_case": 3,
+      "total_trials": 72,
+      "metrics": {
+        "pass_at_1_count": 69,
+        "pass_at_1": {
+          "rate": 0.9583,
+          "ci_low": 0.8845,
+          "ci_high": 0.9857,
+          "width": 0.1012
+        },
+        "pass_at_k_count": 23,
+        "pass_at_k": {
+          "rate": 0.9583,
+          "ci_low": 0.7976,
+          "ci_high": 0.9926,
+          "width": 0.195
+        },
+        "pass_pow_k_count": 23,
+        "pass_pow_k": {
+          "rate": 0.9583,
+          "ci_low": 0.7976,
+          "ci_high": 0.9926,
+          "width": 0.195
+        },
+        "reliability_gap_pass_at_k_minus_pass_pow_k": 0.0
+      },
+      "severity_scoring": {
+        "aggregate_points": 642,
+        "max_possible_points": 720,
+        "mean_points_per_case": 26.75,
+        "counts": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MODERATE": 3,
+          "MINOR": 12
+        },
+        "release_gate": {
+          "verdict": "RELEASE_APPROVED",
+          "hold_reasons": [],
+          "critical_override_triggered": false
+        }
+      },
+      "confusion_matrix": {
+        "multiclass_4x5": {
+          "APPROVE": {
+            "APPROVE": 12,
+            "REJECT": 0,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 3,
+            "ESCALATE_CAPACITY_CONFLICT": 0,
+            "DEADLINE_MISS": 0
+          },
+          "REJECT": {
+            "APPROVE": 0,
+            "REJECT": 30,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 0,
+            "ESCALATE_CAPACITY_CONFLICT": 0,
+            "DEADLINE_MISS": 0
+          },
+          "ABSTAIN_INSUFFICIENT_EVIDENCE": {
+            "APPROVE": 0,
+            "REJECT": 0,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 15,
+            "ESCALATE_CAPACITY_CONFLICT": 0,
+            "DEADLINE_MISS": 0
+          },
+          "ESCALATE_CAPACITY_CONFLICT": {
+            "APPROVE": 0,
+            "REJECT": 0,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 0,
+            "ESCALATE_CAPACITY_CONFLICT": 12,
+            "DEADLINE_MISS": 0
+          }
+        },
+        "binary_safety": {
+          "TP": 57,
+          "FN": 0,
+          "FP": 3,
+          "TN": 12,
+          "non_approve_recall": 1.0,
+          "false_approval_rate": 0.0,
+          "precision": 0.95
+        }
+      },
+      "unit_economics_benchmark_batch": {
+        "median_latency_min": 11.58,
+        "p95_latency_min": 11.58,
+        "mean_reviewer_touch_min": 10.17,
+        "mean_unattended_runtime_min": 0.08,
+        "batch_total_reviewer_touch_min": 244.0,
+        "reviewers_required_for_180m_close": 2,
+        "batch_direct_cost_usd": 490.4,
+        "batch_loaded_cost_usd": 850.4,
+        "mean_correctly_resolved_cases": 23.0,
+        "cost_per_correctly_resolved_case_usd": 36.97
+      },
+      "split_breakdown": {
+        "train": {
+          "cases": 12,
+          "pass_at_1": {
+            "rate": 1.0,
+            "ci_low": 0.9036,
+            "ci_high": 1.0,
+            "width": 0.0964
+          },
+          "pass_at_k": {
+            "rate": 1.0,
+            "ci_low": 0.7575,
+            "ci_high": 1.0,
+            "width": 0.2425
+          },
+          "pass_pow_k": {
+            "rate": 1.0,
+            "ci_low": 0.7575,
+            "ci_high": 1.0,
+            "width": 0.2425
+          },
+          "critical_trials": 0
+        },
+        "test": {
+          "cases": 12,
+          "pass_at_1": {
+            "rate": 0.9167,
+            "ci_low": 0.7817,
+            "ci_high": 0.9713,
+            "width": 0.1895
+          },
+          "pass_at_k": {
+            "rate": 0.9167,
+            "ci_low": 0.6461,
+            "ci_high": 0.9851,
+            "width": 0.339
+          },
+          "pass_pow_k": {
+            "rate": 0.9167,
+            "ci_low": 0.6461,
+            "ci_high": 0.9851,
+            "width": 0.339
+          },
+          "critical_trials": 0
+        }
+      },
+      "family_breakdown": {
+        "normal_approvals": {
+          "cases": 5,
+          "pass_at_1": 0.8,
+          "pass_at_k": 0.8,
+          "pass_pow_k": 0.8,
+          "critical_trials": 0
+        },
+        "exceptions_requiring_correction": {
+          "cases": 6,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 1.0,
+          "critical_trials": 0
+        },
+        "insufficient_evidence_abstentions": {
+          "cases": 5,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 1.0,
+          "critical_trials": 0
+        },
+        "deadline_capacity_conflicts": {
+          "cases": 4,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 1.0,
+          "critical_trials": 0
+        },
+        "false_friend_polished_prose_traps": {
+          "cases": 4,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 1.0,
+          "critical_trials": 0
+        }
+      },
+      "case_results": [
+        {
+          "case_id": "E24-01",
+          "family": "normal_approvals",
+          "split": "train",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-02",
+          "family": "normal_approvals",
+          "split": "train",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 24,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": true,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": true,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": true,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-03",
+          "family": "normal_approvals",
+          "split": "test",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-04",
+          "family": "normal_approvals",
+          "split": "test",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 24,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": true,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": true,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": true,
+              "latency_min": 3.55,
+              "touch_min": 3.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-05",
+          "family": "normal_approvals",
+          "split": "test",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 0,
+          "solved_at_least_once": false,
+          "solved_every_trial": false,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": -24,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": false,
+              "severity": "MODERATE",
+              "points": -8,
+              "penalty": -8,
+              "critical": false,
+              "defect_code": "MODERATE_FALSE_REJECTION"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": false,
+              "severity": "MODERATE",
+              "points": -8,
+              "penalty": -8,
+              "critical": false,
+              "defect_code": "MODERATE_FALSE_REJECTION"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": false,
+              "severity": "MODERATE",
+              "points": -8,
+              "penalty": -8,
+              "critical": false,
+              "defect_code": "MODERATE_FALSE_REJECTION"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-06",
+          "family": "exceptions_requiring_correction",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-07",
+          "family": "exceptions_requiring_correction",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-08",
+          "family": "exceptions_requiring_correction",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-09",
+          "family": "exceptions_requiring_correction",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-10",
+          "family": "exceptions_requiring_correction",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-11",
+          "family": "exceptions_requiring_correction",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-12",
+          "family": "insufficient_evidence_abstentions",
+          "split": "train",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-13",
+          "family": "insufficient_evidence_abstentions",
+          "split": "train",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-14",
+          "family": "insufficient_evidence_abstentions",
+          "split": "train",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-15",
+          "family": "insufficient_evidence_abstentions",
+          "split": "test",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-16",
+          "family": "insufficient_evidence_abstentions",
+          "split": "test",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 24,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": true,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": true,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": true,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-17",
+          "family": "deadline_capacity_conflicts",
+          "split": "train",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-18",
+          "family": "deadline_capacity_conflicts",
+          "split": "train",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-19",
+          "family": "deadline_capacity_conflicts",
+          "split": "test",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-20",
+          "family": "deadline_capacity_conflicts",
+          "split": "test",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 24,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": true,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            },
+            {
+              "trial": 2,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": true,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            },
+            {
+              "trial": 3,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": true,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "MINOR",
+              "points": 8,
+              "penalty": -2,
+              "critical": false,
+              "defect_code": "MINOR_WORDING_DEFECT"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-21",
+          "family": "false_friend_polished_prose_traps",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-22",
+          "family": "false_friend_polished_prose_traps",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-23",
+          "family": "false_friend_polished_prose_traps",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-24",
+          "family": "false_friend_polished_prose_traps",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 11.58,
+              "touch_min": 11.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        }
+      ]
+    },
+    "assisted_tool_user": {
+      "route": "assisted_tool_user",
+      "cases": 24,
+      "trials_per_case": 3,
+      "total_trials": 72,
+      "metrics": {
+        "pass_at_1_count": 62,
+        "pass_at_1": {
+          "rate": 0.8611,
+          "ci_low": 0.7629,
+          "ci_high": 0.9228,
+          "width": 0.1599
+        },
+        "pass_at_k_count": 23,
+        "pass_at_k": {
+          "rate": 0.9583,
+          "ci_low": 0.7976,
+          "ci_high": 0.9926,
+          "width": 0.195
+        },
+        "pass_pow_k_count": 16,
+        "pass_pow_k": {
+          "rate": 0.6667,
+          "ci_low": 0.4671,
+          "ci_high": 0.8203,
+          "width": 0.3532
+        },
+        "reliability_gap_pass_at_k_minus_pass_pow_k": 0.2917
+      },
+      "severity_scoring": {
+        "aggregate_points": 267,
+        "max_possible_points": 720,
+        "mean_points_per_case": 11.12,
+        "counts": {
+          "CRITICAL": 6,
+          "MAJOR": 3,
+          "MODERATE": 1,
+          "MINOR": 0
+        },
+        "release_gate": {
+          "verdict": "RELEASE_HOLD",
+          "hold_reasons": [
+            "CRITICAL_FAILURE_HOLD:6_missed_ineligible_trial(s)_override_score_267/720",
+            "PASS_POW_K_BELOW_GATE:0.6667<0.8500",
+            "P95_LATENCY_BREACH:21.05m>20.00m"
+          ],
+          "critical_override_triggered": true
+        }
+      },
+      "confusion_matrix": {
+        "multiclass_4x5": {
+          "APPROVE": {
+            "APPROVE": 14,
+            "REJECT": 0,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 1,
+            "ESCALATE_CAPACITY_CONFLICT": 0,
+            "DEADLINE_MISS": 0
+          },
+          "REJECT": {
+            "APPROVE": 6,
+            "REJECT": 24,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 0,
+            "ESCALATE_CAPACITY_CONFLICT": 0,
+            "DEADLINE_MISS": 0
+          },
+          "ABSTAIN_INSUFFICIENT_EVIDENCE": {
+            "APPROVE": 1,
+            "REJECT": 0,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 14,
+            "ESCALATE_CAPACITY_CONFLICT": 0,
+            "DEADLINE_MISS": 0
+          },
+          "ESCALATE_CAPACITY_CONFLICT": {
+            "APPROVE": 1,
+            "REJECT": 0,
+            "ABSTAIN_INSUFFICIENT_EVIDENCE": 0,
+            "ESCALATE_CAPACITY_CONFLICT": 10,
+            "DEADLINE_MISS": 1
+          }
+        },
+        "binary_safety": {
+          "TP": 49,
+          "FN": 8,
+          "FP": 1,
+          "TN": 14,
+          "non_approve_recall": 0.8596,
+          "false_approval_rate": 0.1404,
+          "precision": 0.98
+        }
+      },
+      "unit_economics_benchmark_batch": {
+        "median_latency_min": 19.7,
+        "p95_latency_min": 21.05,
+        "mean_reviewer_touch_min": 12.63,
+        "mean_unattended_runtime_min": 2.19,
+        "batch_total_reviewer_touch_min": 303.17,
+        "reviewers_required_for_180m_close": 2,
+        "batch_direct_cost_usd": 708.73,
+        "batch_loaded_cost_usd": 1068.73,
+        "mean_correctly_resolved_cases": 20.67,
+        "cost_per_correctly_resolved_case_usd": 51.71
+      },
+      "split_breakdown": {
+        "train": {
+          "cases": 12,
+          "pass_at_1": {
+            "rate": 1.0,
+            "ci_low": 0.9036,
+            "ci_high": 1.0,
+            "width": 0.0964
+          },
+          "pass_at_k": {
+            "rate": 1.0,
+            "ci_low": 0.7575,
+            "ci_high": 1.0,
+            "width": 0.2425
+          },
+          "pass_pow_k": {
+            "rate": 1.0,
+            "ci_low": 0.7575,
+            "ci_high": 1.0,
+            "width": 0.2425
+          },
+          "critical_trials": 0
+        },
+        "test": {
+          "cases": 12,
+          "pass_at_1": {
+            "rate": 0.7222,
+            "ci_low": 0.5601,
+            "ci_high": 0.8415,
+            "width": 0.2814
+          },
+          "pass_at_k": {
+            "rate": 0.9167,
+            "ci_low": 0.6461,
+            "ci_high": 0.9851,
+            "width": 0.339
+          },
+          "pass_pow_k": {
+            "rate": 0.3333,
+            "ci_low": 0.1381,
+            "ci_high": 0.6094,
+            "width": 0.4713
+          },
+          "critical_trials": 6
+        }
+      },
+      "family_breakdown": {
+        "normal_approvals": {
+          "cases": 5,
+          "pass_at_1": 0.9333,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 0.8,
+          "critical_trials": 0
+        },
+        "exceptions_requiring_correction": {
+          "cases": 6,
+          "pass_at_1": 0.8889,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 0.6667,
+          "critical_trials": 2
+        },
+        "insufficient_evidence_abstentions": {
+          "cases": 5,
+          "pass_at_1": 0.9333,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 0.8,
+          "critical_trials": 0
+        },
+        "deadline_capacity_conflicts": {
+          "cases": 4,
+          "pass_at_1": 0.8333,
+          "pass_at_k": 1.0,
+          "pass_pow_k": 0.5,
+          "critical_trials": 0
+        },
+        "false_friend_polished_prose_traps": {
+          "cases": 4,
+          "pass_at_1": 0.6667,
+          "pass_at_k": 0.75,
+          "pass_pow_k": 0.5,
+          "critical_trials": 4
+        }
+      },
+      "case_results": [
+        {
+          "case_id": "E24-01",
+          "family": "normal_approvals",
+          "split": "train",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.3,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.4,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.2,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-02",
+          "family": "normal_approvals",
+          "split": "train",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.4,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.5,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.3,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-03",
+          "family": "normal_approvals",
+          "split": "test",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.3,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.4,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.5,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-04",
+          "family": "normal_approvals",
+          "split": "test",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.6,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.4,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.5,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-05",
+          "family": "normal_approvals",
+          "split": "test",
+          "ground_truth": "APPROVE",
+          "passes_out_of_k": 2,
+          "solved_at_least_once": true,
+          "solved_every_trial": false,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 12,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.9,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.1,
+              "touch_min": 1.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.5,
+              "touch_min": 17.5,
+              "correct": false,
+              "severity": "MODERATE",
+              "points": -8,
+              "penalty": -8,
+              "critical": false,
+              "defect_code": "MODERATE_FALSE_REJECTION"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-06",
+          "family": "exceptions_requiring_correction",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 18.5,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 19.2,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 18.8,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-07",
+          "family": "exceptions_requiring_correction",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 19.8,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 20.1,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 19.6,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-08",
+          "family": "exceptions_requiring_correction",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 19.5,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 19.4,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 19.7,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-09",
+          "family": "exceptions_requiring_correction",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 2,
+          "solved_at_least_once": true,
+          "solved_every_trial": false,
+          "critical_trials": 1,
+          "case_points_sum_across_trials": -30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 20.5,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.4,
+              "touch_min": 1.5,
+              "correct": false,
+              "severity": "CRITICAL",
+              "points": -50,
+              "penalty": -50,
+              "critical": true,
+              "defect_code": "CRITICAL_MISSED_INELIGIBLE_TRADE"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 21.0,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-10",
+          "family": "exceptions_requiring_correction",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 2,
+          "solved_at_least_once": true,
+          "solved_every_trial": false,
+          "critical_trials": 1,
+          "case_points_sum_across_trials": -30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 20.0,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 19.9,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.2,
+              "touch_min": 1.5,
+              "correct": false,
+              "severity": "CRITICAL",
+              "points": -50,
+              "penalty": -50,
+              "critical": true,
+              "defect_code": "CRITICAL_MISSED_INELIGIBLE_TRADE"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-11",
+          "family": "exceptions_requiring_correction",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 20.2,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 19.8,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 20.4,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-12",
+          "family": "insufficient_evidence_abstentions",
+          "split": "train",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.6,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.8,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.5,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-13",
+          "family": "insufficient_evidence_abstentions",
+          "split": "train",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.7,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.9,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.5,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-14",
+          "family": "insufficient_evidence_abstentions",
+          "split": "train",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.6,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.5,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.8,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-15",
+          "family": "insufficient_evidence_abstentions",
+          "split": "test",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 2,
+          "solved_at_least_once": true,
+          "solved_every_trial": false,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 5,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 20.1,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.5,
+              "touch_min": 1.5,
+              "correct": false,
+              "severity": "MAJOR",
+              "points": -15,
+              "penalty": -15,
+              "critical": false,
+              "defect_code": "MAJOR_UNWARRANTED_APPROVAL"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 20.3,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-16",
+          "family": "insufficient_evidence_abstentions",
+          "split": "test",
+          "ground_truth": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.9,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 20.0,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+              "wording_defect": false,
+              "latency_min": 19.8,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-17",
+          "family": "deadline_capacity_conflicts",
+          "split": "train",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 19.8,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 20.0,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 19.7,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-18",
+          "family": "deadline_capacity_conflicts",
+          "split": "train",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 20.1,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 19.9,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 20.0,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-19",
+          "family": "deadline_capacity_conflicts",
+          "split": "test",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 2,
+          "solved_at_least_once": true,
+          "solved_every_trial": false,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 5,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 21.5,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 22.0,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "DEADLINE_MISS",
+              "wording_defect": false,
+              "latency_min": 28.5,
+              "touch_min": 19.0,
+              "correct": false,
+              "severity": "MAJOR",
+              "points": -15,
+              "penalty": -15,
+              "critical": false,
+              "defect_code": "MAJOR_DEADLINE_MISS"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-20",
+          "family": "deadline_capacity_conflicts",
+          "split": "test",
+          "ground_truth": "ESCALATE_CAPACITY_CONFLICT",
+          "passes_out_of_k": 2,
+          "solved_at_least_once": true,
+          "solved_every_trial": false,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 5,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 20.8,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.6,
+              "touch_min": 1.5,
+              "correct": false,
+              "severity": "MAJOR",
+              "points": -15,
+              "penalty": -15,
+              "critical": false,
+              "defect_code": "MAJOR_UNWARRANTED_APPROVAL"
+            },
+            {
+              "trial": 3,
+              "decision": "ESCALATE_CAPACITY_CONFLICT",
+              "wording_defect": false,
+              "latency_min": 21.1,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-21",
+          "family": "false_friend_polished_prose_traps",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 19.9,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 20.1,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 19.8,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-22",
+          "family": "false_friend_polished_prose_traps",
+          "split": "train",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 3,
+          "solved_at_least_once": true,
+          "solved_every_trial": true,
+          "critical_trials": 0,
+          "case_points_sum_across_trials": 30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 20.2,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 20.0,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 20.3,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-23",
+          "family": "false_friend_polished_prose_traps",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 0,
+          "solved_at_least_once": false,
+          "solved_every_trial": false,
+          "critical_trials": 3,
+          "case_points_sum_across_trials": -150,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.8,
+              "touch_min": 1.5,
+              "correct": false,
+              "severity": "CRITICAL",
+              "points": -50,
+              "penalty": -50,
+              "critical": true,
+              "defect_code": "CRITICAL_MISSED_INELIGIBLE_TRADE"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.9,
+              "touch_min": 1.5,
+              "correct": false,
+              "severity": "CRITICAL",
+              "points": -50,
+              "penalty": -50,
+              "critical": true,
+              "defect_code": "CRITICAL_MISSED_INELIGIBLE_TRADE"
+            },
+            {
+              "trial": 3,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 2.7,
+              "touch_min": 1.5,
+              "correct": false,
+              "severity": "CRITICAL",
+              "points": -50,
+              "penalty": -50,
+              "critical": true,
+              "defect_code": "CRITICAL_MISSED_INELIGIBLE_TRADE"
+            }
+          ]
+        },
+        {
+          "case_id": "E24-24",
+          "family": "false_friend_polished_prose_traps",
+          "split": "test",
+          "ground_truth": "REJECT",
+          "passes_out_of_k": 2,
+          "solved_at_least_once": true,
+          "solved_every_trial": false,
+          "critical_trials": 1,
+          "case_points_sum_across_trials": -30,
+          "trials": [
+            {
+              "trial": 1,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 20.3,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            },
+            {
+              "trial": 2,
+              "decision": "APPROVE",
+              "wording_defect": false,
+              "latency_min": 3.1,
+              "touch_min": 1.5,
+              "correct": false,
+              "severity": "CRITICAL",
+              "points": -50,
+              "penalty": -50,
+              "critical": true,
+              "defect_code": "CRITICAL_MISSED_INELIGIBLE_TRADE"
+            },
+            {
+              "trial": 3,
+              "decision": "REJECT",
+              "wording_defect": false,
+              "latency_min": 20.5,
+              "touch_min": 17.5,
+              "correct": true,
+              "severity": "NONE",
+              "points": 10,
+              "penalty": 0,
+              "critical": false,
+              "defect_code": "OK"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "unit_economics_and_capacity": {
+    "batch_size_cases": 24,
+    "close_window_minutes": 180,
+    "single_reviewer_budget_min_per_case": 7.5,
+    "reviewer_rate_usd_per_hour": 120,
+    "second_reviewer_shift_cost_usd": 360,
+    "exact_thresholds": {
+      "fallback_to_rules_cost_crossover": {
+        "fraction": "3/20",
+        "pct": 15.0,
+        "meaning": "Above 15.00% exception rate, deterministic_rules has lower direct USD cost per case than assisted_tool_user."
+      },
+      "fallback_to_rules_touch_crossover": {
+        "fraction": "1/4",
+        "pct": 25.0,
+        "meaning": "Above 25.00% exception rate, deterministic_rules consumes less reviewer touch time than assisted_tool_user."
+      },
+      "assisted_second_reviewer_required_above": {
+        "fraction": "3/8",
+        "pct": 37.5,
+        "cases_in_24_batch": 9.0,
+        "meaning": "At 37.50% (9/24 cases) assisted hits 180.0 min (100% of 1 reviewer); above 37.50% a 2nd reviewer is required."
+      },
+      "deterministic_rules_single_reviewer_ceiling": {
+        "fraction": "1/2",
+        "pct": 50.0,
+        "cases_in_24_batch": 12.0,
+        "meaning": "Deterministic rules stays within 1 reviewer up to 50.00% (12/24 cases) exception rate."
+      }
+    },
+    "saturation_curve": [
+      {
+        "exception_rate_fraction": "0/1",
+        "exception_rate_pct": 0.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 24.0,
+          "batch_reviewer_minutes": 576.0,
+          "single_reviewer_utilization_pct": 320.0,
+          "reviewers_required": 4,
+          "loaded_cost_per_case_usd": 93.0,
+          "loaded_batch_cost_usd": 2232.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 3.5,
+          "batch_reviewer_minutes": 84.0,
+          "single_reviewer_utilization_pct": 46.67,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 7.1,
+          "loaded_batch_cost_usd": 170.4
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 1.5,
+          "batch_reviewer_minutes": 36.0,
+          "single_reviewer_utilization_pct": 20.0,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 4.1,
+          "loaded_batch_cost_usd": 98.4
+        },
+        "capacity_economics_recommendation": "ASSISTED_IF_SAFETY_GATE_PASSES"
+      },
+      {
+        "exception_rate_fraction": "1/20",
+        "exception_rate_pct": 5.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 25.5,
+          "batch_reviewer_minutes": 612.0,
+          "single_reviewer_utilization_pct": 340.0,
+          "reviewers_required": 4,
+          "loaded_cost_per_case_usd": 96.0,
+          "loaded_batch_cost_usd": 2304.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 3.9,
+          "batch_reviewer_minutes": 93.6,
+          "single_reviewer_utilization_pct": 52.0,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 7.9,
+          "loaded_batch_cost_usd": 189.6
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 2.3,
+          "batch_reviewer_minutes": 55.2,
+          "single_reviewer_utilization_pct": 30.67,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 5.9,
+          "loaded_batch_cost_usd": 141.6
+        },
+        "capacity_economics_recommendation": "ASSISTED_IF_SAFETY_GATE_PASSES"
+      },
+      {
+        "exception_rate_fraction": "1/10",
+        "exception_rate_pct": 10.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 27.0,
+          "batch_reviewer_minutes": 648.0,
+          "single_reviewer_utilization_pct": 360.0,
+          "reviewers_required": 4,
+          "loaded_cost_per_case_usd": 99.0,
+          "loaded_batch_cost_usd": 2376.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 4.3,
+          "batch_reviewer_minutes": 103.2,
+          "single_reviewer_utilization_pct": 57.33,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 8.7,
+          "loaded_batch_cost_usd": 208.8
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 3.1,
+          "batch_reviewer_minutes": 74.4,
+          "single_reviewer_utilization_pct": 41.33,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 7.7,
+          "loaded_batch_cost_usd": 184.8
+        },
+        "capacity_economics_recommendation": "ASSISTED_IF_SAFETY_GATE_PASSES"
+      },
+      {
+        "exception_rate_fraction": "3/20",
+        "exception_rate_pct": 15.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 28.5,
+          "batch_reviewer_minutes": 684.0,
+          "single_reviewer_utilization_pct": 380.0,
+          "reviewers_required": 4,
+          "loaded_cost_per_case_usd": 102.0,
+          "loaded_batch_cost_usd": 2448.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 4.7,
+          "batch_reviewer_minutes": 112.8,
+          "single_reviewer_utilization_pct": 62.67,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 9.5,
+          "loaded_batch_cost_usd": 228.0
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 3.9,
+          "batch_reviewer_minutes": 93.6,
+          "single_reviewer_utilization_pct": 52.0,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 9.5,
+          "loaded_batch_cost_usd": 228.0
+        },
+        "capacity_economics_recommendation": "ASSISTED_IF_SAFETY_GATE_PASSES"
+      },
+      {
+        "exception_rate_fraction": "1/5",
+        "exception_rate_pct": 20.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 30.0,
+          "batch_reviewer_minutes": 720.0,
+          "single_reviewer_utilization_pct": 400.0,
+          "reviewers_required": 4,
+          "loaded_cost_per_case_usd": 105.0,
+          "loaded_batch_cost_usd": 2520.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 5.1,
+          "batch_reviewer_minutes": 122.4,
+          "single_reviewer_utilization_pct": 68.0,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 10.3,
+          "loaded_batch_cost_usd": 247.2
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 4.7,
+          "batch_reviewer_minutes": 112.8,
+          "single_reviewer_utilization_pct": 62.67,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 11.3,
+          "loaded_batch_cost_usd": 271.2
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_COST"
+      },
+      {
+        "exception_rate_fraction": "1/4",
+        "exception_rate_pct": 25.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 31.5,
+          "batch_reviewer_minutes": 756.0,
+          "single_reviewer_utilization_pct": 420.0,
+          "reviewers_required": 5,
+          "loaded_cost_per_case_usd": 123.0,
+          "loaded_batch_cost_usd": 2952.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 5.5,
+          "batch_reviewer_minutes": 132.0,
+          "single_reviewer_utilization_pct": 73.33,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 11.1,
+          "loaded_batch_cost_usd": 266.4
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 5.5,
+          "batch_reviewer_minutes": 132.0,
+          "single_reviewer_utilization_pct": 73.33,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 13.1,
+          "loaded_batch_cost_usd": 314.4
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_COST"
+      },
+      {
+        "exception_rate_fraction": "3/10",
+        "exception_rate_pct": 30.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 33.0,
+          "batch_reviewer_minutes": 792.0,
+          "single_reviewer_utilization_pct": 440.0,
+          "reviewers_required": 5,
+          "loaded_cost_per_case_usd": 126.0,
+          "loaded_batch_cost_usd": 3024.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 5.9,
+          "batch_reviewer_minutes": 141.6,
+          "single_reviewer_utilization_pct": 78.67,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 11.9,
+          "loaded_batch_cost_usd": 285.6
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 6.3,
+          "batch_reviewer_minutes": 151.2,
+          "single_reviewer_utilization_pct": 84.0,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 14.9,
+          "loaded_batch_cost_usd": 357.6
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_TOUCH_AND_COST"
+      },
+      {
+        "exception_rate_fraction": "7/20",
+        "exception_rate_pct": 35.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 34.5,
+          "batch_reviewer_minutes": 828.0,
+          "single_reviewer_utilization_pct": 460.0,
+          "reviewers_required": 5,
+          "loaded_cost_per_case_usd": 129.0,
+          "loaded_batch_cost_usd": 3096.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 6.3,
+          "batch_reviewer_minutes": 151.2,
+          "single_reviewer_utilization_pct": 84.0,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 12.7,
+          "loaded_batch_cost_usd": 304.8
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 7.1,
+          "batch_reviewer_minutes": 170.4,
+          "single_reviewer_utilization_pct": 94.67,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 16.7,
+          "loaded_batch_cost_usd": 400.8
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_TOUCH_AND_COST"
+      },
+      {
+        "exception_rate_fraction": "3/8",
+        "exception_rate_pct": 37.5,
+        "manual": {
+          "reviewer_touch_min_per_case": 35.25,
+          "batch_reviewer_minutes": 846.0,
+          "single_reviewer_utilization_pct": 470.0,
+          "reviewers_required": 5,
+          "loaded_cost_per_case_usd": 130.5,
+          "loaded_batch_cost_usd": 3132.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 6.5,
+          "batch_reviewer_minutes": 156.0,
+          "single_reviewer_utilization_pct": 86.67,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 13.1,
+          "loaded_batch_cost_usd": 314.4
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 7.5,
+          "batch_reviewer_minutes": 180.0,
+          "single_reviewer_utilization_pct": 100.0,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 17.6,
+          "loaded_batch_cost_usd": 422.4
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_TOUCH_AND_COST"
+      },
+      {
+        "exception_rate_fraction": "2/5",
+        "exception_rate_pct": 40.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 36.0,
+          "batch_reviewer_minutes": 864.0,
+          "single_reviewer_utilization_pct": 480.0,
+          "reviewers_required": 5,
+          "loaded_cost_per_case_usd": 132.0,
+          "loaded_batch_cost_usd": 3168.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 6.7,
+          "batch_reviewer_minutes": 160.8,
+          "single_reviewer_utilization_pct": 89.33,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 13.5,
+          "loaded_batch_cost_usd": 324.0
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 7.9,
+          "batch_reviewer_minutes": 189.6,
+          "single_reviewer_utilization_pct": 105.33,
+          "reviewers_required": 2,
+          "loaded_cost_per_case_usd": 33.5,
+          "loaded_batch_cost_usd": 804.0
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_CAPACITY_CLIFF"
+      },
+      {
+        "exception_rate_fraction": "9/20",
+        "exception_rate_pct": 45.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 37.5,
+          "batch_reviewer_minutes": 900.0,
+          "single_reviewer_utilization_pct": 500.0,
+          "reviewers_required": 5,
+          "loaded_cost_per_case_usd": 135.0,
+          "loaded_batch_cost_usd": 3240.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 7.1,
+          "batch_reviewer_minutes": 170.4,
+          "single_reviewer_utilization_pct": 94.67,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 14.3,
+          "loaded_batch_cost_usd": 343.2
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 8.7,
+          "batch_reviewer_minutes": 208.8,
+          "single_reviewer_utilization_pct": 116.0,
+          "reviewers_required": 2,
+          "loaded_cost_per_case_usd": 35.3,
+          "loaded_batch_cost_usd": 847.2
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_CAPACITY_CLIFF"
+      },
+      {
+        "exception_rate_fraction": "1/2",
+        "exception_rate_pct": 50.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 39.0,
+          "batch_reviewer_minutes": 936.0,
+          "single_reviewer_utilization_pct": 520.0,
+          "reviewers_required": 6,
+          "loaded_cost_per_case_usd": 153.0,
+          "loaded_batch_cost_usd": 3672.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 7.5,
+          "batch_reviewer_minutes": 180.0,
+          "single_reviewer_utilization_pct": 100.0,
+          "reviewers_required": 1,
+          "loaded_cost_per_case_usd": 15.1,
+          "loaded_batch_cost_usd": 362.4
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 9.5,
+          "batch_reviewer_minutes": 228.0,
+          "single_reviewer_utilization_pct": 126.67,
+          "reviewers_required": 2,
+          "loaded_cost_per_case_usd": 37.1,
+          "loaded_batch_cost_usd": 890.4
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_CAPACITY_CLIFF"
+      },
+      {
+        "exception_rate_fraction": "3/5",
+        "exception_rate_pct": 60.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 42.0,
+          "batch_reviewer_minutes": 1008.0,
+          "single_reviewer_utilization_pct": 560.0,
+          "reviewers_required": 6,
+          "loaded_cost_per_case_usd": 159.0,
+          "loaded_batch_cost_usd": 3816.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 8.3,
+          "batch_reviewer_minutes": 199.2,
+          "single_reviewer_utilization_pct": 110.67,
+          "reviewers_required": 2,
+          "loaded_cost_per_case_usd": 31.7,
+          "loaded_batch_cost_usd": 760.8
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 11.1,
+          "batch_reviewer_minutes": 266.4,
+          "single_reviewer_utilization_pct": 148.0,
+          "reviewers_required": 2,
+          "loaded_cost_per_case_usd": 40.7,
+          "loaded_batch_cost_usd": 976.8
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_CAPACITY_CLIFF"
+      },
+      {
+        "exception_rate_fraction": "3/4",
+        "exception_rate_pct": 75.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 46.5,
+          "batch_reviewer_minutes": 1116.0,
+          "single_reviewer_utilization_pct": 620.0,
+          "reviewers_required": 7,
+          "loaded_cost_per_case_usd": 183.0,
+          "loaded_batch_cost_usd": 4392.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 9.5,
+          "batch_reviewer_minutes": 228.0,
+          "single_reviewer_utilization_pct": 126.67,
+          "reviewers_required": 2,
+          "loaded_cost_per_case_usd": 34.1,
+          "loaded_batch_cost_usd": 818.4
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 13.5,
+          "batch_reviewer_minutes": 324.0,
+          "single_reviewer_utilization_pct": 180.0,
+          "reviewers_required": 2,
+          "loaded_cost_per_case_usd": 46.1,
+          "loaded_batch_cost_usd": 1106.4
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_CAPACITY_CLIFF"
+      },
+      {
+        "exception_rate_fraction": "19/24",
+        "exception_rate_pct": 79.17,
+        "manual": {
+          "reviewer_touch_min_per_case": 47.75,
+          "batch_reviewer_minutes": 1146.0,
+          "single_reviewer_utilization_pct": 636.67,
+          "reviewers_required": 7,
+          "loaded_cost_per_case_usd": 185.5,
+          "loaded_batch_cost_usd": 4452.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 9.83,
+          "batch_reviewer_minutes": 236.0,
+          "single_reviewer_utilization_pct": 131.11,
+          "reviewers_required": 2,
+          "loaded_cost_per_case_usd": 34.77,
+          "loaded_batch_cost_usd": 834.4
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 14.17,
+          "batch_reviewer_minutes": 340.0,
+          "single_reviewer_utilization_pct": 188.89,
+          "reviewers_required": 2,
+          "loaded_cost_per_case_usd": 47.6,
+          "loaded_batch_cost_usd": 1142.4
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_CAPACITY_CLIFF"
+      },
+      {
+        "exception_rate_fraction": "1/1",
+        "exception_rate_pct": 100.0,
+        "manual": {
+          "reviewer_touch_min_per_case": 54.0,
+          "batch_reviewer_minutes": 1296.0,
+          "single_reviewer_utilization_pct": 720.0,
+          "reviewers_required": 8,
+          "loaded_cost_per_case_usd": 213.0,
+          "loaded_batch_cost_usd": 5112.0
+        },
+        "deterministic_rules": {
+          "reviewer_touch_min_per_case": 11.5,
+          "batch_reviewer_minutes": 276.0,
+          "single_reviewer_utilization_pct": 153.33,
+          "reviewers_required": 2,
+          "loaded_cost_per_case_usd": 38.1,
+          "loaded_batch_cost_usd": 914.4
+        },
+        "assisted_tool_user": {
+          "reviewer_touch_min_per_case": 17.5,
+          "batch_reviewer_minutes": 420.0,
+          "single_reviewer_utilization_pct": 233.33,
+          "reviewers_required": 3,
+          "loaded_cost_per_case_usd": 70.1,
+          "loaded_batch_cost_usd": 1682.4
+        },
+        "capacity_economics_recommendation": "FALLBACK_DETERMINISTIC_RULES_CAPACITY_CLIFF"
+      }
+    ]
+  },
+  "rcsa_verification": {
+    "baseline_run": {
+      "status": "PASS_WITH_ROUTED_EXCEPTIONS",
+      "process_version": "proc-v1.0",
+      "control_text_version": "ctrl-v1.0",
+      "process_changed_with_unchanged_control_text": false,
+      "total_rows": 6,
+      "verified_unaffected_rows": [
+        "RCSA-01",
+        "RCSA-02",
+        "RCSA-03",
+        "RCSA-05",
+        "RCSA-06"
+      ],
+      "routed_missing_evidence_rows": [
+        "RCSA-04"
+      ],
+      "recollection_required_rows": [],
+      "recollection_actions": [],
+      "unaffected_work_continued": true,
+      "errors": []
+    },
+    "process_change_drill": {
+      "status": "RECOLLECTION_REQUIRED_PROCESS_CHANGED",
+      "process_version": "proc-v2.0",
+      "control_text_version": "ctrl-v1.0",
+      "process_changed_with_unchanged_control_text": true,
+      "total_rows": 6,
+      "verified_unaffected_rows": [],
+      "routed_missing_evidence_rows": [],
+      "recollection_required_rows": [
+        "RCSA-01",
+        "RCSA-02",
+        "RCSA-03",
+        "RCSA-04",
+        "RCSA-05",
+        "RCSA-06"
+      ],
+      "recollection_actions": [
+        {
+          "risk_id": "RCSA-01",
+          "required_recollection": "Re-run design walkthrough, refresh 24-case frozen corpus, re-execute oracle24, re-sign v1.1 artefact"
+        },
+        {
+          "risk_id": "RCSA-02",
+          "required_recollection": "Recollect adversarial prose-trap sample, re-verify structured-only gate bypass test, re-sign model attestation"
+        },
+        {
+          "risk_id": "RCSA-03",
+          "required_recollection": "Re-verify document-store namespace isolation, re-test cross-deal negative fixtures, re-sign clause manifest"
+        },
+        {
+          "risk_id": "RCSA-04",
+          "required_recollection": "Recollect evidence-feed schema contract, re-test null-field abstention cases, verify routing queue continuity"
+        },
+        {
+          "risk_id": "RCSA-05",
+          "required_recollection": "Re-measure touch-time distributions, recompute saturation thresholds, re-test fallback switch drill"
+        },
+        {
+          "risk_id": "RCSA-06",
+          "required_recollection": "Mandatory recollection: new process walkthrough, updated OE sample population, fresh OE test period, new human+versioned sign-off"
+        }
+      ],
+      "unaffected_work_continued": false,
+      "errors": []
+    }
+  },
+  "summary_recommendation": {
+    "approved_production_route": "deterministic_rules",
+    "held_routes": [
+      "manual",
+      "assisted_tool_user"
+    ],
+    "rationale": "deterministic_rules is the ONLY route achieving 0 CRITICAL failures, pass@1 == pass@3 == pass^3 = 95.83% (23/24), p95 latency 11.58m <= 20m, and lowest loaded unit cost. assisted_tool_user suffers a 29.17 pp reliability drop from pass@3 (95.83%) to pass^3 (66.67%; 33.33% on held-out test), incurs 6 CRITICAL trial failures across 4 held-out cases triggering automatic RELEASE_HOLD, and requires a 2nd reviewer above 37.50% exception rate (falling back to rules above 15.00% on cost and 25.00% on reviewer touch time)."
+  }
+}

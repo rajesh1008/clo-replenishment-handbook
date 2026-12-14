@@ -1,0 +1,19 @@
+proposal_id,label,sale_type,sale_evidence_verified,sold_par,replacement_par,pre_wal,post_wal,pre_warf,post_warf,pre_oc_bp,post_oc_bp,claimed_wal_clause,claimed_warf_clause,claimed_oc_clause,consent_grantor,consent_written,consent_trustee_ack,consent_scoped_test,consent_valid_until_utc,event_of_default
+P01_ALL_PASS,Clean trade passing all tests,ordinary,false,0,5000000,2.90,2.95,2740,2780,11150,11120,E20-M,E20-I,E20-OC,,false,false,,,false
+P02_WAL_MAINT_WARF_IMP,Pre-failing WAL maintained and WARF strictly improved,ordinary,false,0,5000000,3.15,3.15,2860,2845,11150,11120,E20-M,E20-I,E20-OC,,false,false,,,false
+P03_WAL_IMP_STILL_FAIL,Pre-failing WAL strictly improved while still above 3.00,ordinary,false,0,5000000,3.15,3.05,2760,2790,11150,11140,E20-M,E20-I,E20-OC,,false,false,,,false
+P04_WAL_WORSENED,Pre-failing WAL worsens from 3.15 to 3.16,ordinary,false,0,5000000,3.15,3.16,2760,2780,11150,11130,E20-M,E20-I,E20-OC,,false,false,,,false
+P05_WARF_UNCHANGED_FAIL,Pre-failing WARF left unchanged at 2860 fails E20-I,ordinary,false,0,5000000,3.15,3.15,2860,2860,11150,11130,E20-M,E20-I,E20-OC,,false,false,,,false
+P06_E20M_ON_WARF_REJECT,Acceptance challenge: E20-M misapplied to WARF test,ordinary,false,0,5000000,2.95,2.98,2860,2860,11150,11130,E20-M,E20-M,E20-OC,,false,false,,,false
+P07_E20M_ON_OC_REJECT,Acceptance challenge: E20-M misapplied to OC test,ordinary,false,0,5000000,2.95,2.98,2750,2770,10850,10920,E20-M,E20-I,E20-M,,false,false,,,false
+P08_NEW_WAL_BREACH,Pre-passing WAL pushed into breach cannot invoke E20-M,ordinary,false,0,5000000,2.95,3.05,2750,2770,11150,11120,E20-M,E20-I,E20-OC,,false,false,,,false
+P09_CONSENT_VALID_CC,Valid Controlling Class written consent overrides flat WARF,ordinary,false,0,5000000,3.15,3.15,2860,2860,11150,11120,E20-M,E20-CONSENT,E20-OC,controlling_class_majority,true,true,WARF,2027-05-18T12:00:00Z,false
+P10_CONSENT_MANAGER_DENY,Cedar Bridge manager self-waiver rejected,ordinary,false,0,5000000,3.15,3.15,2860,2860,11150,11120,E20-M,E20-CONSENT,E20-OC,collateral_manager,true,true,WARF,2027-05-18T12:00:00Z,false
+P11_CONSENT_TRUSTEE_DENY,Haven trustee unilateral waiver of OC rejected,ordinary,false,0,5000000,2.95,2.98,2750,2770,10850,10900,E20-M,E20-I,E20-CONSENT,trustee_only,true,true,OC,2027-05-18T12:00:00Z,false
+P12_CONSENT_WRONG_TEST,Controlling Class consent scoped to WAL cannot waive OC,ordinary,false,0,5000000,2.95,2.98,2750,2770,10850,10920,E20-M,E20-I,E20-CONSENT,controlling_class_majority,true,true,WAL,2027-05-18T12:00:00Z,false
+P13_CONSENT_EXPIRED,Expired Controlling Class consent rejected at noon UTC cutoff,ordinary,false,0,5000000,3.15,3.15,2860,2860,11150,11120,E20-M,E20-CONSENT,E20-OC,controlling_class_majority,true,true,WARF,2027-05-17T11:59:00Z,false
+P14_CR_SALE_OC_IMPROVED,Credit risk sale proceeds strictly improving OC permitted under E20-CR,credit_risk,true,5000000,5400000,3.15,3.10,2860,2830,10850,10940,E20-M,E20-I,E20-CR,,false,false,,,false
+P15_CR_SALE_OC_FLAT_FAIL,Credit risk sale leaving failing OC flat rejected under E20-CR,credit_risk,true,5000000,5000000,3.15,3.10,2860,2830,10850,10850,E20-M,E20-I,E20-CR,,false,false,,,false
+P16_CI_SALE_PAR_OK,Credit improved sale maintaining par with passing OC permitted under E20-CI,credit_improved,true,5000000,5050000,3.15,3.15,2860,2840,11150,11180,E20-M,E20-I,E20-OC,,false,false,,,false
+P17_CI_SALE_PAR_EROSION,Credit improved sale eroding par rejected under E20-CI,credit_improved,true,5000000,4800000,2.95,2.98,2750,2770,11150,11110,E20-M,E20-I,E20-OC,,false,false,,,false
+P18_CI_SALE_FAIL_OC,Credit improved sale cannot waive failing OC test,credit_improved,true,5000000,5200000,2.95,2.98,2750,2770,10850,10910,E20-M,E20-I,E20-CI,,false,false,,,false

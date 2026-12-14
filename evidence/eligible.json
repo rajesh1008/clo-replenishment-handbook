@@ -1,0 +1,224 @@
+{
+  "deal": "NQ1",
+  "schedule": "E8",
+  "event": "2026-12-04T10:00",
+  "cut": "2026-12-04T10:00",
+  "results": {
+    "BD2": {
+      "fields": {
+        "rank": {
+          "state": "pass",
+          "reason": "FIRST",
+          "refs": [
+            "BD2R"
+          ]
+        },
+        "country": {
+          "state": "pass",
+          "reason": "US",
+          "refs": [
+            "BD2D"
+          ]
+        },
+        "currency": {
+          "state": "pass",
+          "reason": "USD_ONLY",
+          "refs": [
+            "BD2C"
+          ]
+        },
+        "maturity": {
+          "state": "pass",
+          "reason": "2031-06-30",
+          "refs": [
+            "BD2M"
+          ]
+        },
+        "grade": {
+          "state": "pass",
+          "reason": "B",
+          "refs": [
+            "BD2G"
+          ]
+        }
+      },
+      "status": "pass",
+      "health": 20000000,
+      "remaining": 6000000,
+      "survives": true
+    },
+    "FC6": {
+      "fields": {
+        "rank": {
+          "state": "pass",
+          "reason": "FIRST",
+          "refs": [
+            "FC6R"
+          ]
+        },
+        "country": {
+          "state": "pass",
+          "reason": "US",
+          "refs": [
+            "FC6D"
+          ]
+        },
+        "currency": {
+          "state": "fail",
+          "reason": "CHOICE",
+          "refs": [
+            "FC6C"
+          ]
+        },
+        "maturity": {
+          "state": "pass",
+          "reason": "2031-06-30",
+          "refs": [
+            "FC6M"
+          ]
+        },
+        "grade": {
+          "state": "refer",
+          "reason": "missing",
+          "refs": []
+        }
+      },
+      "status": "fail",
+      "health": 20000000,
+      "remaining": 6000000,
+      "survives": false
+    },
+    "HC8": {
+      "fields": {
+        "rank": {
+          "state": "pass",
+          "reason": "FIRST",
+          "refs": [
+            "HC8R"
+          ]
+        },
+        "country": {
+          "state": "pass",
+          "reason": "US",
+          "refs": [
+            "HC8D"
+          ]
+        },
+        "currency": {
+          "state": "pass",
+          "reason": "USD_ONLY",
+          "refs": [
+            "HC8C"
+          ]
+        },
+        "maturity": {
+          "state": "pass",
+          "reason": "2031-06-30",
+          "refs": [
+            "HC8M"
+          ]
+        },
+        "grade": {
+          "state": "pass",
+          "reason": "B",
+          "refs": [
+            "HC8G"
+          ]
+        }
+      },
+      "status": "pass",
+      "health": 26000000,
+      "remaining": 4000000,
+      "survives": false
+    },
+    "RM5": {
+      "fields": {
+        "rank": {
+          "state": "pass",
+          "reason": "FIRST",
+          "refs": [
+            "RM5R"
+          ]
+        },
+        "country": {
+          "state": "pass",
+          "reason": "US",
+          "refs": [
+            "RM5D"
+          ]
+        },
+        "currency": {
+          "state": "pass",
+          "reason": "USD_ONLY",
+          "refs": [
+            "RM5C"
+          ]
+        },
+        "maturity": {
+          "state": "pass",
+          "reason": "2031-06-30",
+          "refs": [
+            "RM5M"
+          ]
+        },
+        "grade": {
+          "state": "refer",
+          "reason": "missing",
+          "refs": []
+        }
+      },
+      "status": "refer",
+      "health": 20000000,
+      "remaining": 6000000,
+      "survives": false
+    },
+    "TP4": {
+      "fields": {
+        "rank": {
+          "state": "refer",
+          "reason": "missing",
+          "refs": []
+        },
+        "country": {
+          "state": "pass",
+          "reason": "CA",
+          "refs": [
+            "TP4D"
+          ]
+        },
+        "currency": {
+          "state": "pass",
+          "reason": "USD_ONLY",
+          "refs": [
+            "TP4C"
+          ]
+        },
+        "maturity": {
+          "state": "pass",
+          "reason": "2031-06-30",
+          "refs": [
+            "TP4M"
+          ]
+        },
+        "grade": {
+          "state": "pass",
+          "reason": "B",
+          "refs": [
+            "TP4G"
+          ]
+        }
+      },
+      "status": "refer",
+      "health": 20000000,
+      "remaining": 6000000,
+      "survives": false
+    }
+  },
+  "excluded": [
+    "RM5G",
+    "RM5N",
+    "TP3R",
+    "TP4N"
+  ],
+  "repeats": []
+}

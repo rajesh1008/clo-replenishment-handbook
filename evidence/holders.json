@@ -1,0 +1,150 @@
+{
+  "assignments": {
+    "0": {
+      "Amber": {
+        "old_paid": "150",
+        "new_paid": "160",
+        "total": "310",
+        "old_due": "0",
+        "new_due": "0"
+      },
+      "Flint": {
+        "old_paid": "100",
+        "new_paid": "160",
+        "total": "260",
+        "old_due": "0",
+        "new_due": "0"
+      },
+      "Moss": {
+        "old_paid": "0",
+        "new_paid": "80",
+        "total": "80",
+        "old_due": "0",
+        "new_due": "0"
+      }
+    },
+    "30": {
+      "Amber": {
+        "old_paid": "120",
+        "new_paid": "160",
+        "total": "280",
+        "old_due": "0",
+        "new_due": "0"
+      },
+      "Flint": {
+        "old_paid": "100",
+        "new_paid": "160",
+        "total": "260",
+        "old_due": "0",
+        "new_due": "0"
+      },
+      "Moss": {
+        "old_paid": "30",
+        "new_paid": "80",
+        "total": "110",
+        "old_due": "0",
+        "new_due": "0"
+      }
+    },
+    "50": {
+      "Amber": {
+        "old_paid": "100",
+        "new_paid": "160",
+        "total": "260",
+        "old_due": "0",
+        "new_due": "0"
+      },
+      "Flint": {
+        "old_paid": "100",
+        "new_paid": "160",
+        "total": "260",
+        "old_due": "0",
+        "new_due": "0"
+      },
+      "Moss": {
+        "old_paid": "50",
+        "new_paid": "80",
+        "total": "130",
+        "old_due": "0",
+        "new_due": "0"
+      }
+    }
+  },
+  "partial": {
+    "Amber": {
+      "old_paid": "432/5",
+      "new_paid": "0",
+      "total": "432/5",
+      "old_due": "168/5",
+      "new_due": "160"
+    },
+    "Flint": {
+      "old_paid": "72",
+      "new_paid": "0",
+      "total": "72",
+      "old_due": "28",
+      "new_due": "160"
+    },
+    "Moss": {
+      "old_paid": "108/5",
+      "new_paid": "0",
+      "total": "108/5",
+      "old_due": "42/5",
+      "new_due": "80"
+    }
+  },
+  "funding": {
+    "R": {
+      "waiting": {
+        "bank": 2000,
+        "protected": 120,
+        "available": 1830,
+        "margin": -70
+      },
+      "paid": {
+        "bank": 1880,
+        "protected": 0,
+        "available": 1830,
+        "margin": -70
+      },
+      "cancelled": {
+        "bank": 2000,
+        "protected": 0,
+        "available": 1950,
+        "margin": 50
+      },
+      "delayed": {
+        "bank": 2000,
+        "protected": 120,
+        "available": 1830,
+        "margin": -70
+      }
+    },
+    "T": {
+      "waiting": {
+        "bank": 1750,
+        "protected": 120,
+        "available": 1580,
+        "margin": -320
+      },
+      "paid": {
+        "bank": 1630,
+        "protected": 0,
+        "available": 1580,
+        "margin": -320
+      },
+      "cancelled": {
+        "bank": 1750,
+        "protected": 0,
+        "available": 1700,
+        "margin": -200
+      },
+      "delayed": {
+        "bank": 1750,
+        "protected": 120,
+        "available": 1580,
+        "margin": -320
+      }
+    }
+  }
+}

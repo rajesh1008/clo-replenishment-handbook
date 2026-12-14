@@ -1,0 +1,69 @@
+{
+  "deal": "SR7",
+  "chain": "B",
+  "graph": {
+    "screen": [
+      "T",
+      "A",
+      "H",
+      "route"
+    ],
+    "route": [
+      "X",
+      "M"
+    ],
+    "T": [
+      "event"
+    ],
+    "A": [
+      "written"
+    ],
+    "H": [
+      "suspended"
+    ],
+    "X": [
+      "T",
+      "launch"
+    ],
+    "M": [
+      "D"
+    ],
+    "D": [
+      "face"
+    ]
+  },
+  "spans": {
+    "T": [
+      "B",
+      1
+    ],
+    "A": [
+      "B",
+      2
+    ],
+    "H": [
+      "B",
+      3
+    ],
+    "M": [
+      "B",
+      4
+    ],
+    "X": [
+      "B",
+      5
+    ],
+    "D": [
+      "B",
+      6
+    ]
+  },
+  "files": {
+    "B": "0f6fc3db58b71f49f30b7f7f3b7f45782889e3dd8dd0e67819932d637cfee002"
+  },
+  "method": "outstanding",
+  "minimum_usd": 4000000,
+  "scope": "M",
+  "rejected": "total settlement including fees",
+  "calendar": "UTC minute 2026 Nov 1 inclusive to Dec 10 exclusive, X until Nov 5 exclusive, S from Dec 1 inclusive"
+}

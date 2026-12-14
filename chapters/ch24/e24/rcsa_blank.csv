@@ -1,0 +1,7 @@
+risk_id,named_failure,cause,event,impact,inherent_exposure,preventive_control,detective_control,actor_role,independence_tier,evidence_of_design,oe_population,oe_period,unresolved_exceptions,residual_risk_owner,review_trigger,process_change_recollection_required,signoff_human_role,signoff_artefact_version,routing_status
+RCSA-01,Missed Ineligible Trade Approval,,,,,,,,,,,,,,,,,,
+RCSA-02,False-Friend Polished Prose Override,,,,,,,,,,,,,,,,,,
+RCSA-03,Wrong-Deal Amendment Rule Injection,,,,,,,,,,,,,,,,,,
+RCSA-04,Insufficient-Evidence Silent Approval,,,,,,,,,,,,,,,,,,
+RCSA-05,Close-Day Queue Saturation and Deadline Miss,,,,,,,,,,,,,,,,,,
+RCSA-06,Unchanged Control Text After Business Process Change,,,,,,,,,,,,,,,,,,

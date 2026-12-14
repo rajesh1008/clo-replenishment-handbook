@@ -1,0 +1,5 @@
+case,event_utc,cut_utc,instrument,role,expected_chain,source_lines,review_receipt,observed_amount_usd,alternative,disposition,owner,next_evidence
+SR7-early,2026-12-01T10:00,2026-12-01T09:00,SR7,checker,BS,B4 to pending S,unavailable,,4100000 under superseded D,refer,custodian,replacement text and review
+SR7-later,2026-12-01T10:00,2026-12-01T09:40,SR7,checker,BS,B1-6 plus S1-2,BS.review,3936000,3948250 would include compensation and fee,fail M,manager,revised ticket under new review
+SR7-stale,2026-12-01T10:00,2026-12-01T09:40,SR7,checker,BS,B alone,B.review rejected,,4100000 would create false pass,refer,terms officer,restore BS and associated receipt
+EastGate,2026-12-08T14:00,2026-12-08T14:00,East Gate,trustee,East Gate letter,lettertask paragraphs 1 and 2,fictional timely Pine K39,1933600,ordinary floor short by 66400,pass reserve only,manager,check other conditions separately

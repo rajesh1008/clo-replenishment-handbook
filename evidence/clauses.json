@@ -1,0 +1,99 @@
+{
+  "09:00": {
+    "deal": "SR7",
+    "event": "2026-12-01T10:00",
+    "cut": "2026-12-01T09:00",
+    "mode": "draft",
+    "trace": [],
+    "chain": "BS",
+    "status": "refer",
+    "reason": "missing S",
+    "usd": null
+  },
+  "09:15": {
+    "deal": "SR7",
+    "event": "2026-12-01T10:00",
+    "cut": "2026-12-01T09:15",
+    "mode": "draft",
+    "trace": [
+      "text BS"
+    ],
+    "chain": "BS",
+    "status": "refer",
+    "reason": "await review",
+    "usd": null
+  },
+  "09:39": {
+    "deal": "SR7",
+    "event": "2026-12-01T10:00",
+    "cut": "2026-12-01T09:39",
+    "mode": "draft",
+    "trace": [
+      "text BS"
+    ],
+    "chain": "BS",
+    "status": "refer",
+    "reason": "await review",
+    "usd": null
+  },
+  "09:40": {
+    "deal": "SR7",
+    "event": "2026-12-01T10:00",
+    "cut": "2026-12-01T09:40",
+    "mode": "draft",
+    "trace": [
+      "text BS",
+      "review 8b72a4bb0676121c39f5a2ec96187c3e99028a0d81d48c008612e02d8ab2f722",
+      "T H A clear",
+      "lower_clean"
+    ],
+    "chain": "BS",
+    "status": "fail",
+    "reason": "M",
+    "usd": 3936000
+  },
+  "stale": {
+    "deal": "SR7",
+    "event": "2026-12-01T10:00",
+    "cut": "2026-12-01T09:40",
+    "mode": "draft",
+    "trace": [],
+    "chain": "BS",
+    "status": "refer",
+    "reason": "wrong chain",
+    "usd": null
+  },
+  "missing": {
+    "deal": "SR7",
+    "event": "2026-12-01T10:00",
+    "cut": "2026-12-01T09:40",
+    "mode": "draft",
+    "trace": [],
+    "chain": "BS",
+    "status": "refer",
+    "reason": "undefined D",
+    "usd": null
+  },
+  "nov": {
+    "deal": "SR7",
+    "event": "2026-11-30T23:59",
+    "cut": "2026-11-30T20:00",
+    "mode": "draft",
+    "trace": [
+      "text B",
+      "review 340f9ea909d459ddb52297ab5e62c1eb2b8a24125c35bd1239975d200dbc6750",
+      "T H A clear",
+      "outstanding"
+    ],
+    "chain": "B",
+    "status": "pass",
+    "reason": "M",
+    "usd": 4100000
+  },
+  "window": {
+    "amber ordinary": "fail",
+    "amber rescue": "pass",
+    "blue ordinary": "fail",
+    "blue rescue": "fail"
+  }
+}

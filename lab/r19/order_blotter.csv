@@ -1,0 +1,11 @@
+deal_id,branch,as_of_date,source,basis,facility_id,obligor,line_type,status,cash_account,trade_date,settlement_date,par_usd,carrying_value_usd,trade_price_bp,pending_par_usd,pending_cash_usd
+NQ1,R19,2027-05-10T12:00:00Z,Cedar_Bridge_Blotter,trade_date,FAC-101,Alder Logistics TLB,loan,performing,,2026-06-08,2026-06-12,15000000,15000000,10000,0,0
+NQ1,R19,2027-05-10T12:00:00Z,Cedar_Bridge_Blotter,trade_date,FAC-102,Birchwood Health TLA,loan,performing,,2026-07-10,2026-07-15,14000000,14000000,10000,0,0
+NQ1,R19,2027-05-10T12:00:00Z,Cedar_Bridge_Blotter,trade_date,FAC-103,Calder Industrial TLB,loan,performing,,2026-08-14,2026-08-20,13000000,13000000,10000,0,0
+NQ1,R19,2027-05-10T12:00:00Z,Cedar_Bridge_Blotter,trade_date,FAC-104,Drayton Packaging TLB,loan,performing,,2026-09-29,2026-10-05,12000000,12000000,10000,0,0
+NQ1,R19,2027-05-10T12:00:00Z,Cedar_Bridge_Blotter,trade_date,FAC-105,Fenwick Telecom TLA,loan,performing,,2026-11-12,2026-11-18,11000000,11000000,10000,0,0
+NQ1,R19,2027-05-10T12:00:00Z,Cedar_Bridge_Blotter,trade_date,FAC-106,Garrison Energy TLB,loan,performing,,2027-01-18,2027-01-22,10000000,10000000,10000,0,0
+NQ1,R19,2027-05-10T12:00:00Z,Cedar_Bridge_Blotter,trade_date,FAC-107,Loom Manufacturing TLB,loan,defaulted,,2026-06-15,2026-06-22,10000000,10000000,10000,0,0
+NQ1,R19,2027-05-10T12:00:00Z,Cedar_Bridge_Blotter,trade_date,FAC-108,Kiln Materials TLB,loan,unsettled_sale,,2027-05-07,2027-05-14,0,0,9800,-6000000,5880000
+NQ1,R19,2027-05-10T12:00:00Z,Cedar_Bridge_Blotter,trade_date,FAC-109,Linden Logistics TLB,loan,unsettled_purchase,,2027-05-08,2027-05-13,8000000,8000000,9500,8000000,-7600000
+NQ1,R19,2027-05-10T12:00:00Z,Cedar_Bridge_Blotter,trade_date,CASH-PRIN,Principal Collection Account,cash,principal_cash,principal,2027-05-10,2027-05-10,10280000,10280000,10000,0,-1720000

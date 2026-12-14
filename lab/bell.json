@@ -1,0 +1,9 @@
+{
+  "units": "USD millions",
+  "debt": {"Aster": 48, "Birch": 12},
+  "residual": 12,
+  "priority": ["Aster", "Birch"],
+  "repaid": {"Aster": 6},
+  "investor": ["Coast", "Birch", 3],
+  "performing": "46.5", "recovery": "3", "summary": "49.5"
+}

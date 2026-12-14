@@ -1,0 +1,9 @@
+rule,at,cut,buy,sale_count,loans_m,cash_m,base_m,confirmed_G17_m,unassigned_m,health_m,status
+Q9,570,570,TP3+TP4,0,97,3,100,6,3,20,refer
+Q9,570,582,TP3+TP4,0,97,3,100,9,0,20,fail
+Q9,600,600,TP4,0,94,6,100,6,0,20,pass
+Q9,600,600,TP3,0,93,7,100,5,0,20,pass
+I9,600,600,TP4,2,86,14,86,6,0,20,pass
+I9,600,600,TP4,3,82,18,82,6,0,20,fail
+I9,600,600,,3,78,22,78,2,0,20,fail
+I9,600,600,TP4+I3+H1,3,86,14,86,6,0,21,pass

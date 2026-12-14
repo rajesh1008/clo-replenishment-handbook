@@ -1,0 +1,513 @@
+{
+  "baseline": {
+    "deal_id": "NQ1",
+    "branch": "R19",
+    "as_of_date": "2027-05-10T12:00:00Z",
+    "currency": "USD",
+    "status": "RECONCILED",
+    "escalate": false,
+    "escalation_reasons": [],
+    "sqlite_audit": {
+      "sqlite_version": "3.53.1",
+      "queries_identical": true,
+      "total_distinct_keys": 12,
+      "presence_counts": {
+        "BOTH": 9,
+        "TRUSTEE_ONLY": 2,
+        "BLOTTER_ONLY": 1
+      },
+      "inner_join_count": 9,
+      "inner_join_dropped_ids": [
+        "CASH-INT",
+        "CASH-RES",
+        "FAC-109"
+      ]
+    },
+    "totals": {
+      "trustee_settled_loan_par_usd": 91000000,
+      "trustee_settled_loan_carrying_usd": 87000000,
+      "trustee_principal_cash_usd": 12000000,
+      "trustee_interest_cash_usd": 1500000,
+      "trustee_reserved_cash_usd": 500000,
+      "trustee_total_bank_cash_usd": 14000000,
+      "trustee_raw_total_usd": 101000000,
+      "blotter_trade_loan_par_usd": 93000000,
+      "blotter_trade_loan_carrying_usd": 93000000,
+      "blotter_projected_principal_cash_usd": 10280000,
+      "blotter_raw_total_usd": 103280000,
+      "raw_total_variance_usd": 2280000
+    },
+    "variance_decomposition": {
+      "1_unsettled_purchase_timing": {
+        "loan_par_usd": 8000000,
+        "cash_payable_usd": -7600000,
+        "net_usd": 400000
+      },
+      "2_unsettled_sale_timing": {
+        "loan_par_usd": -6000000,
+        "cash_receivable_usd": 5880000,
+        "net_usd": -120000
+      },
+      "3_cash_definition_difference": {
+        "interest_cash_usd": -1500000,
+        "reserved_cash_usd": -500000,
+        "net_usd": -2000000
+      },
+      "4_defaulted_carrying_value_difference": {
+        "haircut_rate_pct": 40.0,
+        "net_usd": 4000000
+      },
+      "5_unexplained_residual": {
+        "net_usd": 0,
+        "gross_abs_usd": 0,
+        "line_breaks": [],
+        "escalate": false
+      },
+      "total_explained_usd": 2280000,
+      "total_raw_variance_usd": 2280000
+    },
+    "subledger_bridges": {
+      "loan_carrying": {
+        "trustee_usd": 87000000,
+        "blotter_usd": 93000000,
+        "raw_variance_usd": 6000000,
+        "explained_usd": 6000000,
+        "net_residual_usd": 0,
+        "gross_abs_residual_usd": 0,
+        "reconciled": true
+      },
+      "loan_par": {
+        "trustee_usd": 91000000,
+        "blotter_usd": 93000000,
+        "raw_variance_usd": 2000000,
+        "explained_usd": 2000000,
+        "net_residual_usd": 0,
+        "gross_abs_residual_usd": 0,
+        "reconciled": true
+      },
+      "cash": {
+        "trustee_usd": 14000000,
+        "blotter_usd": 10280000,
+        "raw_variance_usd": -3720000,
+        "explained_usd": -3720000,
+        "net_residual_usd": 0,
+        "gross_abs_residual_usd": 0,
+        "reconciled": true
+      },
+      "total_portfolio_and_cash": {
+        "trustee_usd": 101000000,
+        "blotter_usd": 103280000,
+        "raw_variance_usd": 2280000,
+        "explained_usd": 2280000,
+        "net_residual_usd": 0,
+        "gross_abs_residual_usd": 0,
+        "reconciled": true
+      }
+    },
+    "oc_views": {
+      "settlement_date_eligible": {
+        "label": "Haven settlement-date eligible OC",
+        "adjusted_collateral_usd": 99000000,
+        "covered_debt_usd": 90000000,
+        "oc_ratio_fraction": "11/10",
+        "oc_ratio_pct": 110.0,
+        "trigger_fraction": "11/10",
+        "trigger_pct": 110.0,
+        "margin_usd": 0,
+        "status": "PASS"
+      },
+      "trade_date_par_reconciled": {
+        "label": "Reconciled trade-date OC (par recognition)",
+        "adjusted_collateral_usd": 99280000,
+        "covered_debt_usd": 90000000,
+        "oc_ratio_fraction": "1241/1125",
+        "oc_ratio_pct": 110.3111,
+        "trigger_fraction": "11/10",
+        "trigger_pct": 110.0,
+        "margin_usd": 280000,
+        "status": "PASS"
+      },
+      "trade_date_cost_reconciled": {
+        "label": "Reconciled trade-date OC (cost-basis recognition)",
+        "adjusted_collateral_usd": 98880000,
+        "covered_debt_usd": 90000000,
+        "oc_ratio_fraction": "412/375",
+        "oc_ratio_pct": 109.8667,
+        "trigger_fraction": "11/10",
+        "trigger_pct": 110.0,
+        "margin_usd": -120000,
+        "status": "FAIL"
+      },
+      "naive_blotter_unreconciled": {
+        "label": "Naive unreconciled blotter OC (omits default haircut)",
+        "adjusted_collateral_usd": 103280000,
+        "covered_debt_usd": 90000000,
+        "oc_ratio_fraction": "1291/1125",
+        "oc_ratio_pct": 114.7556,
+        "trigger_fraction": "11/10",
+        "trigger_pct": 110.0,
+        "margin_usd": 4280000,
+        "status": "PASS"
+      },
+      "naive_trustee_all_cash": {
+        "label": "Naive trustee all-cash OC (pools int+res cash)",
+        "adjusted_collateral_usd": 101000000,
+        "covered_debt_usd": 90000000,
+        "oc_ratio_fraction": "101/90",
+        "oc_ratio_pct": 112.2222,
+        "trigger_fraction": "11/10",
+        "trigger_pct": 110.0,
+        "margin_usd": 2000000,
+        "status": "PASS"
+      }
+    },
+    "line_items": [
+      {
+        "facility_id": "CASH-INT",
+        "obligor": "Interest Collection Account",
+        "line_type": "cash",
+        "cash_account": "interest",
+        "join_presence": "TRUSTEE_ONLY",
+        "trustee_status": "interest_cash",
+        "blotter_status": "",
+        "trustee_par_usd": 1500000,
+        "trustee_carrying_usd": 1500000,
+        "blotter_par_usd": 0,
+        "blotter_carrying_usd": 0,
+        "raw_par_diff_usd": -1500000,
+        "raw_carrying_diff_usd": -1500000,
+        "explained_par_usd": -1500000,
+        "explained_carrying_usd": -1500000,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "cash_definition_interest",
+        "reconciled": true,
+        "note": "Interest collection account on trustee report; excluded from principal-only blotter and OC"
+      },
+      {
+        "facility_id": "CASH-PRIN",
+        "obligor": "Principal Collection Account",
+        "line_type": "cash",
+        "cash_account": "principal",
+        "join_presence": "BOTH",
+        "trustee_status": "principal_cash",
+        "blotter_status": "principal_cash",
+        "trustee_par_usd": 12000000,
+        "trustee_carrying_usd": 12000000,
+        "blotter_par_usd": 10280000,
+        "blotter_carrying_usd": 10280000,
+        "raw_par_diff_usd": -1720000,
+        "raw_carrying_diff_usd": -1720000,
+        "explained_par_usd": -1720000,
+        "explained_carrying_usd": -1720000,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "unsettled_trades_cash_timing",
+        "reconciled": true,
+        "note": "Principal cash timing diff: purchase payable (-7,600,000) + sale receivable (+5,880,000)"
+      },
+      {
+        "facility_id": "CASH-RES",
+        "obligor": "Reserved Expense Account",
+        "line_type": "cash",
+        "cash_account": "reserved",
+        "join_presence": "TRUSTEE_ONLY",
+        "trustee_status": "reserved_cash",
+        "blotter_status": "",
+        "trustee_par_usd": 500000,
+        "trustee_carrying_usd": 500000,
+        "blotter_par_usd": 0,
+        "blotter_carrying_usd": 0,
+        "raw_par_diff_usd": -500000,
+        "raw_carrying_diff_usd": -500000,
+        "explained_par_usd": -500000,
+        "explained_carrying_usd": -500000,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "cash_definition_reserved",
+        "reconciled": true,
+        "note": "Reserved expense account on trustee report; excluded from principal-only blotter and OC"
+      },
+      {
+        "facility_id": "FAC-101",
+        "obligor": "Alder Logistics TLB",
+        "line_type": "loan",
+        "cash_account": "",
+        "join_presence": "BOTH",
+        "trustee_status": "performing",
+        "blotter_status": "performing",
+        "trustee_par_usd": 15000000,
+        "trustee_carrying_usd": 15000000,
+        "blotter_par_usd": 15000000,
+        "blotter_carrying_usd": 15000000,
+        "raw_par_diff_usd": 0,
+        "raw_carrying_diff_usd": 0,
+        "explained_par_usd": 0,
+        "explained_carrying_usd": 0,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "matched_performing",
+        "reconciled": true,
+        "note": "Matched performing loan"
+      },
+      {
+        "facility_id": "FAC-102",
+        "obligor": "Birchwood Health TLA",
+        "line_type": "loan",
+        "cash_account": "",
+        "join_presence": "BOTH",
+        "trustee_status": "performing",
+        "blotter_status": "performing",
+        "trustee_par_usd": 14000000,
+        "trustee_carrying_usd": 14000000,
+        "blotter_par_usd": 14000000,
+        "blotter_carrying_usd": 14000000,
+        "raw_par_diff_usd": 0,
+        "raw_carrying_diff_usd": 0,
+        "explained_par_usd": 0,
+        "explained_carrying_usd": 0,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "matched_performing",
+        "reconciled": true,
+        "note": "Matched performing loan"
+      },
+      {
+        "facility_id": "FAC-103",
+        "obligor": "Calder Industrial TLB",
+        "line_type": "loan",
+        "cash_account": "",
+        "join_presence": "BOTH",
+        "trustee_status": "performing",
+        "blotter_status": "performing",
+        "trustee_par_usd": 13000000,
+        "trustee_carrying_usd": 13000000,
+        "blotter_par_usd": 13000000,
+        "blotter_carrying_usd": 13000000,
+        "raw_par_diff_usd": 0,
+        "raw_carrying_diff_usd": 0,
+        "explained_par_usd": 0,
+        "explained_carrying_usd": 0,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "matched_performing",
+        "reconciled": true,
+        "note": "Matched performing loan"
+      },
+      {
+        "facility_id": "FAC-104",
+        "obligor": "Drayton Packaging TLB",
+        "line_type": "loan",
+        "cash_account": "",
+        "join_presence": "BOTH",
+        "trustee_status": "performing",
+        "blotter_status": "performing",
+        "trustee_par_usd": 12000000,
+        "trustee_carrying_usd": 12000000,
+        "blotter_par_usd": 12000000,
+        "blotter_carrying_usd": 12000000,
+        "raw_par_diff_usd": 0,
+        "raw_carrying_diff_usd": 0,
+        "explained_par_usd": 0,
+        "explained_carrying_usd": 0,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "matched_performing",
+        "reconciled": true,
+        "note": "Matched performing loan"
+      },
+      {
+        "facility_id": "FAC-105",
+        "obligor": "Fenwick Telecom TLA",
+        "line_type": "loan",
+        "cash_account": "",
+        "join_presence": "BOTH",
+        "trustee_status": "performing",
+        "blotter_status": "performing",
+        "trustee_par_usd": 11000000,
+        "trustee_carrying_usd": 11000000,
+        "blotter_par_usd": 11000000,
+        "blotter_carrying_usd": 11000000,
+        "raw_par_diff_usd": 0,
+        "raw_carrying_diff_usd": 0,
+        "explained_par_usd": 0,
+        "explained_carrying_usd": 0,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "matched_performing",
+        "reconciled": true,
+        "note": "Matched performing loan"
+      },
+      {
+        "facility_id": "FAC-106",
+        "obligor": "Garrison Energy TLB",
+        "line_type": "loan",
+        "cash_account": "",
+        "join_presence": "BOTH",
+        "trustee_status": "performing",
+        "blotter_status": "performing",
+        "trustee_par_usd": 10000000,
+        "trustee_carrying_usd": 10000000,
+        "blotter_par_usd": 10000000,
+        "blotter_carrying_usd": 10000000,
+        "raw_par_diff_usd": 0,
+        "raw_carrying_diff_usd": 0,
+        "explained_par_usd": 0,
+        "explained_carrying_usd": 0,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "matched_performing",
+        "reconciled": true,
+        "note": "Matched performing loan"
+      },
+      {
+        "facility_id": "FAC-107",
+        "obligor": "Loom Manufacturing TLB",
+        "line_type": "loan",
+        "cash_account": "",
+        "join_presence": "BOTH",
+        "trustee_status": "defaulted",
+        "blotter_status": "defaulted",
+        "trustee_par_usd": 10000000,
+        "trustee_carrying_usd": 6000000,
+        "blotter_par_usd": 10000000,
+        "blotter_carrying_usd": 10000000,
+        "raw_par_diff_usd": 0,
+        "raw_carrying_diff_usd": 4000000,
+        "explained_par_usd": 0,
+        "explained_carrying_usd": 4000000,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "defaulted_carrying_value",
+        "reconciled": true,
+        "note": "Defaulted loan carried at 60% (40% haircut) on trustee vs gross par on blotter"
+      },
+      {
+        "facility_id": "FAC-108",
+        "obligor": "Kiln Materials TLB",
+        "line_type": "loan",
+        "cash_account": "",
+        "join_presence": "BOTH",
+        "trustee_status": "performing",
+        "blotter_status": "unsettled_sale",
+        "trustee_par_usd": 6000000,
+        "trustee_carrying_usd": 6000000,
+        "blotter_par_usd": 0,
+        "blotter_carrying_usd": 0,
+        "raw_par_diff_usd": -6000000,
+        "raw_carrying_diff_usd": -6000000,
+        "explained_par_usd": -6000000,
+        "explained_carrying_usd": -6000000,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "unsettled_sale_timing",
+        "reconciled": true,
+        "note": "Trade-date sale (trade 2027-05-07, settle 2027-05-14 @ 9800 bp)"
+      },
+      {
+        "facility_id": "FAC-109",
+        "obligor": "Linden Logistics TLB",
+        "line_type": "loan",
+        "cash_account": "",
+        "join_presence": "BLOTTER_ONLY",
+        "trustee_status": "",
+        "blotter_status": "unsettled_purchase",
+        "trustee_par_usd": 0,
+        "trustee_carrying_usd": 0,
+        "blotter_par_usd": 8000000,
+        "blotter_carrying_usd": 8000000,
+        "raw_par_diff_usd": 8000000,
+        "raw_carrying_diff_usd": 8000000,
+        "explained_par_usd": 8000000,
+        "explained_carrying_usd": 8000000,
+        "residual_par_usd": 0,
+        "residual_carrying_usd": 0,
+        "bucket": "unsettled_purchase_timing",
+        "reconciled": true,
+        "note": "Trade-date purchase (trade 2027-05-08, settle 2027-05-13 @ 9500 bp)"
+      }
+    ]
+  },
+  "escalation_scenarios": {
+    "missing_cash_wire": {
+      "status": "ESCALATE",
+      "escalate": true,
+      "escalation_reasons": [
+        "non-zero net unexplained residual: +75,000 USD",
+        "gross line-level absolute residual: 75,000 USD"
+      ],
+      "raw_total_variance_usd": 2355000,
+      "total_explained_usd": 2280000,
+      "net_residual_usd": 75000,
+      "gross_abs_residual_usd": 75000,
+      "line_breaks": [
+        {
+          "facility_id": "CASH-PRIN",
+          "obligor": "Principal Collection Account",
+          "line_type": "cash",
+          "bucket": "unsettled_trades_cash_timing",
+          "residual_carrying_usd": 75000,
+          "residual_par_usd": 75000
+        }
+      ]
+    },
+    "unrecorded_paydown": {
+      "status": "ESCALATE",
+      "escalate": true,
+      "escalation_reasons": [
+        "offsetting line-level breaks masked in net total: gross_abs_residual=500,000 USD"
+      ],
+      "raw_total_variance_usd": 2280000,
+      "total_explained_usd": 2280000,
+      "net_residual_usd": 0,
+      "gross_abs_residual_usd": 500000,
+      "line_breaks": [
+        {
+          "facility_id": "CASH-PRIN",
+          "obligor": "Principal Collection Account",
+          "line_type": "cash",
+          "bucket": "unsettled_trades_cash_timing",
+          "residual_carrying_usd": -250000,
+          "residual_par_usd": -250000
+        },
+        {
+          "facility_id": "FAC-101",
+          "obligor": "Alder Logistics TLB",
+          "line_type": "loan",
+          "bucket": "unexplained_loan_break",
+          "residual_carrying_usd": 250000,
+          "residual_par_usd": 250000
+        }
+      ]
+    },
+    "offsetting_loan_errors": {
+      "status": "ESCALATE",
+      "escalate": true,
+      "escalation_reasons": [
+        "offsetting line-level breaks masked in net total: gross_abs_residual=1,000,000 USD"
+      ],
+      "raw_total_variance_usd": 2280000,
+      "total_explained_usd": 2280000,
+      "net_residual_usd": 0,
+      "gross_abs_residual_usd": 1000000,
+      "line_breaks": [
+        {
+          "facility_id": "FAC-101",
+          "obligor": "Alder Logistics TLB",
+          "line_type": "loan",
+          "bucket": "unexplained_loan_break",
+          "residual_carrying_usd": 500000,
+          "residual_par_usd": 500000
+        },
+        {
+          "facility_id": "FAC-102",
+          "obligor": "Birchwood Health TLA",
+          "line_type": "loan",
+          "bucket": "unexplained_loan_break",
+          "residual_carrying_usd": -500000,
+          "residual_par_usd": -500000
+        }
+      ]
+    }
+  }
+}

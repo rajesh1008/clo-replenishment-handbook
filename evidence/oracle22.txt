@@ -1,0 +1,16 @@
+=== CHAPTER 22 INDEPENDENT PROPOSAL ASSEMBLY ORACLE (oracle22.py) ===
+Deal: North Quay 1 | Branch: A22 | Business Date: 2027-05-31 | Known-At: 2027-05-31T12:00:00Z
+Signed Governing Terms SHA-256: 294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7
+Zero Unauthorised Threshold Edits Check: PASS
+
+INDEPENDENT CASE VERIFICATION (7 cases)
+  A22-C01 | PROPOSAL_READY        | rec=PROPOSE_TRADE_LIST | primary=C01-L1;C01-L4   | second=C01-L2;C01-L3   | OC=11111.11bp | worst_stress=10777.78bp (div=531000.00) | PASS
+  A22-C02 | INSUFFICIENT_EVIDENCE | rec=NO_TRADE           | primary=HOLD_CASH       | second=NONE            | OC=11111.11bp | worst_stress=11022.22bp (div=0.00) | PASS
+  A22-C03 | PROPOSAL_READY        | rec=PROPOSE_TRADE_LIST | primary=C03-L2          | second=HOLD_CASH       | OC=11111.11bp | worst_stress=10861.11bp (div=478750.00) | PASS
+  A22-C04 | NO_FEASIBLE_TRADE     | rec=NO_TRADE           | primary=HOLD_CASH       | second=NONE            | OC=11111.11bp | worst_stress=11022.22bp (div=0.00) | PASS
+  A22-C05 | PROPOSAL_READY        | rec=PROPOSE_TRADE_LIST | primary=C05-L1;C05-L2   | second=C05-L3;C05-L4   | OC=11111.11bp | worst_stress=10711.11bp (div=535000.00) | PASS
+  A22-C06 | INSUFFICIENT_EVIDENCE | rec=NO_TRADE           | primary=HOLD_CASH       | second=NONE            | OC=11111.11bp | worst_stress=11022.22bp (div=0.00) | PASS
+  A22-C07 | INSUFFICIENT_EVIDENCE | rec=NO_TRADE           | primary=HOLD_CASH       | second=NONE            | OC=11111.11bp | worst_stress=11022.22bp (div=0.00) | PASS
+
+Acceptance Challenge (A22-C02 high-spread missing rating/risk evidence -> INSUFFICIENT_EVIDENCE + NO_TRADE / HOLD_CASH): PASS
+ALL ORACLE CHECKS PASSED (7 cases: 3 PROPOSAL_READY, 3 INSUFFICIENT_EVIDENCE, 1 NO_FEASIBLE_TRADE; 100% numeric match; 0 unauthorised threshold edits; a22-key.csv verified).

@@ -1,0 +1,28 @@
+=== CHAPTER 27 INDEPENDENT STRESSED REINVESTMENT & RESEARCH PRACTICUM ORACLE (oracle27.py) ===
+Deal: North Quay 1 (P27, USD) & Severn Bridge CLO (P27-ALT, GBP) | As-Of: 2027-07-15T12:00:00Z
+
+1. PART A — COHERENT STRESSED REINVESTMENT COMPARISON (EQUITY & SENIOR OUTCOMES)
+  ENV1 Benign Baseline     | Eq: Buy=15300000 > Pay=14500000 > Cash=14100000 | Senior A Loss: 0 across all
+  ENV2 Coherent Stress     | Eq REVERSAL: Pay=7357810 > Cash=34612944/5 > Buy=6750293 | Min OC: Buy 100.89% (worst)
+  ENV3 Tail Impairment     | Eq=0 across all | Senior A Loss: Pay=2155000 < Cash=2275000 < Buy=3315000 (+USD 1,160,000 Senior risk-shift)
+  ENV4 Stress With Rebound | Eq Surge: Buy=14084000 vs Pay=12124000 (+USD 1,960,000) while Senior WAL lengthens
+
+2. PART B — EXHAUSTIVE POLICY CENSUS ON PRIMARY DATASET (lab/p27/states.csv, NQ1 USD)
+  Policies enumerated      : 9 F0 fixed + 729 F1/F2 adapted contingent + clairvoyant upper bound
+  Optimal Fixed (F0)       : ('CONTRACTUAL_PAYDOWN', 'PURCHASE_LOAN') -> EV = 17340875/2 (USD 8,670,437.50)
+  Optimal Contingent (F1/2): a1={'PD1_CALM': 'PURCHASE_LOAN', 'PD1_STRESS': 'CONTRACTUAL_PAYDOWN'} -> EV = 17642225/2 (USD 8,821,112.50)
+  Perfect Foresight (PF)   : EV = 18030625/2 (USD 9,015,312.50)
+  Implementable VOA        : +150675 USD | Illusory Clairvoyance Premium: +194200 USD (PF > Cont > Fixed -> PASS)
+  Whipsaw False-Signal     : Deployed Cont=10747575 vs Simple Fixed BUY/BUY=11352075 -> LOSS = -604500 USD -> PASS
+
+3. PART B — INDEPENDENT REPRODUCTION ON SECOND DATASET (lab/p27/alt_states.csv, Severn Bridge GBP)
+  Policies enumerated      : 9 F0 fixed + 729 F1/F2 adapted contingent + clairvoyant upper bound
+  Optimal Fixed (F0)       : ('CONTRACTUAL_PAYDOWN', 'PURCHASE_LOAN') -> EV = 19043625/2 (GBP 9,521,812.50)
+  Optimal Contingent (F1/2): a1={'PD1_CALM': 'PURCHASE_LOAN', 'PD1_STRESS': 'CONTRACTUAL_PAYDOWN'} -> EV = 19333675/2 (GBP 9,666,837.50)
+  Perfect Foresight (PF)   : EV = 39627815/4 (GBP 9,906,953.75)
+  Implementable VOA        : +145025 GBP | Illusory Clairvoyance Premium: +960465/4 GBP (PF > Cont > Fixed -> PASS)
+  Whipsaw False-Signal     : Deployed Cont=24569425/2 vs Simple Fixed BUY/BUY=25518475/2 -> LOSS = -474525 GBP -> PASS
+
+4. EVIDENCE PACK TIE-OUT   : 22/22 rows in p27-key.csv, blank.csv, and practicum27.json matched 100% -> PASS
+
+ALL CHAPTER 27 ORACLE CHECKS PASSED (12 Part A stress cases; 1,476 enumerated Part B policies across 2 datasets; zero residual).

@@ -1,0 +1,2 @@
+healthcare: healthcare share 30%; sector test passes False
+industrial: healthcare share 20%; sector test passes True

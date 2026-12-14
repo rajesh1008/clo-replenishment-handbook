@@ -1,0 +1,9 @@
+id,collateral_m,senior_m,combined_m,S,M
+paid-A,100,80,90,pass,pass
+held-A,96,80,90,pass,fail
+before-A,105,80,90,pass,pass
+after-A,97,80,90,pass,fail
+loom-A,99,80,90,pass,pass
+loom-B,96,80,90,pass,fail
+second-A,89,70,80,pass,pass
+second-B,85,70,80,pass,fail

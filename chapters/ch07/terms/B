@@ -1,0 +1,6 @@
+T|For SR7 measure before commitment at the intended commitment minute UTC from 1 November 2026 inclusive to 10 December 2026 exclusive.
+A|Written manager authority for this purchase is required.
+H|A trustee suspension bars every proposal including launch purchases.
+M|Require at least USD 4000000 of Eligible Principal under D unless X applies.
+X|Only M is waived for purchases with a trustee launch certificate during the first four calendar days of T.
+D|For M Eligible Principal equals outstanding principal in USD at the intended commitment.

@@ -1,0 +1,52 @@
+=== CHAPTER 23 INDEPENDENT TRADE-LIFECYCLE & IDEMPOTENCY ORACLE (oracle23.py) ===
+Deal: North Quay 1 | Branch: T23 | Baseline: 2027-06-07T09:00:00Z
+
+1. STATE TRANSITION MATRIX (8 x 8 = 64 pairs): 12 ALLOWED, 52 DENIED -> PASS
+   - HYPOTHETICAL_DRAFT -> COMMITTED_PENDING : DENIED (authority gate)
+   - HYPOTHETICAL_DRAFT -> SETTLED_ACTUAL    : DENIED (authority gate)
+   - COMMITTEE_APPROVED -> SETTLED_ACTUAL    : DENIED (cannot skip commit)
+   - EXPIRED -> COMMITTED_PENDING            : DENIED (stale approval blocked)
+   - Terminal states (SETTLED_ACTUAL, FAILED_SETTLEMENT, CANCELLED, EXPIRED): 0 outgoing edges -> PASS
+
+2. IDEMPOTENCY & LOST_ACK_RECOVERY CHECK: 5 same-key retries deduped, single reserve USD 2,940,000, conflicting key blocked=True -> PASS
+
+3. ACCEPTANCE CHALLENGE BRIDGE (E21: F23-B T+5 FAILED_SETTLEMENT)
+   - Actual holdings untouched : True
+   - Free cash liquidity       : USD 1,460,000 -> USD 6,260,000 (+USD 4,800,000)
+   - Pro forma OC              : 110.5111% -> 110.2889%
+   - Pro forma IC              : 132.8067% -> 128.0067%
+   - Pro forma WAL             : 3.8041 yrs -> 3.7505 yrs
+   - Pro forma Healthcare      : 19.1032% -> 14.1044%
+   - Pro forma Max Sector      : Healthcare:19.1032% -> Logistics:19.1416%
+   - Compliance epoch bump     : 0 -> 1
+   - Auto-expired approvals    : F23-E
+
+4. INDEPENDENT EVENT REPLAY (26 events; cash conservation = USD 13,000,000 at every step)
+   E01 | F23-A | DRAFT_ORDER           | APPLIED        | HYPOTHETICAL_DRAFT | ActPar=86,000,000 | Free=13,000,000 | OC=110.0000% | IC=122.1000% | WAL=3.7349 | Ep=0
+   E02 | F23-B | DRAFT_ORDER           | APPLIED        | HYPOTHETICAL_DRAFT | ActPar=86,000,000 | Free=13,000,000 | OC=110.0000% | IC=122.1000% | WAL=3.7349 | Ep=0
+   E03 | F23-C | DRAFT_ORDER           | APPLIED        | HYPOTHETICAL_DRAFT | ActPar=86,000,000 | Free=13,000,000 | OC=110.0000% | IC=122.1000% | WAL=3.7349 | Ep=0
+   E04 | F23-G | DRAFT_ORDER           | APPLIED        | HYPOTHETICAL_DRAFT | ActPar=86,000,000 | Free=13,000,000 | OC=110.0000% | IC=122.1000% | WAL=3.7349 | Ep=0
+   E05 | F23-A | APPROVE_ORDER         | APPLIED        | COMMITTEE_APPROVED | ActPar=86,000,000 | Free=13,000,000 | OC=110.0000% | IC=122.1000% | WAL=3.7349 | Ep=0
+   E06 | F23-B | APPROVE_ORDER         | APPLIED        | COMMITTEE_APPROVED | ActPar=86,000,000 | Free=13,000,000 | OC=110.0000% | IC=122.1000% | WAL=3.7349 | Ep=0
+   E07 | F23-C | APPROVE_ORDER         | APPLIED        | COMMITTEE_APPROVED | ActPar=86,000,000 | Free=13,000,000 | OC=110.0000% | IC=122.1000% | WAL=3.7349 | Ep=0
+   E08 | F23-G | APPROVE_ORDER         | APPLIED        | COMMITTEE_APPROVED | ActPar=86,000,000 | Free=13,000,000 | OC=110.0000% | IC=122.1000% | WAL=3.7349 | Ep=0
+   E09 | F23-A | COMMIT_ORDER          | APPLIED        | COMMITTED_PENDING  | ActPar=86,000,000 | Free= 9,200,000 | OC=110.2222% | IC=125.5667% | WAL=3.7689 | Ep=0
+   E10 | F23-B | COMMIT_ORDER          | APPLIED        | COMMITTED_PENDING  | ActPar=86,000,000 | Free= 4,400,000 | OC=110.4444% | IC=130.3667% | WAL=3.8232 | Ep=0
+   E11 | F23-C | COMMIT_LOST_ACK       | APPLIED        | LOST_ACK_RECOVERY  | ActPar=86,000,000 | Free= 1,460,000 | OC=110.5111% | IC=132.8067% | WAL=3.8041 | Ep=0
+   E12 | F23-C | RETRY_COMMIT_SAME_KEY | DEDUPED_REPLAY | LOST_ACK_RECOVERY  | ActPar=86,000,000 | Free= 1,460,000 | OC=110.5111% | IC=132.8067% | WAL=3.8041 | Ep=0
+   E13 | F23-C | CONFIRM_LOST_ACK      | APPLIED        | COMMITTED_PENDING  | ActPar=86,000,000 | Free= 1,460,000 | OC=110.5111% | IC=132.8067% | WAL=3.8041 | Ep=0
+   E14 | F23-D | DRAFT_ORDER           | APPLIED        | HYPOTHETICAL_DRAFT | ActPar=86,000,000 | Free= 1,460,000 | OC=110.5111% | IC=132.8067% | WAL=3.8041 | Ep=0
+   E15 | F23-D | CANCEL_ORDER          | APPLIED        | CANCELLED          | ActPar=86,000,000 | Free= 1,460,000 | OC=110.5111% | IC=132.8067% | WAL=3.8041 | Ep=0
+   E16 | F23-G | COMMIT_ORDER          | REJECTED       | EXPIRED            | ActPar=86,000,000 | Free= 1,460,000 | OC=110.5111% | IC=132.8067% | WAL=3.8041 | Ep=0
+   E17 | F23-A | SETTLE_ORDER          | APPLIED        | SETTLED_ACTUAL     | ActPar=90,000,000 | Free= 1,460,000 | OC=110.5111% | IC=132.8067% | WAL=3.8041 | Ep=0
+   E18 | F23-C | SETTLE_ORDER          | APPLIED        | SETTLED_ACTUAL     | ActPar=93,000,000 | Free= 1,460,000 | OC=110.5111% | IC=132.8067% | WAL=3.8041 | Ep=0
+   E19 | F23-E | DRAFT_ORDER           | APPLIED        | HYPOTHETICAL_DRAFT | ActPar=93,000,000 | Free= 1,460,000 | OC=110.5111% | IC=132.8067% | WAL=3.8041 | Ep=0
+   E20 | F23-E | APPROVE_ORDER         | APPLIED        | COMMITTEE_APPROVED | ActPar=93,000,000 | Free= 1,460,000 | OC=110.5111% | IC=132.8067% | WAL=3.8041 | Ep=0
+   E21 | F23-B | FAIL_SETTLEMENT       | APPLIED        | FAILED_SETTLEMENT  | ActPar=93,000,000 | Free= 6,260,000 | OC=110.2889% | IC=128.0067% | WAL=3.7505 | Ep=1
+   E22 | F23-E | COMMIT_ORDER          | REJECTED       | EXPIRED            | ActPar=93,000,000 | Free= 6,260,000 | OC=110.2889% | IC=128.0067% | WAL=3.7505 | Ep=1
+   E23 | F23-F | DRAFT_ORDER           | APPLIED        | HYPOTHETICAL_DRAFT | ActPar=93,000,000 | Free= 6,260,000 | OC=110.2889% | IC=128.0067% | WAL=3.7505 | Ep=1
+   E24 | F23-F | APPROVE_ORDER         | APPLIED        | COMMITTEE_APPROVED | ActPar=93,000,000 | Free= 6,260,000 | OC=110.2889% | IC=128.0067% | WAL=3.7505 | Ep=1
+   E25 | F23-F | COMMIT_ORDER          | APPLIED        | COMMITTED_PENDING  | ActPar=93,000,000 | Free= 2,380,000 | OC=110.4222% | IC=131.4867% | WAL=3.7443 | Ep=1
+   E26 | F23-F | SETTLE_ORDER          | APPLIED        | SETTLED_ACTUAL     | ActPar=97,000,000 | Free= 2,380,000 | OC=110.4222% | IC=131.4867% | WAL=3.7443 | Ep=1
+
+ALL ORACLE CHECKS PASSED (26 events: 23 APPLIED, 1 DEDUPED_REPLAY, 2 REJECTED; 64 state pairs; final cash conservation 2,380,000+0+10,620,000=13,000,000).

@@ -1,0 +1,10 @@
+borrower_id,borrower_name,obligor_group_id,obligor_group_name,sector,sponsor_id,parent_entity,mapping_status,verified_utc
+B31,Alder Logistics Holdings,OG-ALDER,Alder Industrial Group,Industrial,SP-MARLOW,Alder Parent Corp,VERIFIED,2027-04-18T16:00:00Z
+B32,Bramble Rail Freight,OG-BRAMBLE,Bramble Transport Group,Logistics,SP-HARBOUR,Bramble Holdings LLC,VERIFIED,2027-04-18T16:00:00Z
+B33,Crest Robotics Inc,OG-CREST,Crest Automation Group,Manufacturing,SP-KESTREL,Crest TopCo Inc,VERIFIED,2027-04-18T16:00:00Z
+B34,Downe Water Systems,OG-DOWNE,Downe Utilities Group,Utilities,SP-THAMES,Downe Infrastructure LP,VERIFIED,2027-04-18T16:00:00Z
+B35,Elm Valve Medical,OG-ELM,Elm Healthcare Group,Healthcare,SP-CEDAR,Elm Med Holdings,VERIFIED,2027-04-18T16:00:00Z
+B36,Fenway Diagnostics,OG-FENWAY,Fenway Bio Group,Healthcare,SP-CEDAR,Fenway Parent LLC,VERIFIED,2027-04-18T16:00:00Z
+B37,Gorse Grid Storage,OG-GORSE,Gorse Power Group,Energy,SP-KESTREL,Gorse Energy Corp,VERIFIED,2027-04-18T16:00:00Z
+B38,Heron Fibre Packaging,OG-HERON,Heron Packaging Group,Packaging,SP-HARBOUR,Heron Group Inc,VERIFIED,2027-04-18T16:00:00Z
+B40,Kestrel Precision Valves,OG-ALDER,Alder Industrial Group,Industrial,SP-MARLOW,Alder Parent Corp,VERIFIED,2027-04-18T16:00:00Z

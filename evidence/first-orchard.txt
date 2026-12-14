@@ -1,0 +1,11 @@
+FAIL: test_orchard (test_oc11.Coverage.test_orchard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "lab/test_oc11.py", line 66, in test_orchard
+    self.assertEqual(r['total'],expected)
+AssertionError: 97900000 != 98000000
+
+----------------------------------------------------------------------
+Ran 159 tests in 2.117s
+
+FAILED (failures=1)

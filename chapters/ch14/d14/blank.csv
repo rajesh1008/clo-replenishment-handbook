@@ -1,0 +1,9 @@
+scenario,purchased_face,clean_cash_spent,residual_principal_cash,d14_par_collateral,d14_par_oc_ratio,d14_cost_collateral,d14_cost_oc_ratio,economic_pnl
+opening,,,,,,,,
+option_a_expense_fee,,,,,,,,
+option_a_capitalised_fee,,,,,,,,
+option_b_42_lots,,,,,,,,
+option_a_interim_amort_t7,,,,,,,,
+branch_1_full_performance,,,,,,,,
+branch_2_reprice_82,,,,,,,,
+branch_3_default_45_rec,,,,,,,,

@@ -1,0 +1,30 @@
+leg_id,proposal_id,role,action,facility,borrower,sector,par_usd,price_bp,trade_date,settle_offset_days,settle_date,rank,country,currency,grade,maturity,notes
+OPEN_HC_01,BASELINE,opening_loan,hold,NQ_HC_01,B_HARBOUR_HEALTH,health,8000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,B,2030-06-30,Opening healthcare loan targeted for sale S1
+OPEN_HC_02,BASELINE,opening_loan,hold,NQ_HC_02,B_MARSH_MED,health,6000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,A,2030-09-30,Opening healthcare loan retained
+OPEN_HC_03,BASELINE,opening_loan,hold,NQ_HC_03,B_COVE_DIAG,health,6000000,10000,2027-04-26,0,2027-04-26,FIRST,CA,USD_ONLY,B,2030-12-31,Opening healthcare loan retained
+OPEN_OT_01,BASELINE,opening_loan,hold,NQ_OT_01,B_ALDER_IND,other,7000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,B,2030-06-30,Opening diversified non-healthcare loan 1
+OPEN_OT_02,BASELINE,opening_loan,hold,NQ_OT_02,B_BRAMBLE_TECH,other,7000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,A,2030-09-30,Opening diversified non-healthcare loan 2
+OPEN_OT_03,BASELINE,opening_loan,hold,NQ_OT_03,B_CEDAR_PACK,other,7000000,10000,2027-04-26,0,2027-04-26,FIRST,CA,USD_ONLY,B,2030-12-31,Opening diversified non-healthcare loan 3
+OPEN_OT_04,BASELINE,opening_loan,hold,NQ_OT_04,B_DOCK_LOGISTICS,other,7000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,B,2030-06-30,Opening diversified non-healthcare loan 4
+OPEN_OT_05,BASELINE,opening_loan,hold,NQ_OT_05,B_ELM_SERVICES,other,7000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,A,2030-09-30,Opening diversified non-healthcare loan 5
+OPEN_OT_06,BASELINE,opening_loan,hold,NQ_OT_06,B_FEN_CHEMICALS,other,7000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,B,2030-12-31,Opening diversified non-healthcare loan 6
+OPEN_OT_07,BASELINE,opening_loan,hold,NQ_OT_07,B_GABLE_FOODS,other,7000000,10000,2027-04-26,0,2027-04-26,FIRST,CA,USD_ONLY,B,2030-06-30,Opening diversified non-healthcare loan 7
+OPEN_OT_08,BASELINE,opening_loan,hold,NQ_OT_08,B_HEATH_ENERGY,other,7000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,A,2030-09-30,Opening diversified non-healthcare loan 8
+OPEN_OT_09,BASELINE,opening_loan,hold,NQ_OT_09,B_INLET_MEDIA,other,7000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,B,2030-12-31,Opening diversified non-healthcare loan 9
+OPEN_OT_10,BASELINE,opening_loan,hold,NQ_OT_10,B_JETTY_TOOLS,other,7000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,B,2030-06-30,Opening diversified non-healthcare loan 10
+OPEN_OT_11,BASELINE,opening_loan,hold,NQ_OT_11,B_KILN_MATERIALS,other,7000000,10000,2027-04-26,0,2027-04-26,FIRST,CA,USD_ONLY,A,2030-09-30,Opening diversified non-healthcare loan 11
+OPEN_CASH,BASELINE,principal_cash,hold,CASH_PRINCIPAL,TRUSTEE_ACCT,cash,3000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,A,2031-06-30,Opening cleared principal cash account
+LIAB_A,BASELINE,debt,liability,CLASS_A,NOTES_A,liability,80000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,A,2031-06-30,Senior Class A notes
+LIAB_B,BASELINE,debt,liability,CLASS_B,NOTES_B,liability,10000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,B,2031-06-30,Mezzanine Class B notes
+LIAB_EQ,BASELINE,equity,liability,EQUITY,SUB_NOTES,liability,10000000,10000,2027-04-26,0,2027-04-26,FIRST,US,USD_ONLY,B,2031-06-30,Subordinated equity tranche
+MISMATCH_S1,P17_ATOMIC_MISMATCH,proposal_leg,sell,NQ_HC_01,B_HARBOUR_HEALTH,health,8000000,9850,2027-04-26,7,2027-05-03,FIRST,US,USD_ONLY,B,2030-06-30,Atomic sale of 8m par at 98.50 settling T+7 (proceeds 7.88m)
+MISMATCH_P1,P17_ATOMIC_MISMATCH,proposal_leg,buy,NQ_CAND_MEDLINE,B_MEDLINE,health,10000000,9600,2027-04-26,3,2027-04-29,FIRST,US,USD_ONLY,B,2030-12-31,Atomic purchase of 10m par at 96.00 settling T+3 (cost 9.60m)
+ALIGNED_S1,P17_ATOMIC_ALIGNED,proposal_leg,sell,NQ_HC_01,B_HARBOUR_HEALTH,health,8000000,9850,2027-04-26,7,2027-05-03,FIRST,US,USD_ONLY,B,2030-06-30,Aligned sale of 8m par at 98.50 settling T+7
+ALIGNED_P1,P17_ATOMIC_ALIGNED,proposal_leg,buy,NQ_CAND_MEDLINE,B_MEDLINE,health,10000000,9600,2027-04-26,7,2027-05-03,FIRST,US,USD_ONLY,B,2030-12-31,Aligned purchase of 10m par at 96.00 deferred to T+7
+SALEFIRST_S1,P17_SALE_FIRST,proposal_leg,sell,NQ_HC_01,B_HARBOUR_HEALTH,health,8000000,9850,2027-04-26,3,2027-04-29,FIRST,US,USD_ONLY,B,2030-06-30,Accelerated sale settling T+3 before purchase
+SALEFIRST_P1,P17_SALE_FIRST,proposal_leg,buy,NQ_CAND_MEDLINE,B_MEDLINE,health,10000000,9600,2027-04-26,7,2027-05-03,FIRST,US,USD_ONLY,B,2030-12-31,Purchase settling T+7 funded by cleared T+3 sale proceeds
+NOSALE_P1,P17_NO_SALE,proposal_leg,buy,NQ_CAND_MEDLINE,B_MEDLINE,health,10000000,9600,2027-04-26,3,2027-04-29,FIRST,US,USD_ONLY,B,2030-12-31,Proposed sale removed: standalone purchase causes final cash and concentration breach
+CHALL_P2,P17_CHALLENGE_INELIGIBLE,proposal_leg,buy,NQ_CAND_QUARRY,B_QUARRY_LOG,other,2500000,10000,2027-04-26,3,2027-04-29,,US,USD_ONLY,B,2033-09-30,Acceptance challenge: unchanged 20% healthcare ratio yet fails eligibility (missing seniority and maturity > 2031-06-30)
+CHALL_P2_NR,P17_CHALLENGE_MISSING_RANK,proposal_leg,buy,NQ_CAND_QUARRY_NR,B_QUARRY_LOG,other,2500000,10000,2027-04-26,3,2027-04-29,,US,USD_ONLY,B,2030-06-30,Boundary challenge: unchanged 20% healthcare ratio and compliant maturity yet missing seniority triggers refer block
+CHALL_S3,P17_CHALLENGE_HC_SWAP_INELIG,proposal_leg,sell,NQ_HC_01,B_HARBOUR_HEALTH,health,8000000,10000,2027-04-26,3,2027-04-29,FIRST,US,USD_ONLY,B,2030-06-30,Matched par healthcare sale settling T+3
+CHALL_P3,P17_CHALLENGE_HC_SWAP_INELIG,proposal_leg,buy,NQ_CAND_BADHC,B_BAD_CLINIC,health,8000000,10000,2027-04-26,3,2027-04-29,SECOND,US,USD_ONLY,B,2033-09-30,Matched par healthcare purchase leaves all ratios unchanged (20% -> 20%) yet fails seniority and maturity

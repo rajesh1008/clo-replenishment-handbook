@@ -1,0 +1,18 @@
+None [(1, 2), (2, 1), (3, 0)]
+0 [(1, 2)]
+None 251 multiple
+150 1 [(0, 250)]
+240 1 [(90, 160)]
+100 0 []
+None 200 41 [(160, 200)] [(200, 160)]
+330 190 0 [] []
+None 190 31 [(160, 200)] [(190, 170)]
+None 150 0 [] []
+R {'ordinary': 150, 'extra': 0, 'unpaid': 250, 'equity': 0, 'principal': 3000, 'cash': 2000, 'debt': 77000} {'paid': [250, 400], 'unpaid': [0, 0], 'equity': 110, 'debt': 75000, 'external': 4400}
+T {'ordinary': 150, 'extra': 250, 'unpaid': 0, 'equity': 0, 'principal': 3000, 'cash': 1750, 'debt': 77000} {'paid': [0, 400], 'unpaid': [0, 0], 'equity': 360, 'debt': 75250, 'external': 4150}
+pass [125, 15, 0, 0]
+fail [100, 40, 25, 0]
+Sweep {'senior': 2500, 'equity': 0, 'held': 0, 'met': True, 'remaining': 87500}
+Restore {'senior': 1819, 'equity': 681, 'held': 0, 'met': True, 'remaining': 88181}
+09:00:00 (7, {'senior': 0, 'equity': 2500, 'held': 0, 'met': True, 'remaining': 90000})
+09:07:00 (8, {'senior': 1819, 'equity': 681, 'held': 0, 'met': True, 'remaining': 88181})

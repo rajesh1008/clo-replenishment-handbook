@@ -1,0 +1,8 @@
+scenario,t0_cash,t3_cash,t7_cash,t0_health_pct,t3_health_pct,t7_health_pct,t7_par_oc_pct,t7_cost_oc_pct,eligibility_status,t3_status,t7_status,overall_decision,binding_constraints
+P17_ATOMIC_MISMATCH,,,,,,,,,,,,,
+P17_ATOMIC_ALIGNED,,,,,,,,,,,,,
+P17_SALE_FIRST,,,,,,,,,,,,,
+P17_NO_SALE,,,,,,,,,,,,,
+P17_CHALLENGE_INELIGIBLE,,,,,,,,,,,,,
+P17_CHALLENGE_MISSING_RANK,,,,,,,,,,,,,
+P17_CHALLENGE_HC_SWAP_INELIG,,,,,,,,,,,,,

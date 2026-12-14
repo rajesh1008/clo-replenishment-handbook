@@ -1,0 +1,22 @@
+=== CHAPTER 24 INDEPENDENT STATISTICAL & CAPACITY ORACLE (oracle24.py) ===
+Deal: North Quay 1 | Branch: E24 | Frozen As-Of: 2027-06-07T12:00:00Z
+
+1. SPLIT & LEAKAGE AUDIT: 24 cases (12 train / 12 test), 5 families stratified, 0 group/obligor/date overlap -> PASS
+
+2. INDEPENDENT ROUTE CONFUSION MATRICES, RELIABILITY & WILSON 95% CIs
+  manual               | CM(TP=56,FN= 1,FP= 0,TN=15) FAR=0.0175 | pass@1=0.9028 [0.8126,0.9521] | pass@3=0.9167 | pass^3=0.8750 [0.6900,0.9566] | CRIT=1 pts=506 | RELEASE_HOLD
+  deterministic_rules  | CM(TP=57,FN= 0,FP= 3,TN=12) FAR=0.0000 | pass@1=0.9583 [0.8845,0.9857] | pass@3=0.9583 | pass^3=0.9583 [0.7976,0.9926] | CRIT=0 pts=642 | RELEASE_APPROVED
+  assisted_tool_user   | CM(TP=49,FN= 8,FP= 1,TN=14) FAR=0.1404 | pass@1=0.8611 [0.7629,0.9228] | pass@3=0.9583 | pass^3=0.6667 [0.4671,0.8203] | CRIT=6 pts=267 | RELEASE_HOLD
+
+3. SEVERITY & RELEASE-GATE INVARIANT: 1 CRITICAL missed ineligible trade (-50 pts) = 25x MINOR wording defect (-2 pts); synthetic 71/72 (+660/720) with 1 CRITICAL forces RELEASE_HOLD -> PASS
+
+4. INDEPENDENT QUEUE-CAPACITY SATURATION VERIFICATION (exact Fraction)
+  Cost fallback to rules      : e = 3/20 = 15.00% (deterministic_rules cheaper above 15.00%)
+  Touch-time fallback to rules: e = 1/4 = 25.00% (deterministic_rules less touch above 25.00%)
+  Assisted 2nd reviewer cliff : e = 3/8 = 37.50% (9/24 cases = 180.0m; 2nd rev > 37.50%)
+  Rules 1-reviewer ceiling    : e = 1/2 = 50.00% (12/24 cases = 180.0m)
+  Curve points verified       : 16 exact points x 3 routes -> PASS
+
+5. RCSA WORKPAPER ALIGNMENT: 6 rows, 20 columns match rcsa_blank.csv -> PASS
+
+ALL ORACLE24 CHECKS PASSED (24 cases, 72 trials/route, 3 routes, Wilson CIs, 16-point capacity curve, 6-row RCSA).

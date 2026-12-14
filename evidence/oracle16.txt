@@ -1,0 +1,32 @@
+=== CHAPTER 16 INDEPENDENT EXACT ORACLE (oracle16.py) ===
+Branch: C16 (NQ1) | Freeze cutoff: 2027-04-19T12:00:00Z | Lot increment: USD 250,000
+
+1. ACCEPTED FROZEN CHOICE SET
+  AL4 (Q16-01, DLR_NORTH) | borrower=B31 group=OG-ALDER (Industrial) | par=4,000,000 (16 lots) | price=9850bp | spread=425bp | clean_cost=3940000.00
+  BR6 (Q16-03, DLR_CREST) | borrower=B32 group=OG-BRAMBLE (Logistics) | par=3,500,000 (14 lots) | price=9900bp | spread=390bp | clean_cost=3465000.00
+  HK9 (Q16-11, DLR_CREST) | borrower=B38 group=OG-HERON (Packaging) | par=2,750,000 (11 lots) | price=9825bp | spread=435bp | clean_cost=2701875.00
+  KL5 (Q16-13, DLR_ALDER) | borrower=B40 group=OG-ALDER (Industrial) | par=2,250,000 (9 lots) | price=9950bp | spread=360bp | clean_cost=2238750.00
+  TOTAL ACCEPTED: 4 facilities | par=USD 12,500,000 (50 lots) | clean_cost=USD 12345625.00 | WA_price=19753/2bp | WA_spread=4057/10bp
+
+2. REJECTED DUPLICATES (SUPERSEDED & PRICE-CONFLICT BLOCKED)
+  Q16-02 | facility=BR6 | dealer=DLR_HARBOUR | price=9900bp | reason=REJECT_DUPLICATE_SUPERSEDED
+  Q16-04 | facility=CR2 | dealer=DLR_NORTH | price=9750bp | reason=REJECT_DUPLICATE_PRICE_CONFLICT
+  Q16-05 | facility=CR2 | dealer=DLR_ALDER | price=9550bp | reason=REJECT_DUPLICATE_PRICE_CONFLICT
+
+3. REJECTED STALE / EXPIRED & WITHDRAWN OFFERS
+  Q16-06 | facility=DW8 | dealer=DLR_CREST | status=FIRM | expires=2027-04-19T11:30:00Z | reason=REJECT_STALE_EXPIRED
+  Q16-07 | facility=EV5 | dealer=DLR_HARBOUR | status=FIRM | expires=2027-04-19T12:00:00Z | reason=REJECT_STALE_EXPIRED
+  Q16-08 | facility=FN3 | dealer=DLR_ALDER | status=FIRM | expires=2027-04-19T14:30:00Z | reason=REJECT_WITHDRAWN
+  Q16-09 | facility=FN3 | dealer=DLR_ALDER | status=WITHDRAWN | expires=2027-04-19T14:30:00Z | reason=REJECT_WITHDRAWN
+
+4. REJECTED INVALID LOT SIZES
+  Q16-10 | facility=GR7 | offered_par=3,100,000 (rem=100,000) | reason=REJECT_INVALID_LOT_SIZE
+
+5. REFERRED UNMAPPED OFFERS (NEVER SILENTLY DROPPED)
+  Q16-12 | facility=JM1 | dealer=DLR_HARBOUR | borrower=B39 | par=3,250,000 | price=9650bp | reason=REFER_UNMAPPED_OBLIGOR
+
+6. CONSERVATION & CRYPTOGRAPHIC FREEZE HASH
+  Quote conservation: 4 accepted + 1 referred + 8 rejected == 13 raw quotes [PASS]
+  Frozen choice-set SHA-256: d5a5419d788bd9b9196d2c1114bbeeb9c695b2d5574362d836bf3db08694b11c
+
+ALL ORACLE CHECKS PASSED.

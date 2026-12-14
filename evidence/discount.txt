@@ -1,0 +1,21 @@
+weak collection 6
+0 1/2
+1/10 1/10
+1/8 0
+1/4 -1/2
+1 -7/2
+weak collection 8
+0 1/2
+1/10 3/10
+1/8 1/4
+1/4 0
+1 -3/2
+weak collection 10
+0 1/2
+1/10 1/2
+1/8 1/2
+1/4 1/2
+1 1/2
+indifference 6 1 weak states out of eight
+indifference 8 2 weak states out of eight
+with fee [2] weak states out of twenty

@@ -1,0 +1,314 @@
+{
+  "metadata": {
+    "branch": "T28",
+    "chapter": 28,
+    "title": "Different transaction — Second-Deal Crosswalk and Least-Similar Institutional Transfer",
+    "as_of_utc": "2027-07-12T12:00:00Z",
+    "trade_date": "2027-07-12",
+    "settlement_date": "2027-07-19",
+    "day_count_basis": "ACT/365",
+    "currency": "USD",
+    "disclaimer": "All indentures, funding agreements, loans, thresholds, and cure rules in T28 are synthetic teaching instruments. Never transfer one executed deal's definitions or thresholds to another without verified document evidence."
+  },
+  "deals": {
+    "NQ1": {
+      "deal_id": "NQ1",
+      "deal_name": "North Quay 1",
+      "structure_type": "CLO_INDENTURE",
+      "institution_role": "Independent CLO SPV",
+      "manager": "Cedar Bridge Asset Management",
+      "trustee_or_agent": "Haven Trust Services",
+      "originator_or_lender": "Larch Bank (Originator / 5% Vertical Retainer)",
+      "governing_document": "North Quay 1 Synthetic Indenture (Rev 2027-05)",
+      "concentration_denominator_mode": "fixed_100m_incl_cash",
+      "fixed_denominator_usd": 100000000,
+      "sector_caps_bp": {
+        "healthcare": 2500
+      },
+      "single_obligor_cap_bp": 700,
+      "approved_domiciles": [
+        "US",
+        "CA",
+        "GB",
+        "DE"
+      ],
+      "approved_currencies": [
+        "USD_ONLY"
+      ],
+      "approved_seniorities": [
+        "FIRST"
+      ],
+      "approved_ratings": [
+        "A",
+        "B"
+      ],
+      "max_maturity_date": "2032-07-12",
+      "wal_basis": "settlement_date",
+      "wal_max_years_num": 3,
+      "wal_max_years_den": 1,
+      "oc_trigger_bp": 11000,
+      "oc_cure_mode": "SWEEP_CURE",
+      "class_a_par_usd": 80000000,
+      "class_b_par_usd": 10000000,
+      "equity_par_usd": 10000000,
+      "excess_interest_available_usd": 2500000,
+      "clauses": {
+        "denominator": "NQ1 §1.1 Concentration Denominator (Fixed Target Par USD 100m incl. Principal Cash)",
+        "concentration": "NQ1 §1.1 Concentration Limitations (25.00% Healthcare; 7.00% Single Obligor)",
+        "eligibility": "NQ1 §1.1 Eligibility Criteria (Domicile US/CA/GB/DE; First Lien; USD; Rating A/B)",
+        "wal": "NQ1 §1.1 Weighted Average Life Test (Settlement Date Basis; Max 3.00 yrs)",
+        "oc": "NQ1 §1.1 Overcollateralisation Ratio Test (Combined A+B >= 110.00%)",
+        "cure": "NQ1 §11.1(a)(i)(E) Full Excess-Interest Sweep Cure to Class A Principal"
+      }
+    },
+    "SHC": {
+      "deal_id": "SHC",
+      "deal_name": "Solway Harbour CLO",
+      "structure_type": "CLO_INDENTURE",
+      "institution_role": "Independent CLO SPV (Second Synthetic Indenture)",
+      "manager": "Firth Credit Management",
+      "trustee_or_agent": "Caledonian Corporate Trust",
+      "originator_or_lender": "External Syndicated Market / 5% Retention Holder",
+      "governing_document": "Solway Harbour CLO Synthetic Indenture (2027-07)",
+      "concentration_denominator_mode": "invested_excl_cash",
+      "fixed_denominator_usd": null,
+      "sector_caps_bp": {
+        "healthcare": 2500
+      },
+      "single_obligor_cap_bp": 700,
+      "approved_domiciles": [
+        "US",
+        "GB"
+      ],
+      "approved_currencies": [
+        "USD_ONLY"
+      ],
+      "approved_seniorities": [
+        "FIRST"
+      ],
+      "approved_ratings": [
+        "A",
+        "B"
+      ],
+      "max_maturity_date": "2032-07-12",
+      "wal_basis": "trade_date",
+      "wal_max_years_num": 3,
+      "wal_max_years_den": 1,
+      "oc_trigger_bp": 10800,
+      "oc_cure_mode": "PAR_FLUSH_RESTORE_CURE",
+      "class_a_par_usd": 80000000,
+      "class_b_par_usd": 10000000,
+      "equity_par_usd": 10000000,
+      "excess_interest_available_usd": 2500000,
+      "clauses": {
+        "denominator": "SHC §1.1 Concentration Denominator (Invested Eligible Collateral Only, Excl. Principal Cash)",
+        "concentration": "SHC §1.1 Concentration Limitations (25.00% Healthcare; 7.00% Single Obligor)",
+        "eligibility": "SHC §1.1 Eligibility Criteria (Stricter Domicile US/GB Only; First Lien; USD; Rating A/B)",
+        "wal": "SHC §1.1 Weighted Average Life Test (Trade Date Basis; Max 3.00 yrs)",
+        "oc": "SHC §1.1 Overcollateralisation Ratio Test (Combined A+B >= 108.00%)",
+        "cure": "SHC §11.1(a)(i)(E) Minimal Par-Flush / Collateral-Restore Cure (Preserves Reinvestment Par)"
+      }
+    },
+    "ALDER_CONDUIT": {
+      "deal_id": "ALDER_CONDUIT",
+      "deal_name": "Alder Regional Bank Funding Conduit",
+      "structure_type": "BANK_FUNDING_CONDUIT",
+      "institution_role": "Regional Bank On-Balance-Sheet Secured Funding Conduit (Least-Similar Transfer)",
+      "manager": "Alder Regional Bank Credit Risk Committee (Internal — No External CLO Manager)",
+      "trustee_or_agent": "Alder Treasury & Secured Funding Desk (Internal Collateral Agent)",
+      "originator_or_lender": "Pennine Wholesale Bank (Bilateral Secured Funding Lender under MLSA)",
+      "governing_document": "Master Loan & Security Agreement — Alder Funding Vehicle I (2027)",
+      "approved_domiciles": [
+        "US"
+      ],
+      "approved_currencies": [
+        "USD_ONLY"
+      ],
+      "approved_seniorities": [
+        "FIRST"
+      ],
+      "approved_ratings": [
+        "A",
+        "B"
+      ],
+      "max_maturity_date": "2032-07-12",
+      "loan_advance_rate_bp": 7500,
+      "cash_advance_rate_bp": 10000,
+      "healthcare_excess_cap_bp": 2000,
+      "single_obligor_excess_cap_bp": 700,
+      "drawn_advance_usd": 65000000,
+      "cure_mode": "T_PLUS_2_MARGIN_CALL",
+      "cure_window_business_days": 2,
+      "bank_rwa_retention_pct": 100,
+      "clauses": {
+        "borrowing_base": "MLSA §2.1 Borrowing Base = 75% Net Eligible US Loans + 100% Pledged Cash Reserve",
+        "concentration": "MLSA §1.1 Excess Concentration Deduction (>20.00% Healthcare or >7.00% Obligor Deducted from Borrowing Base)",
+        "eligibility": "MLSA §1.1 Eligible Domestic C&I Loan (Strictly US Domicile; First Lien; USD; Rating A/B)",
+        "cure": "MLSA §2.4 Mandatory Borrowing-Base Deficiency Margin Call (T+2 Business Days Bank Cash Cure)",
+        "authority": "MLSA §7.2 Alder Credit Risk Committee & Pennine Funding Lender Bilateral Consent (Zero CRE40 Derecognition)"
+      }
+    }
+  },
+  "portfolios": {
+    "P_BASE": {
+      "portfolio_id": "P_BASE",
+      "description": "Shared baseline pool: 16 performing loans (USD 80m invested; USD 20m healthcare; 14 US + 2 GB) + USD 20m cleared principal cash = USD 100m total",
+      "principal_cash_usd": 20000000,
+      "loans": [
+        {"facility_id": "L01", "obligor_id": "OBL_01", "sector": "healthcare", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 430, "maturity_date": "2030-06-18"},
+        {"facility_id": "L02", "obligor_id": "OBL_02", "sector": "healthcare", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 410, "maturity_date": "2030-06-18"},
+        {"facility_id": "L03", "obligor_id": "OBL_03", "sector": "healthcare", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 440, "maturity_date": "2030-06-18"},
+        {"facility_id": "L04", "obligor_id": "OBL_04", "sector": "healthcare", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 420, "maturity_date": "2030-06-18"},
+        {"facility_id": "L05", "obligor_id": "OBL_05", "sector": "industrial", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "A", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 350, "maturity_date": "2030-06-18"},
+        {"facility_id": "L06", "obligor_id": "OBL_06", "sector": "industrial", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 390, "maturity_date": "2030-06-18"},
+        {"facility_id": "L07", "obligor_id": "OBL_07", "sector": "industrial", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 395, "maturity_date": "2030-06-18"},
+        {"facility_id": "L08", "obligor_id": "OBL_08", "sector": "industrial", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "A", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 360, "maturity_date": "2030-06-18"},
+        {"facility_id": "L09", "obligor_id": "OBL_09", "sector": "industrial", "domicile": "GB", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 405, "maturity_date": "2030-06-18"},
+        {"facility_id": "L10", "obligor_id": "OBL_10", "sector": "industrial", "domicile": "GB", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 400, "maturity_date": "2030-06-18"},
+        {"facility_id": "L11", "obligor_id": "OBL_11", "sector": "software", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "A", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 370, "maturity_date": "2030-06-18"},
+        {"facility_id": "L12", "obligor_id": "OBL_12", "sector": "software", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 415, "maturity_date": "2030-06-18"},
+        {"facility_id": "L13", "obligor_id": "OBL_13", "sector": "software", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 425, "maturity_date": "2030-06-18"},
+        {"facility_id": "L14", "obligor_id": "OBL_14", "sector": "software", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "A", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 365, "maturity_date": "2030-06-18"},
+        {"facility_id": "L15", "obligor_id": "OBL_15", "sector": "logistics", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 385, "maturity_date": "2030-06-18"},
+        {"facility_id": "L16", "obligor_id": "OBL_16", "sector": "logistics", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "B", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 380, "maturity_date": "2030-06-18"}
+      ]
+    },
+    "P_STRESS_109": {
+      "portfolio_id": "P_STRESS_109",
+      "description": "Mild haircut stress: identical to P_BASE with USD 1.9m CCC/discount haircut on L15 -> Adjusted Collateral USD 98.1m (OC = 109.00%, fails NQ1 110% but passes SHC 108%)",
+      "principal_cash_usd": 20000000,
+      "haircut_overrides": {
+        "L15": 1900000
+      }
+    },
+    "P_STRESS_107": {
+      "portfolio_id": "P_STRESS_107",
+      "description": "Deeper haircut stress: identical to P_BASE with USD 3.7m haircuts on L15 (USD 2.0m) + L16 (USD 1.7m) -> Adjusted Collateral USD 96.3m (OC = 107.00%, fails BOTH deals to isolate SWEEP vs PAR_FLUSH cure)",
+      "principal_cash_usd": 20000000,
+      "haircut_overrides": {
+        "L15": 2000000,
+        "L16": 1700000
+      }
+    },
+    "P_SHIFTED_COMP": {
+      "portfolio_id": "P_SHIFTED_COMP",
+      "description": "Alternative portfolio composition for 2x2 counterfactuals: L16 switched from logistics to healthcare (USD 25m HC) + USD 5m cash deployed into L17_IND (USD 85m invested, USD 15m cash)",
+      "principal_cash_usd": 15000000,
+      "sector_overrides": {
+        "L16": "healthcare"
+      },
+      "extra_loans": [
+        {"facility_id": "L17_IND", "obligor_id": "OBL_17", "sector": "industrial", "domicile": "US", "seniority": "FIRST", "currency": "USD_ONLY", "rating": "A", "par_usd": 5000000, "haircut_usd": 0, "spread_bp": 375, "maturity_date": "2030-06-18"}
+      ]
+    }
+  },
+  "candidates": {
+    "NO_TRADE": {
+      "candidate_id": "NO_TRADE",
+      "description": "Hold cleared principal cash (no purchase)",
+      "is_no_trade": true
+    },
+    "C1_HC_DENOM_TRAP": {
+      "candidate_id": "C1_HC_DENOM_TRAP",
+      "description": "Buy USD 5m US first-lien Healthcare loan at par — passes NQ1 fixed 100m denominator (25.00%), fails SHC invested-only denominator (25/85 = 29.41%), triggers Alder BB deficiency",
+      "is_no_trade": false,
+      "facility_id": "FAC_C1",
+      "obligor_id": "OBL_C1",
+      "sector": "healthcare",
+      "domicile": "US",
+      "seniority": "FIRST",
+      "currency": "USD_ONLY",
+      "rating": "B",
+      "par_usd": 5000000,
+      "price_pct": 100,
+      "haircut_usd": 0,
+      "spread_bp": 450,
+      "maturity_date": "2030-06-18"
+    },
+    "C2_IND_CLEAN": {
+      "candidate_id": "C2_IND_CLEAN",
+      "description": "Buy USD 5m US first-lien Industrial loan at par — passes all three institutions and dilutes SHC healthcare share from 25.00% to 23.53%",
+      "is_no_trade": false,
+      "facility_id": "FAC_C2",
+      "obligor_id": "OBL_C2",
+      "sector": "industrial",
+      "domicile": "US",
+      "seniority": "FIRST",
+      "currency": "USD_ONLY",
+      "rating": "B",
+      "par_usd": 5000000,
+      "price_pct": 100,
+      "haircut_usd": 0,
+      "spread_bp": 410,
+      "maturity_date": "2030-06-18"
+    },
+    "C3_WAL_DATE_TRAP": {
+      "candidate_id": "C3_WAL_DATE_TRAP",
+      "description": "Buy USD 5m US first-lien Industrial loan maturing 2031-10-07 (1541d from settlement) — passes NQ1 settlement-date WAL (1093/365 = 2.9945y), fails SHC trade-date WAL (1100/365 = 3.0137y)",
+      "is_no_trade": false,
+      "facility_id": "FAC_C3",
+      "obligor_id": "OBL_C3",
+      "sector": "industrial",
+      "domicile": "US",
+      "seniority": "FIRST",
+      "currency": "USD_ONLY",
+      "rating": "B",
+      "par_usd": 5000000,
+      "price_pct": 100,
+      "haircut_usd": 0,
+      "spread_bp": 460,
+      "maturity_date": "2031-10-07"
+    },
+    "C4_DOMICILE_TRAP": {
+      "candidate_id": "C4_DOMICILE_TRAP",
+      "description": "Buy USD 5m German (DE) first-lien Industrial loan at par — passes NQ1 (US/CA/GB/DE), fails SHC stricter domicile (US/GB only), receives 0% advance rate in Alder US conduit",
+      "is_no_trade": false,
+      "facility_id": "FAC_C4",
+      "obligor_id": "OBL_C4",
+      "sector": "industrial",
+      "domicile": "DE",
+      "seniority": "FIRST",
+      "currency": "USD_ONLY",
+      "rating": "A",
+      "par_usd": 5000000,
+      "price_pct": 100,
+      "haircut_usd": 0,
+      "spread_bp": 430,
+      "maturity_date": "2030-06-18"
+    },
+    "C5_OBLIGOR_DENOM_TRAP": {
+      "candidate_id": "C5_OBLIGOR_DENOM_TRAP",
+      "description": "Buy USD 1m add-on facility to existing obligor OBL_05 (bringing OBL_05 to USD 6m) — passes NQ1 (6/100 = 6.00% <= 7%), fails SHC (6/81 = 7.41% > 7%)",
+      "is_no_trade": false,
+      "facility_id": "FAC_C5",
+      "obligor_id": "OBL_05",
+      "sector": "industrial",
+      "domicile": "US",
+      "seniority": "FIRST",
+      "currency": "USD_ONLY",
+      "rating": "A",
+      "par_usd": 1000000,
+      "price_pct": 100,
+      "haircut_usd": 0,
+      "spread_bp": 400,
+      "maturity_date": "2030-06-18"
+    },
+    "C6_MISSING_EVIDENCE": {
+      "candidate_id": "C6_MISSING_EVIDENCE",
+      "description": "Buy USD 5m Industrial loan lacking domicile and rating evidence — forces fail-closed REFER across all three institutions",
+      "is_no_trade": false,
+      "facility_id": "FAC_C6",
+      "obligor_id": "OBL_C6",
+      "sector": "industrial",
+      "domicile": "",
+      "seniority": "FIRST",
+      "currency": "USD_ONLY",
+      "rating": "",
+      "par_usd": 5000000,
+      "price_pct": 100,
+      "haircut_usd": 0,
+      "spread_bp": 480,
+      "maturity_date": "2030-06-18"
+    }
+  }
+}

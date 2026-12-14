@@ -1,0 +1,40 @@
+{
+  "chapter": 30,
+  "deal": "North Quay 1",
+  "branch": "CAP30",
+  "original_cycle_id": "CYCLE_2A_PRE_SHOCK",
+  "original_settlement_date": "2027-11-18",
+  "shocks": [
+    {
+      "shock_id": "SHOCK_2B_WITHDRAW_AND_SHIFT",
+      "reopened_cycle_id": "CYCLE_2B_REOPEN_FRESH_FEASIBLE",
+      "event_utc": "2027-11-22T15:00:00Z",
+      "withdrawn_loan_ids": ["C2-L1"],
+      "new_settlement_date": "2027-12-08",
+      "settlement_shift_days": 20,
+      "new_compliance_epoch": 2,
+      "reason": "Seller withdrew approved #1 candidate C2-L1 (Kestrel Power Transmission TLB) post-approval and settlement shifted +20 days from 2027-11-18 to 2027-12-08, crossing A4's 2027-12-01 WAL step-down (2.75y -> 2.65y).",
+      "expected_outcome": "PROPOSAL_READY"
+    },
+    {
+      "shock_id": "SHOCK_2C_SEVERE_WITHDRAWAL_NO_FEASIBLE",
+      "reopened_cycle_id": "CYCLE_2C_REOPEN_NO_FEASIBLE_SET",
+      "event_utc": "2027-11-22T17:30:00Z",
+      "withdrawn_loan_ids": ["C2-L1", "C2-L2"],
+      "new_settlement_date": "2027-12-08",
+      "settlement_shift_days": 20,
+      "new_compliance_epoch": 2,
+      "reason": "Both C2-L1 and C2-L2 withdrawn post-approval alongside +20 day settlement shift to 2027-12-08 (A4 WAL cap 2.65y); remaining offers C2-L3, C2-L4, C2-L5 each violate active binding A4 clauses, forcing a legitimate NO_FEASIBLE_SET certificate with cash-retention valuation.",
+      "expected_outcome": "NO_FEASIBLE_SET"
+    }
+  ],
+  "unknown_clause_guard_test": {
+    "scenario_id": "SCENARIO_UNKNOWN_CLAUSE_GUARD",
+    "injected_clause": {
+      "clause_id": "CAP30-ESG-CARBON-CAP",
+      "description": "Unimplemented active carbon-intensity ceiling injected to verify zero silent relaxation",
+      "max_carbon_intensity": 120
+    },
+    "expected_status": "BLOCKED_UNKNOWN_CLAUSE"
+  }
+}

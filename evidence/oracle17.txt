@@ -1,0 +1,24 @@
+=== CHAPTER 17 INDEPENDENT EXACT ORACLE (oracle17.py) ===
+Branch: P17 | Deal: NQ1 | Trade Date: 2027-04-26T12:00Z | Interim: T+3 (2027-04-29) | Final: T+7 (2027-05-03)
+
+1. OPENING BASELINE (T+0)
+  Loans Par: 97,000,000 | Cleared Cash: 3,000,000 | CPA: 100,000,000 | Covered Debt: 90,000,000
+  Opening OC: 10/9 (111.11%) >= 110.00% PASS | Opening Health: 20,000,000 (20.00%) <= 25.00% PASS
+
+2. SCENARIO LEDGER VERIFICATION (T+0 -> T+3 INTERIM -> T+7 FINAL)
+  P17_ATOMIC_MISMATCH           | T+3 cash= -6,600,000 health=30.00% (fail ) | T+7 cash= 1,280,000 health=22.00% parOC=111.42% costOC=110.98% (pass ) | elig=pass  | FINAL=FAIL
+  P17_ATOMIC_ALIGNED            | T+3 cash=  3,000,000 health=20.00% (pass ) | T+7 cash= 1,280,000 health=22.00% parOC=111.42% costOC=110.98% (pass ) | elig=pass  | FINAL=PASS
+  P17_SALE_FIRST                | T+3 cash= 10,880,000 health=12.00% (pass ) | T+7 cash= 1,280,000 health=22.00% parOC=111.42% costOC=110.98% (pass ) | elig=pass  | FINAL=PASS
+  P17_NO_SALE                   | T+3 cash= -6,600,000 health=30.00% (fail ) | T+7 cash=-6,600,000 health=30.00% parOC=111.56% costOC=111.11% (fail ) | elig=pass  | FINAL=FAIL
+  P17_CHALLENGE_INELIGIBLE      | T+3 cash=    500,000 health=20.00% (fail ) | T+7 cash=   500,000 health=20.00% parOC=111.11% costOC=111.11% (fail ) | elig=fail  | FINAL=FAIL
+  P17_CHALLENGE_MISSING_RANK    | T+3 cash=    500,000 health=20.00% (refer) | T+7 cash=   500,000 health=20.00% parOC=111.11% costOC=111.11% (refer) | elig=refer | FINAL=REFER
+  P17_CHALLENGE_HC_SWAP_INELIG  | T+3 cash=  3,000,000 health=20.00% (fail ) | T+7 cash= 3,000,000 health=20.00% parOC=111.11% costOC=111.11% (fail ) | elig=fail  | FINAL=FAIL
+
+3. KEY THEOREMS & CONSERVATION IDENTITIES
+  (a) Settlement-mismatch trap: T+3 cash = 3,000,000 - 9,600,000 = -6,600,000 (FAIL) while T+7 cash = +1,280,000 (PASS).
+      Net par build identity: (10,000,000 - 9,600,000) - (8,000,000 - 7,880,000) = +280,000 -> CPA 100,280,000 PASS.
+  (b) Sale-removal ablation: dropping S1 turns both cash (-6,600,000) and healthcare (30.00% > 25.00%) into permanent T+7 failures PASS.
+  (c) Acceptance challenge: P17_CHALLENGE_INELIGIBLE holds healthcare at 20.00% -> 20.00% (1/5) on both Base and CPA, cash +500,000, OC 111.11%,
+      yet FAILS collateral eligibility (missing rank -> refer; maturity 2033-09-30 > 2031-06-30 -> fail). Unchanged ratios never prove eligibility PASS.
+
+ALL CHAPTER 17 ORACLE CHECKS PASSED (7 scenarios, T+0/T+3/T+7 ledgers, Kleene 3-valued eligibility, exact conservation identities).

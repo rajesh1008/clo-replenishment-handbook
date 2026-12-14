@@ -1,0 +1,2 @@
+Deal A: adjusted loan 6, coverage 110.00%, passes True
+Deal B: adjusted loan 3, coverage 106.67%, passes False

@@ -1,0 +1,17 @@
+Dealer Slate none 12000 60
+Direct Larch none 12000 60
+Letter Larch band 12000 60
+Whole Larch full 12000 60
+Rim Larch band 9500 60
+Dealer [77000, 8000, 0] [77000, 7250, 0] -150
+Direct [77000, 8000, 0] [77000, 7250, 0] 600
+Letter [77000, 8000, 0] [77000, 7850, 0] 120
+Whole [77000, 8000, 0] [77000, 8050, 0] -40
+Rim [77000, 10000, 500] [77000, 10000, 350] 150
+evidence cut
+Wrong party passed arithmetic checks
+Missing ['Letter']
+{'draw': 600, 'unfunded': 0, 'repaid': 400, 'loss': 200, 'left': 0}
+{'draw': 0, 'unfunded': 600, 'repaid': 0, 'loss': 0, 'left': 400}
+GBP thousands False 2640.0 -80.0
+GBP thousands True 2737.5 17.5

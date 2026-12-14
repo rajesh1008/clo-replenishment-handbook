@@ -1,0 +1,105 @@
+{
+  "columns": [
+    "rule",
+    "source",
+    "claim",
+    "paid",
+    "interest left",
+    "principal left",
+    "senior left"
+  ],
+  "pass": [
+    [
+      "W1",
+      "interest",
+      "fees",
+      100,
+      2900,
+      5000,
+      80000
+    ],
+    [
+      "W2",
+      "interest",
+      "senior coupon",
+      1600,
+      1300,
+      5000,
+      80000
+    ],
+    [
+      "W3",
+      "interest",
+      "mezzanine coupon",
+      400,
+      900,
+      5000,
+      80000
+    ],
+    [
+      "W4",
+      "interest",
+      "equity",
+      900,
+      0,
+      5000,
+      80000
+    ],
+    [
+      "W5",
+      "principal",
+      "senior principal",
+      3000,
+      0,
+      2000,
+      77000
+    ]
+  ],
+  "fail": [
+    [
+      "W1",
+      "interest",
+      "fees",
+      100,
+      2900,
+      5000,
+      80000
+    ],
+    [
+      "W2",
+      "interest",
+      "senior coupon",
+      1600,
+      1300,
+      5000,
+      80000
+    ],
+    [
+      "W3",
+      "interest",
+      "mezzanine coupon",
+      400,
+      900,
+      5000,
+      80000
+    ],
+    [
+      "W4",
+      "interest",
+      "senior principal",
+      900,
+      0,
+      5000,
+      79100
+    ],
+    [
+      "W5",
+      "principal",
+      "senior principal",
+      3000,
+      0,
+      2000,
+      76100
+    ]
+  ]
+}

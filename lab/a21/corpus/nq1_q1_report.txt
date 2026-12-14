@@ -1,0 +1,30 @@
+DOC_ID: NQ1-RPT-2027Q1
+INSTRUMENT_ID: NQ1-IND-2026
+DEAL_ID: NQ1
+DEAL_NAME: North Quay 1 CLO Ltd.
+AMENDMENT_ID: NONE
+AMENDMENT_CHAIN: NONE
+EFFECTIVE_DATE: 2027-03-31T23:59:59Z
+KNOWN_AT: 2027-04-15T12:00:00Z
+SUPERSEDED_BY: NONE
+DOC_ROLE: trustee_report
+MANAGER: Cedar Bridge Asset Management
+TRUSTEE: Haven Corporate Trust Services
+---
+HAVEN CORPORATE TRUST SERVICES
+NORTH QUAY 1 CLO LTD. — Q1 2027 TRUSTEE SUMMARY REPORT
+Measurement Date: 31 March 2027 | Distributed: 15 April 2027
+
+IMPORTANT DISCLAIMER:
+This Trustee Summary Report is an observational numerical snapshot of portfolio holdings and test values as of 31 March 2027. It is NON-AUTHORITATIVE for contractual rule definitions, threshold limits, or amendment precedence. Always consult the executed Base Indenture and operative Supplemental Indentures for governing rules.
+
+PORTFOLIO SNAPSHOT (USD, AS OF 31 MARCH 2027):
+- Collateral Principal Amount (CPA): USD 100,000,000
+- Performing Loans Principal: USD 97,000,000
+- Cleared Principal Cash: USD 3,000,000
+- Cov-Lite Obligations Aggregate Principal: USD 24,100,000 (24.10% / 2410 bps of CPA)
+- Prior Q1 Displayed Cap (informational reference to §12.2(a) before May 2027 amendment): 30.00% (3000 bps)
+- Observed Weighted Average Life (WAL): 3.15 years
+- Observed Weighted Average Rating Factor (WARF): 2860
+- Observed Class A/B Overcollateralisation (OC) Ratio: 111.50% (11150 bps)
+- Pending Distressed Exchange / Uptier Priming Loans Held: 0 (none settled as of 31 March 2027)

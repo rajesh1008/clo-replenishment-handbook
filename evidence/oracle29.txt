@@ -1,0 +1,33 @@
+=== CHAPTER 29 INDEPENDENT INVESTMENT COMMITTEE ORACLE (oracle29.py) ===
+Deal: North Quay 1 | Branch: C29 | As-Of: 2027-07-19T12:00:00Z
+
+1. NORTH QUAY 1 BASELINE PORTFOLIO & LIABILITY FUNDING COST
+  Baseline OC Ratio : 10/9 (111.11% >= 110.00% PASS, +USD 1,000,000 cushion)
+  Baseline IC Ratio : 293/206 (142.23% >= 120.00% PASS, +USD 1,145,000 cushion)
+  Covered Debt WACD : 572.22 bp (5150/9 bp on USD 90,000,000 Class A+B)
+  Hold-Cash Equity  : USD 2,175,000/yr excess interest
+
+2. INDEPENDENT THREE-PERSPECTIVE RECONCILIATION (7 PROPOSALS)
+  P00_HOLD_CASH          | OC=10/9    | IC=293/206   | Haven=CONTRACTUALLY_COMPLIANT | RAS=0.00  bp | Stress=0.00   bp | CB=HOLD_CASH_BENCHMARK                              | LarchInfer=false | Disp=BENCHMARK_HOLD_CASH
+  P01_NORTHSTAR_CORE     | OC=10/9    | IC=763/515   | Haven=CONTRACTUALLY_COMPLIANT | RAS=407.50bp | Stress=225.00 bp | CB=RECOMMEND_APPROVE                                | LarchInfer=false | Disp=APPROVED_FOR_EXECUTION
+  P02_ALPINE_ROBOTICS    | OC=10/9    | IC=766/515   | Haven=CONTRACTUALLY_INELIGIBLE | RAS=496.00bp | Stress=108.00 bp | CB=ECONOMICALLY_ATTRACTIVE_BUT_CONTRACTUALLY_BLOCKED | LarchInfer=false | Disp=REJECTED_BINDING_INELIGIBLE
+  P03_CRESTVIEW_TAIL     | OC=167/150 | IC=307/206   | Haven=CONTRACTUALLY_COMPLIANT | RAS=120.00bp | Stress=1575.00bp | CB=DECLINE_DISCRETIONARY                            | LarchInfer=false | Disp=DECLINED_DISCRETIONARY_RISK
+  P04_MERCY_HEALTHCARE   | OC=10/9    | IC=1529/1030 | Haven=CONTRACTUALLY_INELIGIBLE | RAS=455.00bp | Stress=150.00 bp | CB=ECONOMICALLY_ATTRACTIVE_BUT_CONTRACTUALLY_BLOCKED | LarchInfer=false | Disp=REJECTED_BINDING_INELIGIBLE
+  P05_HARBOUR_AFFILIATE  | OC=10/9    | IC=305/206   | Haven=CONTRACTUALLY_COMPLIANT | RAS=386.00bp | Stress=264.00 bp | CB=DECLINE_DISCRETIONARY                            | LarchInfer=false | Disp=BLOCKED_ORIGINATOR_CAPITAL_AND_GOVERNANCE
+  P06_QUARRY_DISTRESSED  | OC=10/9    | IC=3081/2060 | Haven=CONTRACTUALLY_INELIGIBLE | RAS=-35.00bp | Stress=2160.00bp | CB=DECLINE_BOTH                                     | LarchInfer=false | Disp=REJECTED_BINDING_AND_DISCRETIONARY
+
+3. ACCEPTANCE CHALLENGE VERIFICATION (BOTH SIDES PROVEN)
+  Side (a) Economically Strong Rejected on Binding Rules :
+    - P02_ALPINE_ROBOTICS (RAS 496.00 bp, EL 24.00 bp, Stress 108.00 bp) -> REJECTED_BINDING_INELIGIBLE (NQ1-ELIG-DOMICILE: CH)
+    - P04_MERCY_HEALTHCARE (RAS 455.00 bp, EL 35.00 bp, Stress 150.00 bp) -> REJECTED_BINDING_INELIGIBLE (NQ1-CONC-SECTOR: healthcare 27.00%)
+  Side (b) 100%-Compliant Declined on Discretionary Tail/EL Risk :
+    - P03_CRESTVIEW_TAIL (Haven 14/14 PASS, OC 167/150, +USD 200k par build, +USD 350k/yr Day-1 equity carry)
+      -> DECLINED_DISCRETIONARY_RISK (EL 420.00 bp, RAS 120.00 bp < 250 bp, -52.22 bp vs debt cost, Stress 1575.00 bp, Stress OC 643/600 = 107.17%)
+  Originator Basel CRE40 Non-Inference & Implicit-Support Guard :
+    - 7/7 Larch views enforce can_infer_capital_relief_from_trustee_pass = False (USD 0 relief from deal tests; USD 11m retained; USD 6m off-tranche absent from OC/IC)
+    - P05_HARBOUR_AFFILIATE (Haven 14/14 PASS) -> BLOCKED_ORIGINATOR_CAPITAL_AND_GOVERNANCE (CRE40.24_IMPLICIT_SUPPORT_RISK; CRE40.24_ARMS_LENGTH_BREACH)
+
+4. GOVERNANCE TRUTH TABLE: 8 states -> 1 approved, 7 blocked/declined -> PASS
+5. EVIDENCE PACK TIE-OUT : 7/7 JSON proposals, 7/7 CSV rows, pack_hash=bc83efaa1af04fa1... -> PASS
+
+ALL CHAPTER 29 ORACLE CHECKS PASSED (7 proposals; 3 separated perspectives; 14 binding clauses; 5 discretionary rules; 8 governance states; zero residual).

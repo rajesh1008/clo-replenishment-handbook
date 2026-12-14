@@ -1,0 +1,128 @@
+[
+  [
+    {
+      "second": 2700,
+      "confirmed": 0,
+      "reserved": 1500000,
+      "available": 0,
+      "uncovered": 1500000,
+      "possible": false
+    },
+    {
+      "second": 2760,
+      "confirmed": 4000000,
+      "reserved": 1500000,
+      "available": 2500000,
+      "uncovered": 0,
+      "possible": false
+    },
+    {
+      "second": 2880,
+      "confirmed": 4000000,
+      "reserved": 1500000,
+      "available": 2500000,
+      "uncovered": 0,
+      "possible": false
+    },
+    {
+      "second": 2940,
+      "confirmed": 4000000,
+      "reserved": 0,
+      "available": 4000000,
+      "uncovered": 0,
+      "possible": true
+    },
+    {
+      "second": 2970,
+      "confirmed": 4000000,
+      "reserved": 0,
+      "available": 4000000,
+      "uncovered": 0,
+      "possible": false
+    }
+  ],
+  [
+    {
+      "second": 2700,
+      "confirmed": 0,
+      "reserved": 1500000,
+      "available": 0,
+      "uncovered": 1500000,
+      "possible": false
+    },
+    {
+      "second": 2760,
+      "confirmed": 4000000,
+      "reserved": 1500000,
+      "available": 2500000,
+      "uncovered": 0,
+      "possible": false
+    },
+    {
+      "second": 2880,
+      "confirmed": 4000000,
+      "reserved": 1500000,
+      "available": 2500000,
+      "uncovered": 0,
+      "possible": false
+    },
+    {
+      "second": 2940,
+      "confirmed": 4000000,
+      "reserved": 1500000,
+      "available": 2500000,
+      "uncovered": 0,
+      "possible": false
+    },
+    {
+      "second": 2970,
+      "confirmed": 4000000,
+      "reserved": 0,
+      "available": 4000000,
+      "uncovered": 0,
+      "possible": false
+    }
+  ],
+  [
+    {
+      "second": 2700,
+      "confirmed": 0,
+      "reserved": 1500000,
+      "available": 0,
+      "uncovered": 1500000,
+      "possible": false
+    },
+    {
+      "second": 2760,
+      "confirmed": 4000000,
+      "reserved": 1500000,
+      "available": 2500000,
+      "uncovered": 0,
+      "possible": false
+    },
+    {
+      "second": 2880,
+      "confirmed": 4000000,
+      "reserved": 1500000,
+      "available": 2500000,
+      "uncovered": 0,
+      "possible": false
+    },
+    {
+      "second": 2940,
+      "confirmed": 4000000,
+      "reserved": 1500000,
+      "available": 2500000,
+      "uncovered": 0,
+      "possible": false
+    },
+    {
+      "second": 2970,
+      "confirmed": 4000000,
+      "reserved": 1500000,
+      "available": 2500000,
+      "uncovered": 0,
+      "possible": false
+    }
+  ]
+]

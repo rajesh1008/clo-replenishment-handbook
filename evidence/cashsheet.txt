@@ -1,0 +1,1 @@
+14 cumulative snapshots reconciled, including both boundary seconds and final settlement.

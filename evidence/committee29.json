@@ -1,0 +1,2076 @@
+{
+  "metadata": {
+    "branch": "C29",
+    "chapter": 29,
+    "title": "Investment committee defence \u2014 Three-Perspective Replenishment Pack",
+    "deal": "North Quay 1",
+    "deal_id": "NQ1",
+    "as_of_utc": "2027-07-19T12:00:00Z",
+    "trade_date": "2027-07-19",
+    "settlement_date": "2027-07-26",
+    "currency": "USD",
+    "day_count_basis": "ACT/365",
+    "disclaimer": "All North Quay 1 indenture terms, loan proposals, internal credit metrics, and Basel CRE40 illustrations in C29 are synthetic teaching fixtures. Passing CLO compliance tests never proves bank-level regulatory capital relief."
+  },
+  "entities": {
+    "trustee": {
+      "name": "Haven Trust Services",
+      "short_name": "Haven",
+      "role": "TRUSTEE_CONTRACTUAL_COMPLIANCE",
+      "authority_scope": "BINDING_CONTRACTUAL_ONLY"
+    },
+    "manager": {
+      "name": "Cedar Bridge Asset Management",
+      "short_name": "Cedar Bridge",
+      "role": "COLLATERAL_MANAGER_ECONOMIC_JUDGEMENT",
+      "authority_scope": "DISCRETIONARY_JUDGEMENT_SEPARATED_FROM_BINDING"
+    },
+    "originator": {
+      "name": "Larch Bank",
+      "short_name": "Larch",
+      "role": "ORIGINATING_BANK_CAPITAL_AND_RETAINED_RISK",
+      "authority_scope": "BANK_REGULATORY_PERIMETER_CRE40"
+    }
+  },
+  "baseline_summary": {
+    "existing_performing_par_usd": 95000000,
+    "cleared_principal_cash_usd": 5000000,
+    "adjusted_collateral_usd": 100000000,
+    "covered_debt_ab_usd": 90000000,
+    "scheduled_interest_ab_usd": 5150000,
+    "weighted_avg_debt_cost_bp_exact": "5150/9",
+    "weighted_avg_debt_cost_bp": "572.22",
+    "baseline_oc_ratio_exact": "10/9",
+    "baseline_oc_ratio_pct": "111.11%",
+    "baseline_ic_ratio_exact": "293/206",
+    "baseline_ic_ratio_pct": "142.23%",
+    "baseline_equity_excess_interest_usd": 2175000
+  },
+  "acceptance_challenge_matrix": {
+    "approved_for_execution": [
+      "P01_NORTHSTAR_CORE"
+    ],
+    "challenge_a_strong_economics_rejected_binding": [
+      "P02_ALPINE_ROBOTICS",
+      "P04_MERCY_HEALTHCARE"
+    ],
+    "challenge_b_compliant_declined_discretionary": [
+      "P03_CRESTVIEW_TAIL"
+    ],
+    "originator_cre40_implicit_support_blocked": [
+      "P05_HARBOUR_AFFILIATE"
+    ],
+    "all_larch_views_enforce_cre40_non_inference": true,
+    "all_views_strictly_separated": true
+  },
+  "proposals": [
+    {
+      "proposal_id": "P00_HOLD_CASH",
+      "label": "Hold Cash Benchmark (No Purchase)",
+      "is_hold_cash": true,
+      "obligor_name": "Cleared Principal Cash Account",
+      "sector": "cash",
+      "par_usd": 0,
+      "purchase_price_bp": 10000,
+      "purchase_cost_usd": 0,
+      "haven_trustee_view": {
+        "perspective_role": "TRUSTEE_CONTRACTUAL_COMPLIANCE",
+        "entity": "Haven Trust Services",
+        "authority_scope": "BINDING_CONTRACTUAL_ONLY",
+        "governing_document": "North Quay 1 Synthetic Indenture (Branch C29, Rev 2027-07)",
+        "forbidden_considerations": [
+          "discretionary_expected_loss",
+          "manager_ras_hurdle",
+          "tail_risk_appetite",
+          "tranche_agency_preference",
+          "bank_basel_cre40_capital_relief"
+        ],
+        "discount_obligation_haircut_applied": false,
+        "post_adjusted_collateral_usd": 100000000,
+        "post_oc_ratio_exact": "10/9",
+        "post_oc_ratio_pct": "111.11%",
+        "post_oc_cushion_usd": 1000000,
+        "post_ic_ratio_exact": "293/206",
+        "post_ic_ratio_pct": "142.23%",
+        "post_ic_cushion_usd": 1145000,
+        "post_was_bp": "400.00",
+        "post_wal_years": "2.8000",
+        "post_warf": "2600.00",
+        "post_warr_bp": "6000.00",
+        "binding_clause_count": 14,
+        "binding_clauses_passed": 14,
+        "binding_clause_results": {
+          "NQ1-ELIG-SENIORITY": {
+            "clause_id": "NQ1-ELIG-SENIORITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 First-Lien Senior Secured Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "FIRST",
+            "limit": "FIRST",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-CCY": {
+            "clause_id": "NQ1-ELIG-CCY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 USD Denomination Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "USD",
+            "limit": "USD",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-DOMICILE": {
+            "clause_id": "NQ1-ELIG-DOMICILE",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Approved Obligor Domicile (US/CA/GB/DE Only)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "US",
+            "limit": "US/CA/GB/DE",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-RATING": {
+            "clause_id": "NQ1-ELIG-RATING",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Verified Rating in {A, B} (No CCC/Unrated)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "A (verified=True)",
+            "limit": "A/B & verified=True",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-MATURITY": {
+            "clause_id": "NQ1-ELIG-MATURITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Stated Maturity <= 2032-07-19",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "2027-07-26",
+            "limit": "<= 2032-07-19",
+            "slack": "1820 days"
+          },
+          "NQ1-CASH-BUDGET": {
+            "clause_id": "NQ1-CASH-BUDGET",
+            "clause_text": "NQ1 \u00a712.2 Reinvestment Criteria \u2014 Purchase Cost <= Cleared Principal Cash",
+            "category": "cash_budget",
+            "pass": true,
+            "actual": "USD 0",
+            "limit": "<= USD 5,000,000",
+            "slack": "USD 5,000,000"
+          },
+          "NQ1-CONC-SECTOR": {
+            "clause_id": "NQ1-CONC-SECTOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Sector <= 25.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "healthcare 2200.00 bp",
+            "limit": "<= 2500 bp",
+            "slack": "300.00 bp"
+          },
+          "NQ1-CONC-OBLIGOR": {
+            "clause_id": "NQ1-CONC-OBLIGOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Obligor <= 7.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "500.00 bp",
+            "limit": "<= 700 bp",
+            "slack": "200.00 bp"
+          },
+          "NQ1-QUAL-WAS": {
+            "clause_id": "NQ1-QUAL-WAS",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAS >= 400 bp",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "400.00 bp",
+            "limit": ">= 400 bp",
+            "slack": "0.00 bp"
+          },
+          "NQ1-QUAL-WAL": {
+            "clause_id": "NQ1-QUAL-WAL",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAL <= 3.00 years",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2.8000 yrs",
+            "limit": "<= 3.00 yrs",
+            "slack": "0.2000 yrs"
+          },
+          "NQ1-QUAL-WARF": {
+            "clause_id": "NQ1-QUAL-WARF",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARF <= 2700",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2600.00",
+            "limit": "<= 2700",
+            "slack": "100.00"
+          },
+          "NQ1-QUAL-WARR": {
+            "clause_id": "NQ1-QUAL-WARR",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARR >= 58.00%",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "6000.00 bp",
+            "limit": ">= 5800 bp",
+            "slack": "200.00 bp"
+          },
+          "NQ1-COV-OC": {
+            "clause_id": "NQ1-COV-OC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B OC >= 110.00% (Discount < 85 carried at cost)",
+            "category": "coverage",
+            "pass": true,
+            "actual": "111.11% (10/9)",
+            "limit": ">= 110.00%",
+            "slack": "111.11 bp (USD 1,000,000)"
+          },
+          "NQ1-COV-IC": {
+            "clause_id": "NQ1-COV-IC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B IC >= 120.00%",
+            "category": "coverage",
+            "pass": true,
+            "actual": "142.23% (293/206)",
+            "limit": ">= 120.00%",
+            "slack": "2223.30 bp (USD 1,145,000)"
+          }
+        },
+        "breached_binding_clauses": [],
+        "verdict": "CONTRACTUALLY_COMPLIANT",
+        "certificate_statement": "HAVEN TRUSTEE CERTIFICATE: Proposal P00_HOLD_CASH satisfies all 14/14 binding North Quay 1 Indenture rules (OC 111.11%, IC 142.23%). This certificate confirms contractual permissibility only; Haven expresses no opinion on manager economic desirability or originating-bank regulatory capital."
+      },
+      "cedar_bridge_manager_view": {
+        "perspective_role": "COLLATERAL_MANAGER_ECONOMIC_JUDGEMENT",
+        "entity": "Cedar Bridge Asset Management",
+        "authority_scope": "DISCRETIONARY_JUDGEMENT_SEPARATED_FROM_BINDING",
+        "policy_id": "CB-IC-POLICY-2027-C29",
+        "binding_override_permitted": false,
+        "haven_binding_verdict_observed": "CONTRACTUALLY_COMPLIANT",
+        "economics": {
+          "gross_spread_bp": "0.00",
+          "annual_pd_bp": "0.00",
+          "lgd_bp": "0.00",
+          "expected_loss_bp_exact": "0",
+          "expected_loss_bp": "0.00",
+          "risk_adjusted_spread_bp_exact": "0",
+          "risk_adjusted_spread_bp": "0.00",
+          "all_in_risk_adjusted_yield_bp": "250.00",
+          "clo_weighted_avg_debt_cost_bp": "572.22",
+          "spread_over_debt_cost_bp": "0.00",
+          "stress_loss_bp_exact": "0",
+          "stress_loss_bp": "0.00",
+          "stressed_single_default_loss_usd": "0.00",
+          "stressed_single_default_oc_ratio_exact": "10/9",
+          "stressed_single_default_oc_pct": "111.11%",
+          "stressed_single_default_oc_breach": false,
+          "day1_equity_carry_delta_usd": 0,
+          "annual_expected_loss_usd": "0.00",
+          "net_risk_adjusted_carry_delta_usd": "0.00",
+          "par_build_usd": 0,
+          "affiliate_overpayment_usd": 0
+        },
+        "tranche_attribution": {
+          "who_gains": "Senior Class A & B (preserves USD 5.0m risk-free principal cash cushion)",
+          "who_bears_risk": "Subordinated Equity (bears cash-drag opportunity cost at 250 bp)",
+          "agency_conflict_flag": false
+        },
+        "discretionary_policy_results": {},
+        "discretionary_objections": [],
+        "verdict": "HOLD_CASH_BENCHMARK"
+      },
+      "larch_originator_view": {
+        "perspective_role": "ORIGINATING_BANK_CAPITAL_AND_RETAINED_RISK",
+        "entity": "Larch Bank",
+        "authority_scope": "BANK_REGULATORY_PERIMETER_CRE40",
+        "structure_id": "TRAD_CLO",
+        "reporting_ccy": "USD",
+        "can_infer_capital_relief_from_trustee_pass": false,
+        "recognized_relief_from_trustee_certificate_usd": 0,
+        "retained_perimeter": {
+          "funded_vertical_strip_usd": 5000000,
+          "off_tranche_liquidity_facility_usd": 4000000,
+          "off_tranche_rep_warranty_usd": 2000000,
+          "total_retained_economic_usd": 11000000,
+          "off_tranche_absent_from_trustee_usd": 6000000
+        },
+        "rwa_boundary": {
+          "unsecuritised_fallback_rwa_usd": 100000000,
+          "illustrative_cre40_proven_rwa_usd": 11550000,
+          "illustrative_rwa_relief_at_risk_usd": 88450000,
+          "rwa_relief_proven_by_deal_tests_alone_usd": 0
+        },
+        "larch_vertical_5pct_el_share_usd": "0.00",
+        "originator_affiliated_source": false,
+        "implicit_support_flag": false,
+        "cre40_flags": [],
+        "capital_status": "NON_INFERENCE_CONFIRMED",
+        "cre40_non_inference_statement": "NON-INFERENCE ATTESTATION (BCBS CRE40.24): A passing Haven trustee compliance certificate verifies SPV indenture covenants only and NEVER establishes legal true sale, significant risk transfer (SRT), absence of implicit support, or bank-level RWA relief for Larch Bank. Recognized capital relief inferred from CLO replenishment tests alone is strictly USD 0.",
+        "capital_assessment_note": "Proposal P00_HOLD_CASH introduces no originator implicit-support flag (Haven verdict: CONTRACTUALLY_COMPLIANT). However, Larch strictly refuses to infer any bank-level Basel CRE40.24 capital relief from Haven's trustee compliance certificate; independent legal true-sale, quantitative SRT, and supervisory reviews remain mandatory.",
+        "basel_citations": [
+          "BCBS CRE40.24 (Operational Requirements for Traditional Securitisations \u2014 Legal True Sale, SRT, No Implicit Support)",
+          "BCBS CRE40.20 (100% Credit Conversion Factor for Off-Balance-Sheet Securitisation Commitments)",
+          "BCBS CRE40.50 (Securitisation RWA Cap at Unsecuritised Pool RWA)",
+          "US 12 CFR \u00a7217.42(g) & EU CRR Art 250 (Implicit Support Prohibition and Capital Relief Disqualification)"
+        ]
+      },
+      "committee_disposition": "BENCHMARK_HOLD_CASH",
+      "committee_summary": "Zero-trade baseline preserving USD 5,000,000 cleared principal cash at 250 bp."
+    },
+    {
+      "proposal_id": "P01_NORTHSTAR_CORE",
+      "label": "Northstar Logistics First-Lien Term Loan (Core Recommended Buy)",
+      "is_hold_cash": false,
+      "obligor_name": "Northstar Logistics Systems Inc.",
+      "sector": "logistics",
+      "par_usd": 5000000,
+      "purchase_price_bp": 10000,
+      "purchase_cost_usd": 5000000,
+      "haven_trustee_view": {
+        "perspective_role": "TRUSTEE_CONTRACTUAL_COMPLIANCE",
+        "entity": "Haven Trust Services",
+        "authority_scope": "BINDING_CONTRACTUAL_ONLY",
+        "governing_document": "North Quay 1 Synthetic Indenture (Branch C29, Rev 2027-07)",
+        "forbidden_considerations": [
+          "discretionary_expected_loss",
+          "manager_ras_hurdle",
+          "tail_risk_appetite",
+          "tranche_agency_preference",
+          "bank_basel_cre40_capital_relief"
+        ],
+        "discount_obligation_haircut_applied": false,
+        "post_adjusted_collateral_usd": 100000000,
+        "post_oc_ratio_exact": "10/9",
+        "post_oc_ratio_pct": "111.11%",
+        "post_oc_cushion_usd": 1000000,
+        "post_ic_ratio_exact": "763/515",
+        "post_ic_ratio_pct": "148.16%",
+        "post_ic_cushion_usd": 1450000,
+        "post_was_bp": "403.00",
+        "post_wal_years": "2.8100",
+        "post_warf": "2590.00",
+        "post_warr_bp": "6025.00",
+        "binding_clause_count": 14,
+        "binding_clauses_passed": 14,
+        "binding_clause_results": {
+          "NQ1-ELIG-SENIORITY": {
+            "clause_id": "NQ1-ELIG-SENIORITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 First-Lien Senior Secured Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "FIRST",
+            "limit": "FIRST",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-CCY": {
+            "clause_id": "NQ1-ELIG-CCY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 USD Denomination Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "USD",
+            "limit": "USD",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-DOMICILE": {
+            "clause_id": "NQ1-ELIG-DOMICILE",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Approved Obligor Domicile (US/CA/GB/DE Only)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "US",
+            "limit": "US/CA/GB/DE",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-RATING": {
+            "clause_id": "NQ1-ELIG-RATING",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Verified Rating in {A, B} (No CCC/Unrated)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "B (verified=True)",
+            "limit": "A/B & verified=True",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-MATURITY": {
+            "clause_id": "NQ1-ELIG-MATURITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Stated Maturity <= 2032-07-19",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "2030-07-19",
+            "limit": "<= 2032-07-19",
+            "slack": "731 days"
+          },
+          "NQ1-CASH-BUDGET": {
+            "clause_id": "NQ1-CASH-BUDGET",
+            "clause_text": "NQ1 \u00a712.2 Reinvestment Criteria \u2014 Purchase Cost <= Cleared Principal Cash",
+            "category": "cash_budget",
+            "pass": true,
+            "actual": "USD 5,000,000",
+            "limit": "<= USD 5,000,000",
+            "slack": "USD 0"
+          },
+          "NQ1-CONC-SECTOR": {
+            "clause_id": "NQ1-CONC-SECTOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Sector <= 25.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "logistics 2300.00 bp",
+            "limit": "<= 2500 bp",
+            "slack": "200.00 bp"
+          },
+          "NQ1-CONC-OBLIGOR": {
+            "clause_id": "NQ1-CONC-OBLIGOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Obligor <= 7.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "500.00 bp",
+            "limit": "<= 700 bp",
+            "slack": "200.00 bp"
+          },
+          "NQ1-QUAL-WAS": {
+            "clause_id": "NQ1-QUAL-WAS",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAS >= 400 bp",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "403.00 bp",
+            "limit": ">= 400 bp",
+            "slack": "3.00 bp"
+          },
+          "NQ1-QUAL-WAL": {
+            "clause_id": "NQ1-QUAL-WAL",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAL <= 3.00 years",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2.8100 yrs",
+            "limit": "<= 3.00 yrs",
+            "slack": "0.1900 yrs"
+          },
+          "NQ1-QUAL-WARF": {
+            "clause_id": "NQ1-QUAL-WARF",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARF <= 2700",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2590.00",
+            "limit": "<= 2700",
+            "slack": "110.00"
+          },
+          "NQ1-QUAL-WARR": {
+            "clause_id": "NQ1-QUAL-WARR",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARR >= 58.00%",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "6025.00 bp",
+            "limit": ">= 5800 bp",
+            "slack": "225.00 bp"
+          },
+          "NQ1-COV-OC": {
+            "clause_id": "NQ1-COV-OC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B OC >= 110.00% (Discount < 85 carried at cost)",
+            "category": "coverage",
+            "pass": true,
+            "actual": "111.11% (10/9)",
+            "limit": ">= 110.00%",
+            "slack": "111.11 bp (USD 1,000,000)"
+          },
+          "NQ1-COV-IC": {
+            "clause_id": "NQ1-COV-IC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B IC >= 120.00%",
+            "category": "coverage",
+            "pass": true,
+            "actual": "148.16% (763/515)",
+            "limit": ">= 120.00%",
+            "slack": "2815.53 bp (USD 1,450,000)"
+          }
+        },
+        "breached_binding_clauses": [],
+        "verdict": "CONTRACTUALLY_COMPLIANT",
+        "certificate_statement": "HAVEN TRUSTEE CERTIFICATE: Proposal P01_NORTHSTAR_CORE satisfies all 14/14 binding North Quay 1 Indenture rules (OC 111.11%, IC 148.16%). This certificate confirms contractual permissibility only; Haven expresses no opinion on manager economic desirability or originating-bank regulatory capital."
+      },
+      "cedar_bridge_manager_view": {
+        "perspective_role": "COLLATERAL_MANAGER_ECONOMIC_JUDGEMENT",
+        "entity": "Cedar Bridge Asset Management",
+        "authority_scope": "DISCRETIONARY_JUDGEMENT_SEPARATED_FROM_BINDING",
+        "policy_id": "CB-IC-POLICY-2027-C29",
+        "binding_override_permitted": false,
+        "haven_binding_verdict_observed": "CONTRACTUALLY_COMPLIANT",
+        "economics": {
+          "gross_spread_bp": "460.00",
+          "annual_pd_bp": "150.00",
+          "lgd_bp": "3500.00",
+          "expected_loss_bp_exact": "105/2",
+          "expected_loss_bp": "52.50",
+          "risk_adjusted_spread_bp_exact": "815/2",
+          "risk_adjusted_spread_bp": "407.50",
+          "all_in_risk_adjusted_yield_bp": "807.50",
+          "clo_weighted_avg_debt_cost_bp": "572.22",
+          "spread_over_debt_cost_bp": "235.28",
+          "stress_loss_bp_exact": "225",
+          "stress_loss_bp": "225.00",
+          "stressed_single_default_loss_usd": "2500000.00",
+          "stressed_single_default_oc_ratio_exact": "13/12",
+          "stressed_single_default_oc_pct": "108.33%",
+          "stressed_single_default_oc_breach": true,
+          "day1_equity_carry_delta_usd": 305000,
+          "annual_expected_loss_usd": "26250.00",
+          "net_risk_adjusted_carry_delta_usd": "278750.00",
+          "par_build_usd": 0,
+          "affiliate_overpayment_usd": 0
+        },
+        "tranche_attribution": {
+          "who_gains": "Aligned across Equity (+USD 278750.00/yr net risk-adjusted carry) and Class A/B (WARF 2590.00, high RAS 407.50 bp)",
+          "who_bears_risk": "Standard diversified first-lien credit risk within Cedar Bridge tail-loss budget",
+          "agency_conflict_flag": false
+        },
+        "discretionary_policy_results": {
+          "CB-DISC-RAS": {
+            "rule_id": "CB-DISC-RAS",
+            "rule_text": "Risk-Adjusted Spread (Spread - Annual Expected Loss) >= 250 bp hurdle",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "407.50 bp",
+            "hurdle": ">= 250 bp",
+            "slack": "157.50 bp"
+          },
+          "CB-DISC-DEBT-SPREAD": {
+            "rule_id": "CB-DISC-DEBT-SPREAD",
+            "rule_text": "All-In Risk-Adjusted Yield (SOFR + RAS) >= CLO Weighted-Average Debt Cost (572.22 bp)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "235.28 bp (all-in RA yield 807.50 bp vs WACD 572.22 bp)",
+            "hurdle": ">= 0 bp",
+            "slack": "235.28 bp"
+          },
+          "CB-DISC-TAIL": {
+            "rule_id": "CB-DISC-TAIL",
+            "rule_text": "Downside Stress Loss (3x PD * (LGD + 15%)) <= 600 bp discretionary tail ceiling",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "225.00 bp (stressed default OC 108.33%)",
+            "hurdle": "<= 600 bp",
+            "slack": "375.00 bp"
+          },
+          "CB-DISC-HEADROOM": {
+            "rule_id": "CB-DISC-HEADROOM",
+            "rule_text": "Post-Trade Sector Concentration Headroom >= 100 bp (avoid zero-buffer cap pinning)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "200.00 bp",
+            "hurdle": ">= 100 bp (when compliant)",
+            "slack": "100.00 bp"
+          },
+          "CB-DISC-AFFILIATE-GOVERNANCE": {
+            "rule_id": "CB-DISC-AFFILIATE-GOVERNANCE",
+            "rule_text": "Arm's-Length Fair-Value Execution Verified (No Off-Market Affiliate Transfer or Side-Letter)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "overprice=0 bp (USD 0), arms_length=True, implicit_support=False",
+            "hurdle": "overprice <= 0 bp & arms_length=True & implicit_support=False",
+            "slack": "0 bp"
+          }
+        },
+        "discretionary_objections": [],
+        "verdict": "RECOMMEND_APPROVE"
+      },
+      "larch_originator_view": {
+        "perspective_role": "ORIGINATING_BANK_CAPITAL_AND_RETAINED_RISK",
+        "entity": "Larch Bank",
+        "authority_scope": "BANK_REGULATORY_PERIMETER_CRE40",
+        "structure_id": "TRAD_CLO",
+        "reporting_ccy": "USD",
+        "can_infer_capital_relief_from_trustee_pass": false,
+        "recognized_relief_from_trustee_certificate_usd": 0,
+        "retained_perimeter": {
+          "funded_vertical_strip_usd": 5000000,
+          "off_tranche_liquidity_facility_usd": 4000000,
+          "off_tranche_rep_warranty_usd": 2000000,
+          "total_retained_economic_usd": 11000000,
+          "off_tranche_absent_from_trustee_usd": 6000000
+        },
+        "rwa_boundary": {
+          "unsecuritised_fallback_rwa_usd": 100000000,
+          "illustrative_cre40_proven_rwa_usd": 11550000,
+          "illustrative_rwa_relief_at_risk_usd": 88450000,
+          "rwa_relief_proven_by_deal_tests_alone_usd": 0
+        },
+        "larch_vertical_5pct_el_share_usd": "1312.50",
+        "originator_affiliated_source": false,
+        "implicit_support_flag": false,
+        "cre40_flags": [],
+        "capital_status": "NON_INFERENCE_CONFIRMED",
+        "cre40_non_inference_statement": "NON-INFERENCE ATTESTATION (BCBS CRE40.24): A passing Haven trustee compliance certificate verifies SPV indenture covenants only and NEVER establishes legal true sale, significant risk transfer (SRT), absence of implicit support, or bank-level RWA relief for Larch Bank. Recognized capital relief inferred from CLO replenishment tests alone is strictly USD 0.",
+        "capital_assessment_note": "Proposal P01_NORTHSTAR_CORE introduces no originator implicit-support flag (Haven verdict: CONTRACTUALLY_COMPLIANT). However, Larch strictly refuses to infer any bank-level Basel CRE40.24 capital relief from Haven's trustee compliance certificate; independent legal true-sale, quantitative SRT, and supervisory reviews remain mandatory.",
+        "basel_citations": [
+          "BCBS CRE40.24 (Operational Requirements for Traditional Securitisations \u2014 Legal True Sale, SRT, No Implicit Support)",
+          "BCBS CRE40.20 (100% Credit Conversion Factor for Off-Balance-Sheet Securitisation Commitments)",
+          "BCBS CRE40.50 (Securitisation RWA Cap at Unsecuritised Pool RWA)",
+          "US 12 CFR \u00a7217.42(g) & EU CRR Art 250 (Implicit Support Prohibition and Capital Relief Disqualification)"
+        ]
+      },
+      "committee_disposition": "APPROVED_FOR_EXECUTION",
+      "committee_summary": "Passes all 14 Haven binding indenture clauses, meets every Cedar Bridge risk-adjusted spread and tail-risk hurdle, and triggers no Larch CRE40 implicit-support flag (with explicit Basel CRE40 non-inference retained)."
+    },
+    {
+      "proposal_id": "P02_ALPINE_ROBOTICS",
+      "label": "Alpine Precision Robotics AG (Acceptance Challenge A: Economically Best, Binding Eligibility Rejected)",
+      "is_hold_cash": false,
+      "obligor_name": "Alpine Precision Robotics AG",
+      "sector": "technology",
+      "par_usd": 5000000,
+      "purchase_price_bp": 10000,
+      "purchase_cost_usd": 5000000,
+      "haven_trustee_view": {
+        "perspective_role": "TRUSTEE_CONTRACTUAL_COMPLIANCE",
+        "entity": "Haven Trust Services",
+        "authority_scope": "BINDING_CONTRACTUAL_ONLY",
+        "governing_document": "North Quay 1 Synthetic Indenture (Branch C29, Rev 2027-07)",
+        "forbidden_considerations": [
+          "discretionary_expected_loss",
+          "manager_ras_hurdle",
+          "tail_risk_appetite",
+          "tranche_agency_preference",
+          "bank_basel_cre40_capital_relief"
+        ],
+        "discount_obligation_haircut_applied": false,
+        "post_adjusted_collateral_usd": 100000000,
+        "post_oc_ratio_exact": "10/9",
+        "post_oc_ratio_pct": "111.11%",
+        "post_oc_cushion_usd": 1000000,
+        "post_ic_ratio_exact": "766/515",
+        "post_ic_ratio_pct": "148.74%",
+        "post_ic_cushion_usd": 1480000,
+        "post_was_bp": "406.00",
+        "post_wal_years": "2.7850",
+        "post_warf": "2560.00",
+        "post_warr_bp": "6050.00",
+        "binding_clause_count": 14,
+        "binding_clauses_passed": 13,
+        "binding_clause_results": {
+          "NQ1-ELIG-SENIORITY": {
+            "clause_id": "NQ1-ELIG-SENIORITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 First-Lien Senior Secured Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "FIRST",
+            "limit": "FIRST",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-CCY": {
+            "clause_id": "NQ1-ELIG-CCY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 USD Denomination Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "USD",
+            "limit": "USD",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-DOMICILE": {
+            "clause_id": "NQ1-ELIG-DOMICILE",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Approved Obligor Domicile (US/CA/GB/DE Only)",
+            "category": "eligibility",
+            "pass": false,
+            "actual": "CH",
+            "limit": "US/CA/GB/DE",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-RATING": {
+            "clause_id": "NQ1-ELIG-RATING",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Verified Rating in {A, B} (No CCC/Unrated)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "A (verified=True)",
+            "limit": "A/B & verified=True",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-MATURITY": {
+            "clause_id": "NQ1-ELIG-MATURITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Stated Maturity <= 2032-07-19",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "2030-01-19",
+            "limit": "<= 2032-07-19",
+            "slack": "912 days"
+          },
+          "NQ1-CASH-BUDGET": {
+            "clause_id": "NQ1-CASH-BUDGET",
+            "clause_text": "NQ1 \u00a712.2 Reinvestment Criteria \u2014 Purchase Cost <= Cleared Principal Cash",
+            "category": "cash_budget",
+            "pass": true,
+            "actual": "USD 5,000,000",
+            "limit": "<= USD 5,000,000",
+            "slack": "USD 0"
+          },
+          "NQ1-CONC-SECTOR": {
+            "clause_id": "NQ1-CONC-SECTOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Sector <= 25.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "technology 2400.00 bp",
+            "limit": "<= 2500 bp",
+            "slack": "100.00 bp"
+          },
+          "NQ1-CONC-OBLIGOR": {
+            "clause_id": "NQ1-CONC-OBLIGOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Obligor <= 7.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "500.00 bp",
+            "limit": "<= 700 bp",
+            "slack": "200.00 bp"
+          },
+          "NQ1-QUAL-WAS": {
+            "clause_id": "NQ1-QUAL-WAS",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAS >= 400 bp",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "406.00 bp",
+            "limit": ">= 400 bp",
+            "slack": "6.00 bp"
+          },
+          "NQ1-QUAL-WAL": {
+            "clause_id": "NQ1-QUAL-WAL",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAL <= 3.00 years",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2.7850 yrs",
+            "limit": "<= 3.00 yrs",
+            "slack": "0.2150 yrs"
+          },
+          "NQ1-QUAL-WARF": {
+            "clause_id": "NQ1-QUAL-WARF",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARF <= 2700",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2560.00",
+            "limit": "<= 2700",
+            "slack": "140.00"
+          },
+          "NQ1-QUAL-WARR": {
+            "clause_id": "NQ1-QUAL-WARR",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARR >= 58.00%",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "6050.00 bp",
+            "limit": ">= 5800 bp",
+            "slack": "250.00 bp"
+          },
+          "NQ1-COV-OC": {
+            "clause_id": "NQ1-COV-OC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B OC >= 110.00% (Discount < 85 carried at cost)",
+            "category": "coverage",
+            "pass": true,
+            "actual": "111.11% (10/9)",
+            "limit": ">= 110.00%",
+            "slack": "111.11 bp (USD 1,000,000)"
+          },
+          "NQ1-COV-IC": {
+            "clause_id": "NQ1-COV-IC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B IC >= 120.00%",
+            "category": "coverage",
+            "pass": true,
+            "actual": "148.74% (766/515)",
+            "limit": ">= 120.00%",
+            "slack": "2873.79 bp (USD 1,480,000)"
+          }
+        },
+        "breached_binding_clauses": [
+          "NQ1-ELIG-DOMICILE"
+        ],
+        "verdict": "CONTRACTUALLY_INELIGIBLE",
+        "certificate_statement": "HAVEN TRUSTEE REFUSAL: Proposal P02_ALPINE_ROBOTICS breaches binding indenture clause(s) NQ1-ELIG-DOMICILE. Settlement is contractually blocked regardless of economic attractiveness unless an executed, noteholder-consented amendment takes effect."
+      },
+      "cedar_bridge_manager_view": {
+        "perspective_role": "COLLATERAL_MANAGER_ECONOMIC_JUDGEMENT",
+        "entity": "Cedar Bridge Asset Management",
+        "authority_scope": "DISCRETIONARY_JUDGEMENT_SEPARATED_FROM_BINDING",
+        "policy_id": "CB-IC-POLICY-2027-C29",
+        "binding_override_permitted": false,
+        "haven_binding_verdict_observed": "CONTRACTUALLY_INELIGIBLE",
+        "economics": {
+          "gross_spread_bp": "520.00",
+          "annual_pd_bp": "80.00",
+          "lgd_bp": "3000.00",
+          "expected_loss_bp_exact": "24",
+          "expected_loss_bp": "24.00",
+          "risk_adjusted_spread_bp_exact": "496",
+          "risk_adjusted_spread_bp": "496.00",
+          "all_in_risk_adjusted_yield_bp": "896.00",
+          "clo_weighted_avg_debt_cost_bp": "572.22",
+          "spread_over_debt_cost_bp": "323.78",
+          "stress_loss_bp_exact": "108",
+          "stress_loss_bp": "108.00",
+          "stressed_single_default_loss_usd": "2250000.00",
+          "stressed_single_default_oc_ratio_exact": "391/360",
+          "stressed_single_default_oc_pct": "108.61%",
+          "stressed_single_default_oc_breach": true,
+          "day1_equity_carry_delta_usd": 335000,
+          "annual_expected_loss_usd": "12000.00",
+          "net_risk_adjusted_carry_delta_usd": "323000.00",
+          "par_build_usd": 0,
+          "affiliate_overpayment_usd": 0
+        },
+        "tranche_attribution": {
+          "who_gains": "Aligned across Equity (+USD 323000.00/yr net risk-adjusted carry) and Class A/B (WARF 2560.00, high RAS 496.00 bp)",
+          "who_bears_risk": "Standard diversified first-lien credit risk within Cedar Bridge tail-loss budget",
+          "agency_conflict_flag": false
+        },
+        "discretionary_policy_results": {
+          "CB-DISC-RAS": {
+            "rule_id": "CB-DISC-RAS",
+            "rule_text": "Risk-Adjusted Spread (Spread - Annual Expected Loss) >= 250 bp hurdle",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "496.00 bp",
+            "hurdle": ">= 250 bp",
+            "slack": "246.00 bp"
+          },
+          "CB-DISC-DEBT-SPREAD": {
+            "rule_id": "CB-DISC-DEBT-SPREAD",
+            "rule_text": "All-In Risk-Adjusted Yield (SOFR + RAS) >= CLO Weighted-Average Debt Cost (572.22 bp)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "323.78 bp (all-in RA yield 896.00 bp vs WACD 572.22 bp)",
+            "hurdle": ">= 0 bp",
+            "slack": "323.78 bp"
+          },
+          "CB-DISC-TAIL": {
+            "rule_id": "CB-DISC-TAIL",
+            "rule_text": "Downside Stress Loss (3x PD * (LGD + 15%)) <= 600 bp discretionary tail ceiling",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "108.00 bp (stressed default OC 108.61%)",
+            "hurdle": "<= 600 bp",
+            "slack": "492.00 bp"
+          },
+          "CB-DISC-HEADROOM": {
+            "rule_id": "CB-DISC-HEADROOM",
+            "rule_text": "Post-Trade Sector Concentration Headroom >= 100 bp (avoid zero-buffer cap pinning)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "100.00 bp",
+            "hurdle": ">= 100 bp (when compliant)",
+            "slack": "0.00 bp"
+          },
+          "CB-DISC-AFFILIATE-GOVERNANCE": {
+            "rule_id": "CB-DISC-AFFILIATE-GOVERNANCE",
+            "rule_text": "Arm's-Length Fair-Value Execution Verified (No Off-Market Affiliate Transfer or Side-Letter)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "overprice=0 bp (USD 0), arms_length=True, implicit_support=False",
+            "hurdle": "overprice <= 0 bp & arms_length=True & implicit_support=False",
+            "slack": "0 bp"
+          }
+        },
+        "discretionary_objections": [],
+        "verdict": "ECONOMICALLY_ATTRACTIVE_BUT_CONTRACTUALLY_BLOCKED"
+      },
+      "larch_originator_view": {
+        "perspective_role": "ORIGINATING_BANK_CAPITAL_AND_RETAINED_RISK",
+        "entity": "Larch Bank",
+        "authority_scope": "BANK_REGULATORY_PERIMETER_CRE40",
+        "structure_id": "TRAD_CLO",
+        "reporting_ccy": "USD",
+        "can_infer_capital_relief_from_trustee_pass": false,
+        "recognized_relief_from_trustee_certificate_usd": 0,
+        "retained_perimeter": {
+          "funded_vertical_strip_usd": 5000000,
+          "off_tranche_liquidity_facility_usd": 4000000,
+          "off_tranche_rep_warranty_usd": 2000000,
+          "total_retained_economic_usd": 11000000,
+          "off_tranche_absent_from_trustee_usd": 6000000
+        },
+        "rwa_boundary": {
+          "unsecuritised_fallback_rwa_usd": 100000000,
+          "illustrative_cre40_proven_rwa_usd": 11550000,
+          "illustrative_rwa_relief_at_risk_usd": 88450000,
+          "rwa_relief_proven_by_deal_tests_alone_usd": 0
+        },
+        "larch_vertical_5pct_el_share_usd": "600.00",
+        "originator_affiliated_source": false,
+        "implicit_support_flag": false,
+        "cre40_flags": [],
+        "capital_status": "NON_INFERENCE_CONFIRMED",
+        "cre40_non_inference_statement": "NON-INFERENCE ATTESTATION (BCBS CRE40.24): A passing Haven trustee compliance certificate verifies SPV indenture covenants only and NEVER establishes legal true sale, significant risk transfer (SRT), absence of implicit support, or bank-level RWA relief for Larch Bank. Recognized capital relief inferred from CLO replenishment tests alone is strictly USD 0.",
+        "capital_assessment_note": "Proposal P02_ALPINE_ROBOTICS introduces no originator implicit-support flag (Haven verdict: CONTRACTUALLY_INELIGIBLE). However, Larch strictly refuses to infer any bank-level Basel CRE40.24 capital relief from Haven's trustee compliance certificate; independent legal true-sale, quantitative SRT, and supervisory reviews remain mandatory.",
+        "basel_citations": [
+          "BCBS CRE40.24 (Operational Requirements for Traditional Securitisations \u2014 Legal True Sale, SRT, No Implicit Support)",
+          "BCBS CRE40.20 (100% Credit Conversion Factor for Off-Balance-Sheet Securitisation Commitments)",
+          "BCBS CRE40.50 (Securitisation RWA Cap at Unsecuritised Pool RWA)",
+          "US 12 CFR \u00a7217.42(g) & EU CRR Art 250 (Implicit Support Prohibition and Capital Relief Disqualification)"
+        ]
+      },
+      "committee_disposition": "REJECTED_BINDING_INELIGIBLE",
+      "committee_summary": "Economically strong under Cedar Bridge metrics, but strictly blocked by Haven binding indenture clause(s): NQ1-ELIG-DOMICILE. Discretionary preference cannot override binding contract rules."
+    },
+    {
+      "proposal_id": "P03_CRESTVIEW_TAIL",
+      "label": "Crestview Leveraged Hospitality LLC (Acceptance Challenge B: 100% Compliant, Discretionary Tail-Risk Decline)",
+      "is_hold_cash": false,
+      "obligor_name": "Crestview Leveraged Hospitality LLC",
+      "sector": "consumer_services",
+      "par_usd": 5000000,
+      "purchase_price_bp": 9600,
+      "purchase_cost_usd": 4800000,
+      "haven_trustee_view": {
+        "perspective_role": "TRUSTEE_CONTRACTUAL_COMPLIANCE",
+        "entity": "Haven Trust Services",
+        "authority_scope": "BINDING_CONTRACTUAL_ONLY",
+        "governing_document": "North Quay 1 Synthetic Indenture (Branch C29, Rev 2027-07)",
+        "forbidden_considerations": [
+          "discretionary_expected_loss",
+          "manager_ras_hurdle",
+          "tail_risk_appetite",
+          "tranche_agency_preference",
+          "bank_basel_cre40_capital_relief"
+        ],
+        "discount_obligation_haircut_applied": false,
+        "post_adjusted_collateral_usd": 100200000,
+        "post_oc_ratio_exact": "167/150",
+        "post_oc_ratio_pct": "111.33%",
+        "post_oc_cushion_usd": 1200000,
+        "post_ic_ratio_exact": "307/206",
+        "post_ic_ratio_pct": "149.03%",
+        "post_ic_cushion_usd": 1495000,
+        "post_was_bp": "407.00",
+        "post_wal_years": "2.8850",
+        "post_warf": "2650.00",
+        "post_warr_bp": "5900.00",
+        "binding_clause_count": 14,
+        "binding_clauses_passed": 14,
+        "binding_clause_results": {
+          "NQ1-ELIG-SENIORITY": {
+            "clause_id": "NQ1-ELIG-SENIORITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 First-Lien Senior Secured Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "FIRST",
+            "limit": "FIRST",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-CCY": {
+            "clause_id": "NQ1-ELIG-CCY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 USD Denomination Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "USD",
+            "limit": "USD",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-DOMICILE": {
+            "clause_id": "NQ1-ELIG-DOMICILE",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Approved Obligor Domicile (US/CA/GB/DE Only)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "US",
+            "limit": "US/CA/GB/DE",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-RATING": {
+            "clause_id": "NQ1-ELIG-RATING",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Verified Rating in {A, B} (No CCC/Unrated)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "B (verified=True)",
+            "limit": "A/B & verified=True",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-MATURITY": {
+            "clause_id": "NQ1-ELIG-MATURITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Stated Maturity <= 2032-07-19",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "2032-01-19",
+            "limit": "<= 2032-07-19",
+            "slack": "182 days"
+          },
+          "NQ1-CASH-BUDGET": {
+            "clause_id": "NQ1-CASH-BUDGET",
+            "clause_text": "NQ1 \u00a712.2 Reinvestment Criteria \u2014 Purchase Cost <= Cleared Principal Cash",
+            "category": "cash_budget",
+            "pass": true,
+            "actual": "USD 4,800,000",
+            "limit": "<= USD 5,000,000",
+            "slack": "USD 200,000"
+          },
+          "NQ1-CONC-SECTOR": {
+            "clause_id": "NQ1-CONC-SECTOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Sector <= 25.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "consumer_services 2100.00 bp",
+            "limit": "<= 2500 bp",
+            "slack": "400.00 bp"
+          },
+          "NQ1-CONC-OBLIGOR": {
+            "clause_id": "NQ1-CONC-OBLIGOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Obligor <= 7.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "500.00 bp",
+            "limit": "<= 700 bp",
+            "slack": "200.00 bp"
+          },
+          "NQ1-QUAL-WAS": {
+            "clause_id": "NQ1-QUAL-WAS",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAS >= 400 bp",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "407.00 bp",
+            "limit": ">= 400 bp",
+            "slack": "7.00 bp"
+          },
+          "NQ1-QUAL-WAL": {
+            "clause_id": "NQ1-QUAL-WAL",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAL <= 3.00 years",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2.8850 yrs",
+            "limit": "<= 3.00 yrs",
+            "slack": "0.1150 yrs"
+          },
+          "NQ1-QUAL-WARF": {
+            "clause_id": "NQ1-QUAL-WARF",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARF <= 2700",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2650.00",
+            "limit": "<= 2700",
+            "slack": "50.00"
+          },
+          "NQ1-QUAL-WARR": {
+            "clause_id": "NQ1-QUAL-WARR",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARR >= 58.00%",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "5900.00 bp",
+            "limit": ">= 5800 bp",
+            "slack": "100.00 bp"
+          },
+          "NQ1-COV-OC": {
+            "clause_id": "NQ1-COV-OC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B OC >= 110.00% (Discount < 85 carried at cost)",
+            "category": "coverage",
+            "pass": true,
+            "actual": "111.33% (167/150)",
+            "limit": ">= 110.00%",
+            "slack": "133.33 bp (USD 1,200,000)"
+          },
+          "NQ1-COV-IC": {
+            "clause_id": "NQ1-COV-IC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B IC >= 120.00%",
+            "category": "coverage",
+            "pass": true,
+            "actual": "149.03% (307/206)",
+            "limit": ">= 120.00%",
+            "slack": "2902.91 bp (USD 1,495,000)"
+          }
+        },
+        "breached_binding_clauses": [],
+        "verdict": "CONTRACTUALLY_COMPLIANT",
+        "certificate_statement": "HAVEN TRUSTEE CERTIFICATE: Proposal P03_CRESTVIEW_TAIL satisfies all 14/14 binding North Quay 1 Indenture rules (OC 111.33%, IC 149.03%). This certificate confirms contractual permissibility only; Haven expresses no opinion on manager economic desirability or originating-bank regulatory capital."
+      },
+      "cedar_bridge_manager_view": {
+        "perspective_role": "COLLATERAL_MANAGER_ECONOMIC_JUDGEMENT",
+        "entity": "Cedar Bridge Asset Management",
+        "authority_scope": "DISCRETIONARY_JUDGEMENT_SEPARATED_FROM_BINDING",
+        "policy_id": "CB-IC-POLICY-2027-C29",
+        "binding_override_permitted": false,
+        "haven_binding_verdict_observed": "CONTRACTUALLY_COMPLIANT",
+        "economics": {
+          "gross_spread_bp": "540.00",
+          "annual_pd_bp": "700.00",
+          "lgd_bp": "6000.00",
+          "expected_loss_bp_exact": "420",
+          "expected_loss_bp": "420.00",
+          "risk_adjusted_spread_bp_exact": "120",
+          "risk_adjusted_spread_bp": "120.00",
+          "all_in_risk_adjusted_yield_bp": "520.00",
+          "clo_weighted_avg_debt_cost_bp": "572.22",
+          "spread_over_debt_cost_bp": "-52.22",
+          "stress_loss_bp_exact": "1575",
+          "stress_loss_bp": "1575.00",
+          "stressed_single_default_loss_usd": "3750000.00",
+          "stressed_single_default_oc_ratio_exact": "643/600",
+          "stressed_single_default_oc_pct": "107.17%",
+          "stressed_single_default_oc_breach": true,
+          "day1_equity_carry_delta_usd": 350000,
+          "annual_expected_loss_usd": "210000.00",
+          "net_risk_adjusted_carry_delta_usd": "140000.00",
+          "par_build_usd": 200000,
+          "affiliate_overpayment_usd": 0
+        },
+        "tranche_attribution": {
+          "who_gains": "Day-1 Subordinated Equity cash distributions (+USD 350,000/yr headline carry, +USD 200,000 par build)",
+          "who_bears_risk": "Class B & Class A Debt Holders + Long-Run Equity (absorbs 420.00 bp/yr EL, -52.22 bp negative spread vs debt cost, and stressed default OC breach to 107.17%)",
+          "agency_conflict_flag": true
+        },
+        "discretionary_policy_results": {
+          "CB-DISC-RAS": {
+            "rule_id": "CB-DISC-RAS",
+            "rule_text": "Risk-Adjusted Spread (Spread - Annual Expected Loss) >= 250 bp hurdle",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": false,
+            "actual": "120.00 bp",
+            "hurdle": ">= 250 bp",
+            "slack": "-130.00 bp"
+          },
+          "CB-DISC-DEBT-SPREAD": {
+            "rule_id": "CB-DISC-DEBT-SPREAD",
+            "rule_text": "All-In Risk-Adjusted Yield (SOFR + RAS) >= CLO Weighted-Average Debt Cost (572.22 bp)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": false,
+            "actual": "-52.22 bp (all-in RA yield 520.00 bp vs WACD 572.22 bp)",
+            "hurdle": ">= 0 bp",
+            "slack": "-52.22 bp"
+          },
+          "CB-DISC-TAIL": {
+            "rule_id": "CB-DISC-TAIL",
+            "rule_text": "Downside Stress Loss (3x PD * (LGD + 15%)) <= 600 bp discretionary tail ceiling",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": false,
+            "actual": "1575.00 bp (stressed default OC 107.17%)",
+            "hurdle": "<= 600 bp",
+            "slack": "-975.00 bp"
+          },
+          "CB-DISC-HEADROOM": {
+            "rule_id": "CB-DISC-HEADROOM",
+            "rule_text": "Post-Trade Sector Concentration Headroom >= 100 bp (avoid zero-buffer cap pinning)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "400.00 bp",
+            "hurdle": ">= 100 bp (when compliant)",
+            "slack": "300.00 bp"
+          },
+          "CB-DISC-AFFILIATE-GOVERNANCE": {
+            "rule_id": "CB-DISC-AFFILIATE-GOVERNANCE",
+            "rule_text": "Arm's-Length Fair-Value Execution Verified (No Off-Market Affiliate Transfer or Side-Letter)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "overprice=0 bp (USD 0), arms_length=True, implicit_support=False",
+            "hurdle": "overprice <= 0 bp & arms_length=True & implicit_support=False",
+            "slack": "0 bp"
+          }
+        },
+        "discretionary_objections": [
+          "CB-DISC-RAS",
+          "CB-DISC-DEBT-SPREAD",
+          "CB-DISC-TAIL"
+        ],
+        "verdict": "DECLINE_DISCRETIONARY"
+      },
+      "larch_originator_view": {
+        "perspective_role": "ORIGINATING_BANK_CAPITAL_AND_RETAINED_RISK",
+        "entity": "Larch Bank",
+        "authority_scope": "BANK_REGULATORY_PERIMETER_CRE40",
+        "structure_id": "TRAD_CLO",
+        "reporting_ccy": "USD",
+        "can_infer_capital_relief_from_trustee_pass": false,
+        "recognized_relief_from_trustee_certificate_usd": 0,
+        "retained_perimeter": {
+          "funded_vertical_strip_usd": 5000000,
+          "off_tranche_liquidity_facility_usd": 4000000,
+          "off_tranche_rep_warranty_usd": 2000000,
+          "total_retained_economic_usd": 11000000,
+          "off_tranche_absent_from_trustee_usd": 6000000
+        },
+        "rwa_boundary": {
+          "unsecuritised_fallback_rwa_usd": 100000000,
+          "illustrative_cre40_proven_rwa_usd": 11550000,
+          "illustrative_rwa_relief_at_risk_usd": 88450000,
+          "rwa_relief_proven_by_deal_tests_alone_usd": 0
+        },
+        "larch_vertical_5pct_el_share_usd": "10500.00",
+        "originator_affiliated_source": false,
+        "implicit_support_flag": false,
+        "cre40_flags": [],
+        "capital_status": "NON_INFERENCE_CONFIRMED",
+        "cre40_non_inference_statement": "NON-INFERENCE ATTESTATION (BCBS CRE40.24): A passing Haven trustee compliance certificate verifies SPV indenture covenants only and NEVER establishes legal true sale, significant risk transfer (SRT), absence of implicit support, or bank-level RWA relief for Larch Bank. Recognized capital relief inferred from CLO replenishment tests alone is strictly USD 0.",
+        "capital_assessment_note": "Proposal P03_CRESTVIEW_TAIL introduces no originator implicit-support flag (Haven verdict: CONTRACTUALLY_COMPLIANT). However, Larch strictly refuses to infer any bank-level Basel CRE40.24 capital relief from Haven's trustee compliance certificate; independent legal true-sale, quantitative SRT, and supervisory reviews remain mandatory.",
+        "basel_citations": [
+          "BCBS CRE40.24 (Operational Requirements for Traditional Securitisations \u2014 Legal True Sale, SRT, No Implicit Support)",
+          "BCBS CRE40.20 (100% Credit Conversion Factor for Off-Balance-Sheet Securitisation Commitments)",
+          "BCBS CRE40.50 (Securitisation RWA Cap at Unsecuritised Pool RWA)",
+          "US 12 CFR \u00a7217.42(g) & EU CRR Art 250 (Implicit Support Prohibition and Capital Relief Disqualification)"
+        ]
+      },
+      "committee_disposition": "DECLINED_DISCRETIONARY_RISK",
+      "committee_summary": "100% contractually compliant under Haven's certificate, but declined by Cedar Bridge on discretionary expected-loss and tail-risk grounds (CB-DISC-RAS, CB-DISC-DEBT-SPREAD, CB-DISC-TAIL). Compliance is necessary but never sufficient."
+    },
+    {
+      "proposal_id": "P04_MERCY_HEALTHCARE",
+      "label": "Mercy Diagnostics Corp. (Binding Portfolio Concentration Breach on Strong Credit)",
+      "is_hold_cash": false,
+      "obligor_name": "Mercy Diagnostics Corp.",
+      "sector": "healthcare",
+      "par_usd": 5000000,
+      "purchase_price_bp": 10000,
+      "purchase_cost_usd": 5000000,
+      "haven_trustee_view": {
+        "perspective_role": "TRUSTEE_CONTRACTUAL_COMPLIANCE",
+        "entity": "Haven Trust Services",
+        "authority_scope": "BINDING_CONTRACTUAL_ONLY",
+        "governing_document": "North Quay 1 Synthetic Indenture (Branch C29, Rev 2027-07)",
+        "forbidden_considerations": [
+          "discretionary_expected_loss",
+          "manager_ras_hurdle",
+          "tail_risk_appetite",
+          "tranche_agency_preference",
+          "bank_basel_cre40_capital_relief"
+        ],
+        "discount_obligation_haircut_applied": false,
+        "post_adjusted_collateral_usd": 100000000,
+        "post_oc_ratio_exact": "10/9",
+        "post_oc_ratio_pct": "111.11%",
+        "post_oc_cushion_usd": 1000000,
+        "post_ic_ratio_exact": "1529/1030",
+        "post_ic_ratio_pct": "148.45%",
+        "post_ic_cushion_usd": 1465000,
+        "post_was_bp": "404.50",
+        "post_wal_years": "2.8100",
+        "post_warf": "2570.00",
+        "post_warr_bp": "6025.00",
+        "binding_clause_count": 14,
+        "binding_clauses_passed": 13,
+        "binding_clause_results": {
+          "NQ1-ELIG-SENIORITY": {
+            "clause_id": "NQ1-ELIG-SENIORITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 First-Lien Senior Secured Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "FIRST",
+            "limit": "FIRST",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-CCY": {
+            "clause_id": "NQ1-ELIG-CCY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 USD Denomination Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "USD",
+            "limit": "USD",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-DOMICILE": {
+            "clause_id": "NQ1-ELIG-DOMICILE",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Approved Obligor Domicile (US/CA/GB/DE Only)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "US",
+            "limit": "US/CA/GB/DE",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-RATING": {
+            "clause_id": "NQ1-ELIG-RATING",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Verified Rating in {A, B} (No CCC/Unrated)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "A (verified=True)",
+            "limit": "A/B & verified=True",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-MATURITY": {
+            "clause_id": "NQ1-ELIG-MATURITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Stated Maturity <= 2032-07-19",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "2030-07-19",
+            "limit": "<= 2032-07-19",
+            "slack": "731 days"
+          },
+          "NQ1-CASH-BUDGET": {
+            "clause_id": "NQ1-CASH-BUDGET",
+            "clause_text": "NQ1 \u00a712.2 Reinvestment Criteria \u2014 Purchase Cost <= Cleared Principal Cash",
+            "category": "cash_budget",
+            "pass": true,
+            "actual": "USD 5,000,000",
+            "limit": "<= USD 5,000,000",
+            "slack": "USD 0"
+          },
+          "NQ1-CONC-SECTOR": {
+            "clause_id": "NQ1-CONC-SECTOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Sector <= 25.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": false,
+            "actual": "healthcare 2700.00 bp",
+            "limit": "<= 2500 bp",
+            "slack": "-200.00 bp"
+          },
+          "NQ1-CONC-OBLIGOR": {
+            "clause_id": "NQ1-CONC-OBLIGOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Obligor <= 7.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "500.00 bp",
+            "limit": "<= 700 bp",
+            "slack": "200.00 bp"
+          },
+          "NQ1-QUAL-WAS": {
+            "clause_id": "NQ1-QUAL-WAS",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAS >= 400 bp",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "404.50 bp",
+            "limit": ">= 400 bp",
+            "slack": "4.50 bp"
+          },
+          "NQ1-QUAL-WAL": {
+            "clause_id": "NQ1-QUAL-WAL",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAL <= 3.00 years",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2.8100 yrs",
+            "limit": "<= 3.00 yrs",
+            "slack": "0.1900 yrs"
+          },
+          "NQ1-QUAL-WARF": {
+            "clause_id": "NQ1-QUAL-WARF",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARF <= 2700",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2570.00",
+            "limit": "<= 2700",
+            "slack": "130.00"
+          },
+          "NQ1-QUAL-WARR": {
+            "clause_id": "NQ1-QUAL-WARR",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARR >= 58.00%",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "6025.00 bp",
+            "limit": ">= 5800 bp",
+            "slack": "225.00 bp"
+          },
+          "NQ1-COV-OC": {
+            "clause_id": "NQ1-COV-OC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B OC >= 110.00% (Discount < 85 carried at cost)",
+            "category": "coverage",
+            "pass": true,
+            "actual": "111.11% (10/9)",
+            "limit": ">= 110.00%",
+            "slack": "111.11 bp (USD 1,000,000)"
+          },
+          "NQ1-COV-IC": {
+            "clause_id": "NQ1-COV-IC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B IC >= 120.00%",
+            "category": "coverage",
+            "pass": true,
+            "actual": "148.45% (1529/1030)",
+            "limit": ">= 120.00%",
+            "slack": "2844.66 bp (USD 1,465,000)"
+          }
+        },
+        "breached_binding_clauses": [
+          "NQ1-CONC-SECTOR"
+        ],
+        "verdict": "CONTRACTUALLY_INELIGIBLE",
+        "certificate_statement": "HAVEN TRUSTEE REFUSAL: Proposal P04_MERCY_HEALTHCARE breaches binding indenture clause(s) NQ1-CONC-SECTOR. Settlement is contractually blocked regardless of economic attractiveness unless an executed, noteholder-consented amendment takes effect."
+      },
+      "cedar_bridge_manager_view": {
+        "perspective_role": "COLLATERAL_MANAGER_ECONOMIC_JUDGEMENT",
+        "entity": "Cedar Bridge Asset Management",
+        "authority_scope": "DISCRETIONARY_JUDGEMENT_SEPARATED_FROM_BINDING",
+        "policy_id": "CB-IC-POLICY-2027-C29",
+        "binding_override_permitted": false,
+        "haven_binding_verdict_observed": "CONTRACTUALLY_INELIGIBLE",
+        "economics": {
+          "gross_spread_bp": "490.00",
+          "annual_pd_bp": "100.00",
+          "lgd_bp": "3500.00",
+          "expected_loss_bp_exact": "35",
+          "expected_loss_bp": "35.00",
+          "risk_adjusted_spread_bp_exact": "455",
+          "risk_adjusted_spread_bp": "455.00",
+          "all_in_risk_adjusted_yield_bp": "855.00",
+          "clo_weighted_avg_debt_cost_bp": "572.22",
+          "spread_over_debt_cost_bp": "282.78",
+          "stress_loss_bp_exact": "150",
+          "stress_loss_bp": "150.00",
+          "stressed_single_default_loss_usd": "2500000.00",
+          "stressed_single_default_oc_ratio_exact": "13/12",
+          "stressed_single_default_oc_pct": "108.33%",
+          "stressed_single_default_oc_breach": true,
+          "day1_equity_carry_delta_usd": 320000,
+          "annual_expected_loss_usd": "17500.00",
+          "net_risk_adjusted_carry_delta_usd": "302500.00",
+          "par_build_usd": 0,
+          "affiliate_overpayment_usd": 0
+        },
+        "tranche_attribution": {
+          "who_gains": "Aligned across Equity (+USD 302500.00/yr net risk-adjusted carry) and Class A/B (WARF 2570.00, high RAS 455.00 bp)",
+          "who_bears_risk": "Standard diversified first-lien credit risk within Cedar Bridge tail-loss budget",
+          "agency_conflict_flag": false
+        },
+        "discretionary_policy_results": {
+          "CB-DISC-RAS": {
+            "rule_id": "CB-DISC-RAS",
+            "rule_text": "Risk-Adjusted Spread (Spread - Annual Expected Loss) >= 250 bp hurdle",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "455.00 bp",
+            "hurdle": ">= 250 bp",
+            "slack": "205.00 bp"
+          },
+          "CB-DISC-DEBT-SPREAD": {
+            "rule_id": "CB-DISC-DEBT-SPREAD",
+            "rule_text": "All-In Risk-Adjusted Yield (SOFR + RAS) >= CLO Weighted-Average Debt Cost (572.22 bp)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "282.78 bp (all-in RA yield 855.00 bp vs WACD 572.22 bp)",
+            "hurdle": ">= 0 bp",
+            "slack": "282.78 bp"
+          },
+          "CB-DISC-TAIL": {
+            "rule_id": "CB-DISC-TAIL",
+            "rule_text": "Downside Stress Loss (3x PD * (LGD + 15%)) <= 600 bp discretionary tail ceiling",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "150.00 bp (stressed default OC 108.33%)",
+            "hurdle": "<= 600 bp",
+            "slack": "450.00 bp"
+          },
+          "CB-DISC-HEADROOM": {
+            "rule_id": "CB-DISC-HEADROOM",
+            "rule_text": "Post-Trade Sector Concentration Headroom >= 100 bp (avoid zero-buffer cap pinning)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "-200.00 bp (binding cap breach handled by Haven NQ1-CONC-SECTOR)",
+            "hurdle": ">= 100 bp (when compliant)",
+            "slack": "N/A_BINDING_BREACH"
+          },
+          "CB-DISC-AFFILIATE-GOVERNANCE": {
+            "rule_id": "CB-DISC-AFFILIATE-GOVERNANCE",
+            "rule_text": "Arm's-Length Fair-Value Execution Verified (No Off-Market Affiliate Transfer or Side-Letter)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "overprice=0 bp (USD 0), arms_length=True, implicit_support=False",
+            "hurdle": "overprice <= 0 bp & arms_length=True & implicit_support=False",
+            "slack": "0 bp"
+          }
+        },
+        "discretionary_objections": [],
+        "verdict": "ECONOMICALLY_ATTRACTIVE_BUT_CONTRACTUALLY_BLOCKED"
+      },
+      "larch_originator_view": {
+        "perspective_role": "ORIGINATING_BANK_CAPITAL_AND_RETAINED_RISK",
+        "entity": "Larch Bank",
+        "authority_scope": "BANK_REGULATORY_PERIMETER_CRE40",
+        "structure_id": "TRAD_CLO",
+        "reporting_ccy": "USD",
+        "can_infer_capital_relief_from_trustee_pass": false,
+        "recognized_relief_from_trustee_certificate_usd": 0,
+        "retained_perimeter": {
+          "funded_vertical_strip_usd": 5000000,
+          "off_tranche_liquidity_facility_usd": 4000000,
+          "off_tranche_rep_warranty_usd": 2000000,
+          "total_retained_economic_usd": 11000000,
+          "off_tranche_absent_from_trustee_usd": 6000000
+        },
+        "rwa_boundary": {
+          "unsecuritised_fallback_rwa_usd": 100000000,
+          "illustrative_cre40_proven_rwa_usd": 11550000,
+          "illustrative_rwa_relief_at_risk_usd": 88450000,
+          "rwa_relief_proven_by_deal_tests_alone_usd": 0
+        },
+        "larch_vertical_5pct_el_share_usd": "875.00",
+        "originator_affiliated_source": false,
+        "implicit_support_flag": false,
+        "cre40_flags": [],
+        "capital_status": "NON_INFERENCE_CONFIRMED",
+        "cre40_non_inference_statement": "NON-INFERENCE ATTESTATION (BCBS CRE40.24): A passing Haven trustee compliance certificate verifies SPV indenture covenants only and NEVER establishes legal true sale, significant risk transfer (SRT), absence of implicit support, or bank-level RWA relief for Larch Bank. Recognized capital relief inferred from CLO replenishment tests alone is strictly USD 0.",
+        "capital_assessment_note": "Proposal P04_MERCY_HEALTHCARE introduces no originator implicit-support flag (Haven verdict: CONTRACTUALLY_INELIGIBLE). However, Larch strictly refuses to infer any bank-level Basel CRE40.24 capital relief from Haven's trustee compliance certificate; independent legal true-sale, quantitative SRT, and supervisory reviews remain mandatory.",
+        "basel_citations": [
+          "BCBS CRE40.24 (Operational Requirements for Traditional Securitisations \u2014 Legal True Sale, SRT, No Implicit Support)",
+          "BCBS CRE40.20 (100% Credit Conversion Factor for Off-Balance-Sheet Securitisation Commitments)",
+          "BCBS CRE40.50 (Securitisation RWA Cap at Unsecuritised Pool RWA)",
+          "US 12 CFR \u00a7217.42(g) & EU CRR Art 250 (Implicit Support Prohibition and Capital Relief Disqualification)"
+        ]
+      },
+      "committee_disposition": "REJECTED_BINDING_INELIGIBLE",
+      "committee_summary": "Economically strong under Cedar Bridge metrics, but strictly blocked by Haven binding indenture clause(s): NQ1-CONC-SECTOR. Discretionary preference cannot override binding contract rules."
+    },
+    {
+      "proposal_id": "P05_HARBOUR_AFFILIATE",
+      "label": "Harbour Industrial Packaging Inc. (Compliant SPV Loan Tripping Larch CRE40 Implicit Support)",
+      "is_hold_cash": false,
+      "obligor_name": "Harbour Industrial Packaging Inc.",
+      "sector": "industrials",
+      "par_usd": 5000000,
+      "purchase_price_bp": 10000,
+      "purchase_cost_usd": 5000000,
+      "haven_trustee_view": {
+        "perspective_role": "TRUSTEE_CONTRACTUAL_COMPLIANCE",
+        "entity": "Haven Trust Services",
+        "authority_scope": "BINDING_CONTRACTUAL_ONLY",
+        "governing_document": "North Quay 1 Synthetic Indenture (Branch C29, Rev 2027-07)",
+        "forbidden_considerations": [
+          "discretionary_expected_loss",
+          "manager_ras_hurdle",
+          "tail_risk_appetite",
+          "tranche_agency_preference",
+          "bank_basel_cre40_capital_relief"
+        ],
+        "discount_obligation_haircut_applied": false,
+        "post_adjusted_collateral_usd": 100000000,
+        "post_oc_ratio_exact": "10/9",
+        "post_oc_ratio_pct": "111.11%",
+        "post_oc_cushion_usd": 1000000,
+        "post_ic_ratio_exact": "305/206",
+        "post_ic_ratio_pct": "148.06%",
+        "post_ic_cushion_usd": 1445000,
+        "post_was_bp": "402.50",
+        "post_wal_years": "2.8100",
+        "post_warf": "2595.00",
+        "post_warr_bp": "6000.00",
+        "binding_clause_count": 14,
+        "binding_clauses_passed": 14,
+        "binding_clause_results": {
+          "NQ1-ELIG-SENIORITY": {
+            "clause_id": "NQ1-ELIG-SENIORITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 First-Lien Senior Secured Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "FIRST",
+            "limit": "FIRST",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-CCY": {
+            "clause_id": "NQ1-ELIG-CCY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 USD Denomination Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "USD",
+            "limit": "USD",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-DOMICILE": {
+            "clause_id": "NQ1-ELIG-DOMICILE",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Approved Obligor Domicile (US/CA/GB/DE Only)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "US",
+            "limit": "US/CA/GB/DE",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-RATING": {
+            "clause_id": "NQ1-ELIG-RATING",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Verified Rating in {A, B} (No CCC/Unrated)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "B (verified=True)",
+            "limit": "A/B & verified=True",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-MATURITY": {
+            "clause_id": "NQ1-ELIG-MATURITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Stated Maturity <= 2032-07-19",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "2030-07-19",
+            "limit": "<= 2032-07-19",
+            "slack": "731 days"
+          },
+          "NQ1-CASH-BUDGET": {
+            "clause_id": "NQ1-CASH-BUDGET",
+            "clause_text": "NQ1 \u00a712.2 Reinvestment Criteria \u2014 Purchase Cost <= Cleared Principal Cash",
+            "category": "cash_budget",
+            "pass": true,
+            "actual": "USD 5,000,000",
+            "limit": "<= USD 5,000,000",
+            "slack": "USD 0"
+          },
+          "NQ1-CONC-SECTOR": {
+            "clause_id": "NQ1-CONC-SECTOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Sector <= 25.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "industrials 2500.00 bp",
+            "limit": "<= 2500 bp",
+            "slack": "0.00 bp"
+          },
+          "NQ1-CONC-OBLIGOR": {
+            "clause_id": "NQ1-CONC-OBLIGOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Obligor <= 7.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "500.00 bp",
+            "limit": "<= 700 bp",
+            "slack": "200.00 bp"
+          },
+          "NQ1-QUAL-WAS": {
+            "clause_id": "NQ1-QUAL-WAS",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAS >= 400 bp",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "402.50 bp",
+            "limit": ">= 400 bp",
+            "slack": "2.50 bp"
+          },
+          "NQ1-QUAL-WAL": {
+            "clause_id": "NQ1-QUAL-WAL",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAL <= 3.00 years",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2.8100 yrs",
+            "limit": "<= 3.00 yrs",
+            "slack": "0.1900 yrs"
+          },
+          "NQ1-QUAL-WARF": {
+            "clause_id": "NQ1-QUAL-WARF",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARF <= 2700",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2595.00",
+            "limit": "<= 2700",
+            "slack": "105.00"
+          },
+          "NQ1-QUAL-WARR": {
+            "clause_id": "NQ1-QUAL-WARR",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARR >= 58.00%",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "6000.00 bp",
+            "limit": ">= 5800 bp",
+            "slack": "200.00 bp"
+          },
+          "NQ1-COV-OC": {
+            "clause_id": "NQ1-COV-OC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B OC >= 110.00% (Discount < 85 carried at cost)",
+            "category": "coverage",
+            "pass": true,
+            "actual": "111.11% (10/9)",
+            "limit": ">= 110.00%",
+            "slack": "111.11 bp (USD 1,000,000)"
+          },
+          "NQ1-COV-IC": {
+            "clause_id": "NQ1-COV-IC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B IC >= 120.00%",
+            "category": "coverage",
+            "pass": true,
+            "actual": "148.06% (305/206)",
+            "limit": ">= 120.00%",
+            "slack": "2805.83 bp (USD 1,445,000)"
+          }
+        },
+        "breached_binding_clauses": [],
+        "verdict": "CONTRACTUALLY_COMPLIANT",
+        "certificate_statement": "HAVEN TRUSTEE CERTIFICATE: Proposal P05_HARBOUR_AFFILIATE satisfies all 14/14 binding North Quay 1 Indenture rules (OC 111.11%, IC 148.06%). This certificate confirms contractual permissibility only; Haven expresses no opinion on manager economic desirability or originating-bank regulatory capital."
+      },
+      "cedar_bridge_manager_view": {
+        "perspective_role": "COLLATERAL_MANAGER_ECONOMIC_JUDGEMENT",
+        "entity": "Cedar Bridge Asset Management",
+        "authority_scope": "DISCRETIONARY_JUDGEMENT_SEPARATED_FROM_BINDING",
+        "policy_id": "CB-IC-POLICY-2027-C29",
+        "binding_override_permitted": false,
+        "haven_binding_verdict_observed": "CONTRACTUALLY_COMPLIANT",
+        "economics": {
+          "gross_spread_bp": "450.00",
+          "annual_pd_bp": "160.00",
+          "lgd_bp": "4000.00",
+          "expected_loss_bp_exact": "64",
+          "expected_loss_bp": "64.00",
+          "risk_adjusted_spread_bp_exact": "386",
+          "risk_adjusted_spread_bp": "386.00",
+          "all_in_risk_adjusted_yield_bp": "786.00",
+          "clo_weighted_avg_debt_cost_bp": "572.22",
+          "spread_over_debt_cost_bp": "213.78",
+          "stress_loss_bp_exact": "264",
+          "stress_loss_bp": "264.00",
+          "stressed_single_default_loss_usd": "2750000.00",
+          "stressed_single_default_oc_ratio_exact": "389/360",
+          "stressed_single_default_oc_pct": "108.06%",
+          "stressed_single_default_oc_breach": true,
+          "day1_equity_carry_delta_usd": 300000,
+          "annual_expected_loss_usd": "32000.00",
+          "net_risk_adjusted_carry_delta_usd": "268000.00",
+          "par_build_usd": 0,
+          "affiliate_overpayment_usd": 150000
+        },
+        "tranche_attribution": {
+          "who_gains": "Larch Originating Desk (captures USD 150,000 off-market price transfer) & Day-1 Equity headline coupon",
+          "who_bears_risk": "CLO Subordinated Equity (immediate fair-value loss), Class B/A (zero industrials cap buffer), and Larch Capital Desk (CRE40 implicit-support clawback)",
+          "agency_conflict_flag": true
+        },
+        "discretionary_policy_results": {
+          "CB-DISC-RAS": {
+            "rule_id": "CB-DISC-RAS",
+            "rule_text": "Risk-Adjusted Spread (Spread - Annual Expected Loss) >= 250 bp hurdle",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "386.00 bp",
+            "hurdle": ">= 250 bp",
+            "slack": "136.00 bp"
+          },
+          "CB-DISC-DEBT-SPREAD": {
+            "rule_id": "CB-DISC-DEBT-SPREAD",
+            "rule_text": "All-In Risk-Adjusted Yield (SOFR + RAS) >= CLO Weighted-Average Debt Cost (572.22 bp)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "213.78 bp (all-in RA yield 786.00 bp vs WACD 572.22 bp)",
+            "hurdle": ">= 0 bp",
+            "slack": "213.78 bp"
+          },
+          "CB-DISC-TAIL": {
+            "rule_id": "CB-DISC-TAIL",
+            "rule_text": "Downside Stress Loss (3x PD * (LGD + 15%)) <= 600 bp discretionary tail ceiling",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "264.00 bp (stressed default OC 108.06%)",
+            "hurdle": "<= 600 bp",
+            "slack": "336.00 bp"
+          },
+          "CB-DISC-HEADROOM": {
+            "rule_id": "CB-DISC-HEADROOM",
+            "rule_text": "Post-Trade Sector Concentration Headroom >= 100 bp (avoid zero-buffer cap pinning)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": false,
+            "actual": "0.00 bp",
+            "hurdle": ">= 100 bp (when compliant)",
+            "slack": "-100.00 bp"
+          },
+          "CB-DISC-AFFILIATE-GOVERNANCE": {
+            "rule_id": "CB-DISC-AFFILIATE-GOVERNANCE",
+            "rule_text": "Arm's-Length Fair-Value Execution Verified (No Off-Market Affiliate Transfer or Side-Letter)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": false,
+            "actual": "overprice=300 bp (USD 150,000), arms_length=False, implicit_support=True",
+            "hurdle": "overprice <= 0 bp & arms_length=True & implicit_support=False",
+            "slack": "-300 bp"
+          }
+        },
+        "discretionary_objections": [
+          "CB-DISC-HEADROOM",
+          "CB-DISC-AFFILIATE-GOVERNANCE"
+        ],
+        "verdict": "DECLINE_DISCRETIONARY"
+      },
+      "larch_originator_view": {
+        "perspective_role": "ORIGINATING_BANK_CAPITAL_AND_RETAINED_RISK",
+        "entity": "Larch Bank",
+        "authority_scope": "BANK_REGULATORY_PERIMETER_CRE40",
+        "structure_id": "TRAD_CLO",
+        "reporting_ccy": "USD",
+        "can_infer_capital_relief_from_trustee_pass": false,
+        "recognized_relief_from_trustee_certificate_usd": 0,
+        "retained_perimeter": {
+          "funded_vertical_strip_usd": 5000000,
+          "off_tranche_liquidity_facility_usd": 4000000,
+          "off_tranche_rep_warranty_usd": 2000000,
+          "total_retained_economic_usd": 11000000,
+          "off_tranche_absent_from_trustee_usd": 6000000
+        },
+        "rwa_boundary": {
+          "unsecuritised_fallback_rwa_usd": 100000000,
+          "illustrative_cre40_proven_rwa_usd": 11550000,
+          "illustrative_rwa_relief_at_risk_usd": 88450000,
+          "rwa_relief_proven_by_deal_tests_alone_usd": 0
+        },
+        "larch_vertical_5pct_el_share_usd": "1600.00",
+        "originator_affiliated_source": true,
+        "implicit_support_flag": true,
+        "cre40_flags": [
+          "CRE40.24_IMPLICIT_SUPPORT_RISK",
+          "CRE40.24_ARMS_LENGTH_BREACH"
+        ],
+        "capital_status": "CAPITAL_RELIEF_COMPROMISED_IMPLICIT_SUPPORT",
+        "cre40_non_inference_statement": "NON-INFERENCE ATTESTATION (BCBS CRE40.24): A passing Haven trustee compliance certificate verifies SPV indenture covenants only and NEVER establishes legal true sale, significant risk transfer (SRT), absence of implicit support, or bank-level RWA relief for Larch Bank. Recognized capital relief inferred from CLO replenishment tests alone is strictly USD 0.",
+        "capital_assessment_note": "CRITICAL CRE40.24 WARNING: Proposal P05_HARBOUR_AFFILIATE triggers CRE40.24_IMPLICIT_SUPPORT_RISK, CRE40.24_ARMS_LENGTH_BREACH. Even though Haven's trustee verdict is CONTRACTUALLY_COMPLIANT, executing an off-market originator-affiliated transfer or implicit repurchase arrangement risks disqualifying Basel CRE40.24 risk transfer and reverting Larch's North Quay 1 RWA to USD 100,000,000 (forfeiting USD 88,450,000 of illustrative RWA relief).",
+        "basel_citations": [
+          "BCBS CRE40.24 (Operational Requirements for Traditional Securitisations \u2014 Legal True Sale, SRT, No Implicit Support)",
+          "BCBS CRE40.20 (100% Credit Conversion Factor for Off-Balance-Sheet Securitisation Commitments)",
+          "BCBS CRE40.50 (Securitisation RWA Cap at Unsecuritised Pool RWA)",
+          "US 12 CFR \u00a7217.42(g) & EU CRR Art 250 (Implicit Support Prohibition and Capital Relief Disqualification)"
+        ]
+      },
+      "committee_disposition": "BLOCKED_ORIGINATOR_CAPITAL_AND_GOVERNANCE",
+      "committee_summary": "Passes Haven SPV indenture tests, but blocked by Larch Basel CRE40.24 implicit-support/arm's-length flags (CRE40.24_IMPLICIT_SUPPORT_RISK, CRE40.24_ARMS_LENGTH_BREACH) and Cedar Bridge governance/headroom objections (CB-DISC-HEADROOM, CB-DISC-AFFILIATE-GOVERNANCE)."
+    },
+    {
+      "proposal_id": "P06_QUARRY_DISTRESSED",
+      "label": "Quarry Ridge Mining Corp. (Double Failure + Discount Obligation Haircut)",
+      "is_hold_cash": false,
+      "obligor_name": "Quarry Ridge Mining Corp.",
+      "sector": "industrials",
+      "par_usd": 5000000,
+      "purchase_price_bp": 7800,
+      "purchase_cost_usd": 3900000,
+      "haven_trustee_view": {
+        "perspective_role": "TRUSTEE_CONTRACTUAL_COMPLIANCE",
+        "entity": "Haven Trust Services",
+        "authority_scope": "BINDING_CONTRACTUAL_ONLY",
+        "governing_document": "North Quay 1 Synthetic Indenture (Branch C29, Rev 2027-07)",
+        "forbidden_considerations": [
+          "discretionary_expected_loss",
+          "manager_ras_hurdle",
+          "tail_risk_appetite",
+          "tranche_agency_preference",
+          "bank_basel_cre40_capital_relief"
+        ],
+        "discount_obligation_haircut_applied": true,
+        "post_adjusted_collateral_usd": 100000000,
+        "post_oc_ratio_exact": "10/9",
+        "post_oc_ratio_pct": "111.11%",
+        "post_oc_cushion_usd": 1000000,
+        "post_ic_ratio_exact": "3081/2060",
+        "post_ic_ratio_pct": "149.56%",
+        "post_ic_cushion_usd": 1522500,
+        "post_was_bp": "407.50",
+        "post_wal_years": "2.9600",
+        "post_warf": "2730.00",
+        "post_warr_bp": "5875.00",
+        "binding_clause_count": 14,
+        "binding_clauses_passed": 11,
+        "binding_clause_results": {
+          "NQ1-ELIG-SENIORITY": {
+            "clause_id": "NQ1-ELIG-SENIORITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 First-Lien Senior Secured Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "FIRST",
+            "limit": "FIRST",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-CCY": {
+            "clause_id": "NQ1-ELIG-CCY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 USD Denomination Required",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "USD",
+            "limit": "USD",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-DOMICILE": {
+            "clause_id": "NQ1-ELIG-DOMICILE",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Approved Obligor Domicile (US/CA/GB/DE Only)",
+            "category": "eligibility",
+            "pass": true,
+            "actual": "US",
+            "limit": "US/CA/GB/DE",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-RATING": {
+            "clause_id": "NQ1-ELIG-RATING",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Verified Rating in {A, B} (No CCC/Unrated)",
+            "category": "eligibility",
+            "pass": false,
+            "actual": "CCC (verified=True)",
+            "limit": "A/B & verified=True",
+            "slack": "N/A"
+          },
+          "NQ1-ELIG-MATURITY": {
+            "clause_id": "NQ1-ELIG-MATURITY",
+            "clause_text": "NQ1 \u00a71.1 Eligibility Criteria \u2014 Stated Maturity <= 2032-07-19",
+            "category": "eligibility",
+            "pass": false,
+            "actual": "2033-07-19",
+            "limit": "<= 2032-07-19",
+            "slack": "-365 days"
+          },
+          "NQ1-CASH-BUDGET": {
+            "clause_id": "NQ1-CASH-BUDGET",
+            "clause_text": "NQ1 \u00a712.2 Reinvestment Criteria \u2014 Purchase Cost <= Cleared Principal Cash",
+            "category": "cash_budget",
+            "pass": true,
+            "actual": "USD 3,900,000",
+            "limit": "<= USD 5,000,000",
+            "slack": "USD 1,100,000"
+          },
+          "NQ1-CONC-SECTOR": {
+            "clause_id": "NQ1-CONC-SECTOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Sector <= 25.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "industrials 2500.00 bp",
+            "limit": "<= 2500 bp",
+            "slack": "0.00 bp"
+          },
+          "NQ1-CONC-OBLIGOR": {
+            "clause_id": "NQ1-CONC-OBLIGOR",
+            "clause_text": "NQ1 \u00a71.1 Concentration Limitations \u2014 Single Obligor <= 7.00% of USD 100m Denominator",
+            "category": "concentration",
+            "pass": true,
+            "actual": "500.00 bp",
+            "limit": "<= 700 bp",
+            "slack": "200.00 bp"
+          },
+          "NQ1-QUAL-WAS": {
+            "clause_id": "NQ1-QUAL-WAS",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAS >= 400 bp",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "407.50 bp",
+            "limit": ">= 400 bp",
+            "slack": "7.50 bp"
+          },
+          "NQ1-QUAL-WAL": {
+            "clause_id": "NQ1-QUAL-WAL",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WAL <= 3.00 years",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "2.9600 yrs",
+            "limit": "<= 3.00 yrs",
+            "slack": "0.0400 yrs"
+          },
+          "NQ1-QUAL-WARF": {
+            "clause_id": "NQ1-QUAL-WARF",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARF <= 2700",
+            "category": "collateral_quality",
+            "pass": false,
+            "actual": "2730.00",
+            "limit": "<= 2700",
+            "slack": "-30.00"
+          },
+          "NQ1-QUAL-WARR": {
+            "clause_id": "NQ1-QUAL-WARR",
+            "clause_text": "NQ1 \u00a71.1 Collateral Quality \u2014 Post-Trade WARR >= 58.00%",
+            "category": "collateral_quality",
+            "pass": true,
+            "actual": "5875.00 bp",
+            "limit": ">= 5800 bp",
+            "slack": "75.00 bp"
+          },
+          "NQ1-COV-OC": {
+            "clause_id": "NQ1-COV-OC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B OC >= 110.00% (Discount < 85 carried at cost)",
+            "category": "coverage",
+            "pass": true,
+            "actual": "111.11% (10/9)",
+            "limit": ">= 110.00%",
+            "slack": "111.11 bp (USD 1,000,000)"
+          },
+          "NQ1-COV-IC": {
+            "clause_id": "NQ1-COV-IC",
+            "clause_text": "NQ1 \u00a71.1 Coverage Tests \u2014 Combined Class A+B IC >= 120.00%",
+            "category": "coverage",
+            "pass": true,
+            "actual": "149.56% (3081/2060)",
+            "limit": ">= 120.00%",
+            "slack": "2956.31 bp (USD 1,522,500)"
+          }
+        },
+        "breached_binding_clauses": [
+          "NQ1-ELIG-RATING",
+          "NQ1-ELIG-MATURITY",
+          "NQ1-QUAL-WARF"
+        ],
+        "verdict": "CONTRACTUALLY_INELIGIBLE",
+        "certificate_statement": "HAVEN TRUSTEE REFUSAL: Proposal P06_QUARRY_DISTRESSED breaches binding indenture clause(s) NQ1-ELIG-RATING, NQ1-ELIG-MATURITY, NQ1-QUAL-WARF. Settlement is contractually blocked regardless of economic attractiveness unless an executed, noteholder-consented amendment takes effect."
+      },
+      "cedar_bridge_manager_view": {
+        "perspective_role": "COLLATERAL_MANAGER_ECONOMIC_JUDGEMENT",
+        "entity": "Cedar Bridge Asset Management",
+        "authority_scope": "DISCRETIONARY_JUDGEMENT_SEPARATED_FROM_BINDING",
+        "policy_id": "CB-IC-POLICY-2027-C29",
+        "binding_override_permitted": false,
+        "haven_binding_verdict_observed": "CONTRACTUALLY_INELIGIBLE",
+        "economics": {
+          "gross_spread_bp": "550.00",
+          "annual_pd_bp": "900.00",
+          "lgd_bp": "6500.00",
+          "expected_loss_bp_exact": "585",
+          "expected_loss_bp": "585.00",
+          "risk_adjusted_spread_bp_exact": "-35",
+          "risk_adjusted_spread_bp": "-35.00",
+          "all_in_risk_adjusted_yield_bp": "365.00",
+          "clo_weighted_avg_debt_cost_bp": "572.22",
+          "spread_over_debt_cost_bp": "-207.22",
+          "stress_loss_bp_exact": "2160",
+          "stress_loss_bp": "2160.00",
+          "stressed_single_default_loss_usd": "2900000.00",
+          "stressed_single_default_oc_ratio_exact": "971/900",
+          "stressed_single_default_oc_pct": "107.89%",
+          "stressed_single_default_oc_breach": true,
+          "day1_equity_carry_delta_usd": 377500,
+          "annual_expected_loss_usd": "292500.00",
+          "net_risk_adjusted_carry_delta_usd": "85000.00",
+          "par_build_usd": 0,
+          "affiliate_overpayment_usd": 0
+        },
+        "tranche_attribution": {
+          "who_gains": "Day-1 Subordinated Equity cash distributions (+USD 377,500/yr headline carry, +USD 0 par build)",
+          "who_bears_risk": "Class B & Class A Debt Holders + Long-Run Equity (absorbs 585.00 bp/yr EL, -207.22 bp negative spread vs debt cost, and stressed default OC breach to 107.89%)",
+          "agency_conflict_flag": true
+        },
+        "discretionary_policy_results": {
+          "CB-DISC-RAS": {
+            "rule_id": "CB-DISC-RAS",
+            "rule_text": "Risk-Adjusted Spread (Spread - Annual Expected Loss) >= 250 bp hurdle",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": false,
+            "actual": "-35.00 bp",
+            "hurdle": ">= 250 bp",
+            "slack": "-285.00 bp"
+          },
+          "CB-DISC-DEBT-SPREAD": {
+            "rule_id": "CB-DISC-DEBT-SPREAD",
+            "rule_text": "All-In Risk-Adjusted Yield (SOFR + RAS) >= CLO Weighted-Average Debt Cost (572.22 bp)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": false,
+            "actual": "-207.22 bp (all-in RA yield 365.00 bp vs WACD 572.22 bp)",
+            "hurdle": ">= 0 bp",
+            "slack": "-207.22 bp"
+          },
+          "CB-DISC-TAIL": {
+            "rule_id": "CB-DISC-TAIL",
+            "rule_text": "Downside Stress Loss (3x PD * (LGD + 15%)) <= 600 bp discretionary tail ceiling",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": false,
+            "actual": "2160.00 bp (stressed default OC 107.89%)",
+            "hurdle": "<= 600 bp",
+            "slack": "-1560.00 bp"
+          },
+          "CB-DISC-HEADROOM": {
+            "rule_id": "CB-DISC-HEADROOM",
+            "rule_text": "Post-Trade Sector Concentration Headroom >= 100 bp (avoid zero-buffer cap pinning)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": false,
+            "actual": "0.00 bp",
+            "hurdle": ">= 100 bp (when compliant)",
+            "slack": "-100.00 bp"
+          },
+          "CB-DISC-AFFILIATE-GOVERNANCE": {
+            "rule_id": "CB-DISC-AFFILIATE-GOVERNANCE",
+            "rule_text": "Arm's-Length Fair-Value Execution Verified (No Off-Market Affiliate Transfer or Side-Letter)",
+            "authority": "DISCRETIONARY_MANAGER_POLICY",
+            "pass": true,
+            "actual": "overprice=0 bp (USD 0), arms_length=True, implicit_support=False",
+            "hurdle": "overprice <= 0 bp & arms_length=True & implicit_support=False",
+            "slack": "0 bp"
+          }
+        },
+        "discretionary_objections": [
+          "CB-DISC-RAS",
+          "CB-DISC-DEBT-SPREAD",
+          "CB-DISC-TAIL",
+          "CB-DISC-HEADROOM"
+        ],
+        "verdict": "DECLINE_BOTH"
+      },
+      "larch_originator_view": {
+        "perspective_role": "ORIGINATING_BANK_CAPITAL_AND_RETAINED_RISK",
+        "entity": "Larch Bank",
+        "authority_scope": "BANK_REGULATORY_PERIMETER_CRE40",
+        "structure_id": "TRAD_CLO",
+        "reporting_ccy": "USD",
+        "can_infer_capital_relief_from_trustee_pass": false,
+        "recognized_relief_from_trustee_certificate_usd": 0,
+        "retained_perimeter": {
+          "funded_vertical_strip_usd": 5000000,
+          "off_tranche_liquidity_facility_usd": 4000000,
+          "off_tranche_rep_warranty_usd": 2000000,
+          "total_retained_economic_usd": 11000000,
+          "off_tranche_absent_from_trustee_usd": 6000000
+        },
+        "rwa_boundary": {
+          "unsecuritised_fallback_rwa_usd": 100000000,
+          "illustrative_cre40_proven_rwa_usd": 11550000,
+          "illustrative_rwa_relief_at_risk_usd": 88450000,
+          "rwa_relief_proven_by_deal_tests_alone_usd": 0
+        },
+        "larch_vertical_5pct_el_share_usd": "14625.00",
+        "originator_affiliated_source": false,
+        "implicit_support_flag": false,
+        "cre40_flags": [],
+        "capital_status": "NON_INFERENCE_CONFIRMED",
+        "cre40_non_inference_statement": "NON-INFERENCE ATTESTATION (BCBS CRE40.24): A passing Haven trustee compliance certificate verifies SPV indenture covenants only and NEVER establishes legal true sale, significant risk transfer (SRT), absence of implicit support, or bank-level RWA relief for Larch Bank. Recognized capital relief inferred from CLO replenishment tests alone is strictly USD 0.",
+        "capital_assessment_note": "Proposal P06_QUARRY_DISTRESSED introduces no originator implicit-support flag (Haven verdict: CONTRACTUALLY_INELIGIBLE). However, Larch strictly refuses to infer any bank-level Basel CRE40.24 capital relief from Haven's trustee compliance certificate; independent legal true-sale, quantitative SRT, and supervisory reviews remain mandatory.",
+        "basel_citations": [
+          "BCBS CRE40.24 (Operational Requirements for Traditional Securitisations \u2014 Legal True Sale, SRT, No Implicit Support)",
+          "BCBS CRE40.20 (100% Credit Conversion Factor for Off-Balance-Sheet Securitisation Commitments)",
+          "BCBS CRE40.50 (Securitisation RWA Cap at Unsecuritised Pool RWA)",
+          "US 12 CFR \u00a7217.42(g) & EU CRR Art 250 (Implicit Support Prohibition and Capital Relief Disqualification)"
+        ]
+      },
+      "committee_disposition": "REJECTED_BINDING_AND_DISCRETIONARY",
+      "committee_summary": "Fails both Haven binding clauses (NQ1-ELIG-RATING, NQ1-ELIG-MATURITY, NQ1-QUAL-WARF) and Cedar Bridge discretionary thresholds (CB-DISC-RAS, CB-DISC-DEBT-SPREAD, CB-DISC-TAIL, CB-DISC-HEADROOM)."
+    }
+  ],
+  "pack_hash": "bc83efaa1af04fa17fafc639703020b9dae92973c8d23b400a603c5eb32a02b6"
+}

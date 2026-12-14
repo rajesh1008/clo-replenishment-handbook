@@ -1,0 +1,22 @@
+=== CHAPTER 15 INDEPENDENT EXACT ORACLE (oracle15.py) ===
+
+1. WATERFALL CONSERVATION & EXACT OUTCOMES (all Q1-Q8 + terminal verified)
+  clean           | breaches=[] | div=      0.00 | eq_tot=16,000,000.00 | b_loss=0.00
+  early_q1        | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=3,659,223.68 | eq_tot=2,659,223.68 | b_loss=0.00
+  mid_q4          | breaches=[4, 5, 6, 7, 8] | div=1,974,300.30 | eq_tot=3,224,300.30 | b_loss=0.00
+  late_q7         | breaches=[7, 8] | div=704,375.00 | eq_tot=4,500,000.00 | b_loss=295,625.00
+  lag_0_2def      | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=4,430,210.69 | eq_tot=3,430,210.69 | b_loss=0.00
+  lag_8_2def      | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=2,925,610.83 | eq_tot=1,925,610.83 | b_loss=0.00
+  single_q1_lag0  | breaches=[1, 2, 3, 4] | div=2,608,401.25 | eq_tot=9,798,821.31 | b_loss=0.00
+  single_q1_lag4  | breaches=[1, 2, 3, 4, 5] | div=2,909,614.76 | eq_tot=9,438,725.31 | b_loss=0.00
+  single_q1_lag8  | breaches=[1, 2, 3, 4, 5, 6] | div=3,404,859.94 | eq_tot=9,089,981.44 | b_loss=0.00
+  Closed-form Class A check (lag_8 Q8)   : 77,074,389.17 == exact ledger PASS
+  Closed-form Class A check (early_q1 Q8): 76,340,776.32 == exact ledger PASS
+
+2. BRUTE-FORCE 1,024-STATE ENUMERATION VERIFICATION
+  Independent (s=0)   | rho_in=0     | E[Loss]=5,500,000 | P(0)=34.8678% | P(>=1)=65.1322% | P(>=2)=26.3901% | P(>=4)= 1.2795% | P(>=5)= 0.1635%
+                      | EL_Eq=4,769,823.40 | EL_B=694,733.81 | EL_A= 35,442.79 | Sum=5,500,000.00
+  Clustered (s=3/50)  | rho_in=27/47 | E[Loss]=5,500,000 | P(0)=57.2008% | P(>=1)=42.7992% | P(>=2)=17.3766% | P(>=4)=11.6895% | P(>=5)=11.6426%
+                      | EL_Eq=3,135,901.43 | EL_B=1,258,961.22 | EL_A=1,105,137.35 | Sum=5,500,000.00
+
+ALL ORACLE CHECKS PASSED (1,024 states x 2 models, 9 waterfall runs, closed-form identities).

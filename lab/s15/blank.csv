@@ -1,0 +1,11 @@
+scenario,breach_quarters,total_diversion,eq_interim_cash,eq_terminal_cash,eq_total_cash,a_closing_pre_term,b_principal_loss,a_principal_loss
+clean,,,,,,,,
+early_q1,,,,,,,,
+mid_q4,,,,,,,,
+late_q7,,,,,,,,
+lag_0,,,,,,,,
+lag_4,,,,,,,,
+lag_8,,,,,,,,
+single_q1_lag0,,,,,,,,
+single_q1_lag4,,,,,,,,
+single_q1_lag8,,,,,,,,

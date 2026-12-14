@@ -1,0 +1,3 @@
+([60000, 40000, Fraction(1200000, 1), Fraction(300000, 1)], Fraction(140000, 1), 0, 0)
+([60000, 40000, Fraction(1197900, 1), Fraction(300000, 1)], Fraction(0, 1), Fraction(150100, 1), 0)
+comparisons 126072

@@ -1,0 +1,6 @@
+case,known_utc,seller,owner,loan_before,loan_after,clean_in,interest_in,note_face,note_keep,note_buy,support_paid,vehicle_start,vehicle_projected,bank_change,condition,referral
+Dealer,2026-10-05T12:00:00,Slate,Larch,3000,3000,0,0,2000,1600,1450,0,97000,97050,-150,verified seller,capital specialist
+Direct,2026-10-05T12:00:00,Larch,Larch,3000,1000,1950,15,2000,1600,1450,0,97000,97050,600,no letter,capital specialist
+Letter,2026-10-05T12:00:00,Larch,Larch,3000,1000,1950,15,2000,1600,1570,600,97000,97050,120,conditional band,legal owner
+Whole,2026-10-05T12:00:00,Larch,Larch,3000,1000,1950,15,2000,1600,1610,800,97000,97050,-40,conditional full,legal owner
+Rim,2026-10-05T12:00:00,Larch,Larch,3000,1000,1950,15,2000,2000,2000,600,97000,97050,150,conditional band,legal owner

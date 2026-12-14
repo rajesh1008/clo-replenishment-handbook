@@ -1,0 +1,4 @@
+loan_id,obligor_id,obligor_name,sector,par,price_pct,spread_bps,wal_years,existing_obligor_par,effective_rating,rating_status,eligible
+A,OBL_ALDER_MED,Alderbrook Medical Systems,Healthcare,3000000,100,450,2.50,0,B+,EFFECTIVE,true
+B,OBL_BRAMBLE_HLTH,Bramble Health Clinics,Healthcare,3000000,100,430,2.70,0,BB-,EFFECTIVE,true
+C,OBL_CARRICK_IND,Carrick Precision Engineering,Industrials,5000000,100,470,2.40,0,,MISSING_EFFECTIVE_RATING,false

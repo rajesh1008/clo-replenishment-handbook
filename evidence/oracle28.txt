@@ -1,0 +1,52 @@
+CHAPTER 28 INDEPENDENT ORACLE REPORT (T28 — ZERO IMPORT OF crosswalk28)
+==========================================================================
+Status: VERIFIED_ZERO_RESIDUAL
+Scenarios independently recomputed & tied out: 18/18
+CSV mismatches vs evidence/t28-key.csv: 0
+JSON mismatches vs evidence/crosswalk28.json: 0
+
+1. INDEPENDENT 18-SCENARIO VERIFICATION TABLE
+--------------------------------------------------------------------------
+S01_BASE_NQ1        | NQ1           | denom=100000000 | HC=1/5   | OBL=1/20  | WAL=213/73   | OC/BB=10/9    | cure=0       | eq=2500000 | PASS
+S02_BASE_SHC        | SHC           | denom=80000000  | HC=1/4   | OBL=1/16  | WAL=1072/365 | OC/BB=10/9    | cure=0       | eq=2500000 | PASS
+S03_C1_HC_NQ1       | NQ1           | denom=100000000 | HC=1/4   | OBL=1/20  | WAL=213/73   | OC/BB=10/9    | cure=0       | eq=2500000 | PASS
+S04_C1_HC_SHC       | SHC           | denom=85000000  | HC=5/17  | OBL=1/17  | WAL=1072/365 | OC/BB=10/9    | cure=0       | eq=2500000 | FAIL
+S05_C2_IND_SHC      | SHC           | denom=85000000  | HC=4/17  | OBL=1/17  | WAL=1072/365 | OC/BB=10/9    | cure=0       | eq=2500000 | PASS
+S06_C3_WAL_NQ1      | NQ1           | denom=100000000 | HC=1/5   | OBL=1/20  | WAL=1093/365 | OC/BB=10/9    | cure=0       | eq=2500000 | PASS
+S07_C3_WAL_SHC      | SHC           | denom=85000000  | HC=4/17  | OBL=1/17  | WAL=220/73   | OC/BB=10/9    | cure=0       | eq=2500000 | FAIL
+S08_C4_DOM_NQ1      | NQ1           | denom=100000000 | HC=1/5   | OBL=1/20  | WAL=213/73   | OC/BB=10/9    | cure=0       | eq=2500000 | PASS
+S09_C4_DOM_SHC      | SHC           | denom=85000000  | HC=4/17  | OBL=1/17  | WAL=1072/365 | OC/BB=10/9    | cure=0       | eq=2500000 | FAIL
+S10_C5_OBL_NQ1      | NQ1           | denom=100000000 | HC=1/5   | OBL=3/50  | WAL=213/73   | OC/BB=10/9    | cure=0       | eq=2500000 | PASS
+S11_C5_OBL_SHC      | SHC           | denom=81000000  | HC=20/81 | OBL=2/27  | WAL=1072/365 | OC/BB=10/9    | cure=0       | eq=2500000 | FAIL
+S12_STRESS109_NQ1   | NQ1           | denom=100000000 | HC=1/5   | OBL=1/20  | WAL=213/73   | OC/BB=109/100 | cure=2500000 | eq=0       | FAIL
+S13_STRESS109_SHC   | SHC           | denom=80000000  | HC=1/4   | OBL=1/16  | WAL=1072/365 | OC/BB=109/100 | cure=0       | eq=2500000 | PASS
+S14_STRESS107_NQ1   | NQ1           | denom=100000000 | HC=1/5   | OBL=1/20  | WAL=213/73   | OC/BB=107/100 | cure=2500000 | eq=0       | FAIL
+S15_STRESS107_SHC   | SHC           | denom=80000000  | HC=1/4   | OBL=1/16  | WAL=1072/365 | OC/BB=107/100 | cure=900000  | eq=1600000 | FAIL
+S16_C1_HC_ALDER     | ALDER_CONDUIT | denom=75000000  | HC=1/3   | OBL=1/15  | WAL=1072/365 | OC/BB=51/52   | cure=1250000 | eq=N/A     | FAIL
+S17_C4_DOM_ALDER    | ALDER_CONDUIT | denom=70000000  | HC=2/7   | OBL=1/14  | WAL=1072/365 | OC/BB=249/260 | cure=2750000 | eq=N/A     | FAIL
+S18_C6_MISSING_SHC  | SHC           | denom=N/A       | HC=N/A   | OBL=N/A   | WAL=N/A      | OC/BB=N/A     | cure=N/A     | eq=N/A     | REFER
+
+2. 2x2 FACTORIAL COUNTERFACTUAL DECOMPOSITION (NQ1/SHC x P_BASE/P_SHIFTED_COMP)
+--------------------------------------------------------------------------
+NQ1  x P_BASE         : HC = 1/5 (20.00%, PASS)
+SHC  x P_BASE         : HC = 1/4 (25.00%, PASS)
+NQ1  x P_SHIFTED_COMP : HC = 1/4 (25.00%, PASS)
+SHC  x P_SHIFTED_COMP : HC = 5/17 (29.41%, FAIL)
+Baseline-anchored     : Doc(1/20) + Comp(1/20) + Inter(-1/170) = 8/85 (residual 0/1)
+Shapley symmetric     : Doc(4/85) + Comp(4/85) = 8/85 (residual 0/1)
+
+3. TRIGGER x CURE ISOLATION AT 107.00% OC (P_STRESS_107, EXCESS INT USD 2,500,000)
+--------------------------------------------------------------------------
+T110 + SWEEP_CURE     : divert=2,500,000 | equity=0         | Class A=77,500,000 | post-OC=963/875 (110.06%, CURED)
+T110 + PAR_FLUSH_CURE : divert=2,500,000 | equity=0         | Class A=80,000,000 | post-OC=494/450 (109.78%, UNCURED)
+T108 + SWEEP_CURE     : divert=2,500,000 | equity=0         | Class A=77,500,000 | post-OC=963/875 (110.06%, CURED)
+T108 + PAR_FLUSH_CURE : divert=900,000   | equity=1,600,000 | Class A=80,000,000 | post-OC=27/25   (108.00%, CURED)
+
+4. ALDER CONDUIT ORDER-INVARIANCE & FAIL-CLOSED REFER CHECKS
+--------------------------------------------------------------------------
+ALDER_BASE_NO_TRADE   : BB=67,250,000 / 65,000,000 = 269/260 (PASS, surplus +2,250,000)
+ALDER_C2_IND_CLEAN    : BB=67,500,000 / 65,000,000 = 27/26 (PASS, surplus +2,500,000)
+ALDER_C1_HC_TRAP      : BB=63,750,000 / 65,000,000 = 51/52 (FAIL, T+2 call 1,250,000)
+ALDER_C4_DOM_TRAP     : BB=62,250,000 / 65,000,000 = 249/260 (FAIL, T+2 call 2,750,000)
+Excess deduction order: obligor-first == sector-first verified across all Alder scenarios.
+C6_MISSING_EVIDENCE   : FAIL-CLOSED REFER verified across NQ1, SHC, and ALDER_CONDUIT.

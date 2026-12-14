@@ -1,0 +1,11 @@
+scenario,description,default_q,default_count,recovery_lag_q,reinvest_bps
+clean,Baseline zero defaults,0,0,4,200
+early_q1,Early shock: 2 defaults in Q1 (4q lag),1,2,4,200
+mid_q4,Mid shock: 2 defaults in Q4 (4q lag),4,2,4,200
+late_q7,Late shock: 2 defaults in Q7 (4q lag),7,2,4,200
+lag_0,Early Q1 shock with 0q immediate recovery,1,2,0,200
+lag_4,Early Q1 shock with 4q contractual recovery lag,1,2,4,200
+lag_8,Early Q1 shock with 8q extended recovery lag,1,2,8,200
+single_q1_lag0,Single default Q1 with 0q lag (buggy),1,1,0,200
+single_q1_lag4,Single default Q1 with 4q lag (repaired),1,1,4,200
+single_q1_lag8,Single default Q1 with 8q lag,1,1,8,200

@@ -1,0 +1,22 @@
+=== CHAPTER 15 REPAIR LAB (repair15.py) ===
+
+CASE A: 1 LOAN DEFAULT AT Q1 (CONTRACTUAL 4-QUARTER WORKOUT LAG)
+  Buggy (lag=0) breach quarters   : [1, 2, 3, 4]
+  Repaired (lag=4) breach quarters: [1, 2, 3, 4, 5]
+  Masked OC breach quarter(s)     : [5]
+  Q1: buggy_OC=105.00% (br=True ) | repaired_OC=104.44% (br=True ) | eq_leak=      0.00 | div_missed=-90,000.00
+  Q2: buggy_OC=105.75% (br=True ) | repaired_OC=105.09% (br=True ) | eq_leak=      0.00 | div_missed=-91,125.00
+  Q3: buggy_OC=106.52% (br=True ) | repaired_OC=105.75% (br=True ) | eq_leak=      0.00 | div_missed=-92,264.06
+  Q4: buggy_OC=107.32% (br=True ) | repaired_OC=106.42% (br=True ) | eq_leak=      0.00 | div_missed=-93,417.36
+  Q5: buggy_OC=108.13% (br=False) | repaired_OC=107.68% (br=True ) | eq_leak=672,605.02 | div_missed=668,019.94  <-- FALSE PASS / EQUITY LEAK!
+  Q6: buggy_OC=108.13% (br=False) | repaired_OC=108.51% (br=False) | eq_leak= -3,765.17 | div_missed=      0.00
+  Q7: buggy_OC=108.13% (br=False) | repaired_OC=108.51% (br=False) | eq_leak= -3,765.17 | div_missed=      0.00
+  Q8: buggy_OC=108.13% (br=False) | repaired_OC=108.51% (br=False) | eq_leak= -3,765.17 | div_missed=      0.00
+  Buggy interim equity cash   : 2,690,420.06
+  Repaired interim equity cash: 2,029,110.55
+  Excess interim equity leaked: 661,309.51
+
+CASE B: 2 LOAN DEFAULTS AT Q1 (EARLY SHOCK, CONTRACTUAL 4-QUARTER LAG)
+  Buggy (lag=0) diversion  : 4,430,210.69 | A_pre=75,569,789.31 | eq_tot=3,430,210.69
+  Repaired (lag=4) diversion: 3,659,223.68 | A_pre=76,340,776.32 | eq_tot=2,659,223.68
+  Overstated Class A paydown / Equity residual from lag=0 bug: 770,987.01

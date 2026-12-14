@@ -1,0 +1,35 @@
+DOC_ID: NQ1-A3
+INSTRUMENT_ID: NQ1-IND-2026
+DEAL_ID: NQ1
+DEAL_NAME: North Quay 1 CLO Ltd.
+AMENDMENT_ID: A3
+AMENDMENT_CHAIN: NQ1-BASE-2026 -> NQ1-A2 -> NQ1-A3
+EFFECTIVE_DATE: 2027-05-01T00:00:00Z
+KNOWN_AT: 2027-04-28T16:00:00Z
+SUPERSEDED_BY: NONE
+DOC_ROLE: operative_amendment
+MANAGER: Cedar Bridge Asset Management
+TRUSTEE: Haven Corporate Trust Services
+---
+NORTH QUAY 1 CLO LTD.
+THIRD SUPPLEMENTAL INDENTURE (AMENDMENT A3)
+Executed: 28 April 2027 | Effective: 1 May 2027 (00:00:00 UTC)
+Supersedes: Second Supplemental Indenture (Amendment A2, effective 1 June 2026) with respect to Section 12.2.
+
+SECTION 12.2. REINVESTMENT CRITERIA AND CONCENTRATION EXCEPTIONS
+
+§12.2(a) Cov-Lite Obligation Concentration Cap.
+The Collateral Manager (Cedar Bridge) shall not commit North Quay 1 to acquire any Collateral Obligation if, after giving effect to such purchase, the Aggregate Principal Balance of Cov-Lite Obligations exceeds 25.00% (2500 bps) of the Collateral Principal Amount (CPA).
+Exception Proviso (§12.2(a) Proviso): If the Cov-Lite Obligation share already exceeds 25.00% (2500 bps) immediately prior to such commitment, NO maintain-or-improve exception applies; a replacement purchase of a Cov-Lite Obligation is prohibited unless either (i) the combined trade strictly reduces the Cov-Lite Obligation share (post_cov_lite_bp < pre_cov_lite_bp), or (ii) a written, signed waiver is granted by a Majority of the Controlling Class (Class A Noteholders) and acknowledged in writing by Haven Trustee while no Event of Default is continuing.
+
+§12.2(b) Weighted Average Life (WAL) Maintain-or-Improve Exception.
+The Maximum Weighted Average Life Test requires portfolio WAL <= 3.00 years (inclusive). If pre-trade WAL already exceeds 3.00 years, a replacement purchase is permitted solely with respect to the WAL Test if post-trade WAL is unchanged or improved (post_wal <= pre_wal). Scope Restriction: This maintain-or-improve exception is strictly confined to the WAL Test and shall never be extended by analogy to the WARF Test or any Overcollateralisation (OC) Test.
+
+§12.2(c) Credit Risk Sale Proceeds Reinvestment Exception.
+Verified Principal Proceeds from the sale of a documented Credit Risk Obligation may be reinvested while the Class A/B Overcollateralisation (OC) Test (inclusive minimum 110.00%, 11000 bps) is failing ONLY IF (i) Haven Trustee has verified the Credit Risk sale classification in writing, (ii) no Event of Default is active, and (iii) post-trade OC strictly improves (post_oc_bp > pre_oc_bp). Flat OC maintenance (post_oc_bp == pre_oc_bp) is explicitly prohibited under Amendment A3, superseding Amendment A2 §12.2(c).
+
+§12.2(d) Distressed Restructuring and Uptier Priming Loans (Unresolved Classification Rule).
+Any Uptier Priming Loan or Pending Exchange Obligation received in connection with a distressed debt restructuring may be classified as an Eligible Collateral Obligation and excluded from the §12.2(a) Cov-Lite Obligation Cap ONLY upon receipt of (i) Schedule IV Rating Agency Confirmation and (ii) a written Deal Counsel classification memorandum executed prior to trade date. Absent both documents, the Collateral Manager must escalate the obligation as an unresolved contractual exception pending formal human review.
+
+§12.2(e) Governing Precedence and Human Interpretation Gate.
+Defined terms used in Section 12.2 inherit from the Base Indenture Section 1.1 as amended by A3: Cov-Lite Obligation -> Underlying Instrument -> Maintenance Covenant; Collateral Principal Amount -> Adjusted Par + Principal Cash; Controlling Class -> Class A Senior Notes. No automated retrieval draft may alter numerical thresholds in the compliance engine prior to documented sign-off by Deal Counsel or the Terms Officer.

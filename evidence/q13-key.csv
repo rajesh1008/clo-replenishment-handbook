@@ -1,0 +1,4 @@
+choice,float_face,live_face,spread_mass,years_mass,points_mass,recovery_mass,rejection
+hold,80,90,31000,250,18000,4700,
+H,90,100,38000,320,27000,5000,life
+L,90,100,35000,280,22000,5200,

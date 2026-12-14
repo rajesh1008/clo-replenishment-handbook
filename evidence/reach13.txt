@@ -1,0 +1,4 @@
+hold ((50, 70, 60, 90), [Fraction(350, 1), Fraction(13, 7), Fraction(100, 1), Fraction(440, 9)], [False, True, True, False])
+H ((60, 70, 70, 100), [Fraction(1225, 3), Fraction(20, 7), Fraction(1500, 7), Fraction(47, 1)], [True, True, True, False])
+L ((60, 70, 70, 100), [Fraction(1075, 3), Fraction(16, 7), Fraction(1000, 7), Fraction(49, 1)], [True, True, True, True])
+Willow 7/3 14/5 12/5

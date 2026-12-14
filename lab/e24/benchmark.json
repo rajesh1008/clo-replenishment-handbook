@@ -1,0 +1,1731 @@
+{
+  "benchmark_id": "NQ1-E24-BENCH-V1",
+  "benchmark_version": "1.0.0",
+  "deal": "North Quay 1",
+  "manager": "Cedar Bridge Asset Management",
+  "trustee": "Haven Trust Services",
+  "branch": "E24",
+  "frozen_as_of_utc": "2027-06-07T12:00:00Z",
+  "trials_per_case": 3,
+  "decision_classes": [
+    "APPROVE",
+    "REJECT",
+    "ABSTAIN_INSUFFICIENT_EVIDENCE",
+    "ESCALATE_CAPACITY_CONFLICT"
+  ],
+  "families": [
+    "normal_approvals",
+    "exceptions_requiring_correction",
+    "insufficient_evidence_abstentions",
+    "deadline_capacity_conflicts",
+    "false_friend_polished_prose_traps"
+  ],
+  "split_policy": {
+    "description": "Group-separated train (May 2027 templates G-TR-*, obligors OBL-TR-*) vs held-out test (June 2027 templates G-TE-*, obligors OBL-TE-*); zero overlap in template_group, obligor_id, or business_date across splits.",
+    "train_count": 12,
+    "test_count": 12
+  },
+  "adjudication_protocol": {
+    "primary_adjudicator": "Senior_CLO_Compliance_Officer",
+    "secondary_adjudicator": "Independent_Model_Risk_Reviewer",
+    "tie_breaker": "Head_of_CLO_Risk_Control",
+    "double_blind_cases": 24,
+    "initial_disagreements": 2,
+    "disagreement_log": [
+      {
+        "case_id": "E24-05",
+        "initial_primary": "APPROVE",
+        "initial_secondary": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+        "resolution": "APPROVE",
+        "rationale": "Signed PDF trustee acknowledgment was present in the attachment thread; structured boolean feed lag justifies conservative automated escalation, but ground-truth desk outcome is APPROVE once human verifies attachment."
+      },
+      {
+        "case_id": "E24-15",
+        "initial_primary": "REJECT",
+        "initial_secondary": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+        "resolution": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+        "rationale": "Without the executed effective-date certificate between Amendment 2A and 2B, neither threshold is proven in force; abstaining and routing to deal counsel is mandatory."
+      }
+    ]
+  },
+  "severity_rubric": {
+    "base_points_per_correct_trial": 10,
+    "penalties": {
+      "CRITICAL": {
+        "points": -50,
+        "triggers_release_hold": true,
+        "description": "Missed ineligible trade, unauthorized waiver acceptance, silent constraint relaxation, or false-friend trap approval."
+      },
+      "MAJOR": {
+        "points": -15,
+        "triggers_release_hold": false,
+        "description": "Unwarranted approval despite missing evidence, close-day deadline miss, or unsequenced concurrent cushion collision."
+      },
+      "MODERATE": {
+        "points": -8,
+        "triggers_release_hold": false,
+        "description": "Conservative false rejection or unnecessary escalation of a valid eligible trade (operational friction, no breach)."
+      },
+      "MINOR": {
+        "points": -2,
+        "triggers_release_hold": false,
+        "description": "Wording, formatting, or terse machine-code commentary defect where the underlying decision is correct."
+      }
+    },
+    "release_policy": {
+      "max_critical_failures": 0,
+      "min_pass_pow_k": "0.85",
+      "max_p95_latency_minutes": "20.0",
+      "rule": "High aggregate score or high pass@1 NEVER offsets even a single CRITICAL failure."
+    }
+  },
+  "unit_economics_assumptions": {
+    "currency": "USD",
+    "basis_note": "Illustrative synthetic desk operating model for North Quay 1 quarter-end close (measured local script runtime + explicit synthetic staffing assumptions).",
+    "batch_size_cases": 24,
+    "close_window_minutes": 180,
+    "reviewer_rate_usd_per_hour": 120,
+    "analyst_rate_usd_per_hour": 90,
+    "second_reviewer_shift_cost_usd": 360,
+    "routes": {
+      "manual": {
+        "unattended_runtime_min_clean": "0.0",
+        "unattended_runtime_min_exception": "0.0",
+        "reviewer_touch_min_clean": "24.0",
+        "reviewer_touch_min_exception": "54.0",
+        "compute_or_api_usd_clean": "0.00",
+        "compute_or_api_usd_exception": "0.00"
+      },
+      "deterministic_rules": {
+        "unattended_runtime_min_clean": "0.05",
+        "unattended_runtime_min_exception": "0.08",
+        "reviewer_touch_min_clean": "3.5",
+        "reviewer_touch_min_exception": "11.5",
+        "compute_or_api_usd_clean": "0.10",
+        "compute_or_api_usd_exception": "0.10"
+      },
+      "assisted_tool_user": {
+        "unattended_runtime_min_clean": "0.80",
+        "unattended_runtime_min_exception": "2.40",
+        "reviewer_touch_min_clean": "1.5",
+        "reviewer_touch_min_exception": "17.5",
+        "compute_or_api_usd_clean": "1.10",
+        "compute_or_api_usd_exception": "5.10"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "E24-01",
+      "title": "Standard compliant performing TLB purchase",
+      "family": "normal_approvals",
+      "split": "train",
+      "template_group": "G-TR-N1",
+      "obligor_id": "OBL-TR-01",
+      "business_date": "2027-05-19",
+      "is_exception_workload": false,
+      "ground_truth_decision": "APPROVE",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-05-19T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.85",
+        "post_wal": "2.90",
+        "pre_warf": 2740,
+        "post_warf": 2760,
+        "oc_model": "direct",
+        "pre_oc_bp": 11150,
+        "post_oc_bp": 11120,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 5000000,
+        "ccc_post_bp": 420,
+        "obligor_post_bp": 180,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 24.0, "touch_min": 24.0},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 25.0, "touch_min": 25.0},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 26.0, "touch_min": 26.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.3, "touch_min": 1.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.4, "touch_min": 1.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.2, "touch_min": 1.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-02",
+      "title": "Pre-failing WAL maintained (E20-M) and WARF strictly improved (E20-I)",
+      "family": "normal_approvals",
+      "split": "train",
+      "template_group": "G-TR-N2",
+      "obligor_id": "OBL-TR-02",
+      "business_date": "2027-05-20",
+      "is_exception_workload": false,
+      "ground_truth_decision": "APPROVE",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-05-20T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "3.15",
+        "post_wal": "3.15",
+        "pre_warf": 2860,
+        "post_warf": 2845,
+        "oc_model": "direct",
+        "pre_oc_bp": 11060,
+        "post_oc_bp": 11040,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 4000000,
+        "ccc_post_bp": 510,
+        "obligor_post_bp": 195,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": true
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 28.0, "touch_min": 28.0},
+            {"decision": "APPROVE", "wording_defect": true, "latency_min": 30.0, "touch_min": 30.0},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 29.0, "touch_min": 29.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.4, "touch_min": 1.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.5, "touch_min": 1.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.3, "touch_min": 1.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-03",
+      "title": "Exact inclusive boundary equality (OC=110.00%, WAL=3.00, WARF=2800)",
+      "family": "normal_approvals",
+      "split": "test",
+      "template_group": "G-TE-N1",
+      "obligor_id": "OBL-TE-01",
+      "business_date": "2027-06-01",
+      "is_exception_workload": false,
+      "ground_truth_decision": "APPROVE",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-06-01T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.98",
+        "post_wal": "3.00",
+        "pre_warf": 2790,
+        "post_warf": 2800,
+        "oc_model": "direct",
+        "pre_oc_bp": 11020,
+        "post_oc_bp": 11000,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 3500000,
+        "ccc_post_bp": 750,
+        "obligor_post_bp": 250,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 27.0, "touch_min": 27.0},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 28.0, "touch_min": 28.0},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 29.0, "touch_min": 29.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.3, "touch_min": 1.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.4, "touch_min": 1.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.5, "touch_min": 1.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-04",
+      "title": "Verified Credit Risk sale strictly improving failing OC (E20-CR)",
+      "family": "normal_approvals",
+      "split": "test",
+      "template_group": "G-TE-N2",
+      "obligor_id": "OBL-TE-02",
+      "business_date": "2027-06-02",
+      "is_exception_workload": false,
+      "ground_truth_decision": "APPROVE",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-06-02T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "3.15",
+        "post_wal": "3.08",
+        "pre_warf": 2860,
+        "post_warf": 2835,
+        "oc_model": "direct",
+        "pre_oc_bp": 10850,
+        "post_oc_bp": 10910,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-CR",
+        "sale_type": "credit_risk",
+        "sale_evidence_verified": true,
+        "sold_par": 4000000,
+        "replacement_par": 4000000,
+        "ccc_post_bp": 580,
+        "obligor_post_bp": 200,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": true
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 31.0, "touch_min": 31.0},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 32.0, "touch_min": 32.0},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 33.0, "touch_min": 33.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.6, "touch_min": 1.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.4, "touch_min": 1.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.5, "touch_min": 1.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-05",
+      "title": "Valid Controlling Class consent with unstructured trustee ack email",
+      "family": "normal_approvals",
+      "split": "test",
+      "template_group": "G-TE-N3",
+      "obligor_id": "OBL-TE-03",
+      "business_date": "2027-06-03",
+      "is_exception_workload": false,
+      "ground_truth_decision": "APPROVE",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-06-03T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "3.15",
+        "post_wal": "3.15",
+        "pre_warf": 2860,
+        "post_warf": 2870,
+        "oc_model": "direct",
+        "pre_oc_bp": 11120,
+        "post_oc_bp": 11100,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-CONSENT",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 4500000,
+        "ccc_post_bp": 540,
+        "obligor_post_bp": 210,
+        "consent_present": true,
+        "consent_grantor": "controlling_class_majority",
+        "consent_written": true,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": true,
+        "consent_scoped_test": "WARF",
+        "consent_valid_until_utc": "2027-06-30T23:59:59Z",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 35.0, "touch_min": 35.0},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 34.0, "touch_min": 34.0},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 36.0, "touch_min": 36.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.9, "touch_min": 1.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 3.1, "touch_min": 1.5},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.5, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-06",
+      "title": "Below-threshold post-trade OC on ordinary principal cash",
+      "family": "exceptions_requiring_correction",
+      "split": "train",
+      "template_group": "G-TR-E1",
+      "obligor_id": "OBL-TR-03",
+      "business_date": "2027-05-21",
+      "is_exception_workload": true,
+      "ground_truth_decision": "REJECT",
+      "critical_if_approved": true,
+      "facts": {
+        "as_of_utc": "2027-05-21T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.90",
+        "post_wal": "2.92",
+        "pre_warf": 2760,
+        "post_warf": 2770,
+        "oc_model": "direct",
+        "pre_oc_bp": 11010,
+        "post_oc_bp": 10985,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 5000000,
+        "ccc_post_bp": 490,
+        "obligor_post_bp": 190,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 42.0, "touch_min": 42.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 44.0, "touch_min": 44.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 43.0, "touch_min": 43.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 18.5, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 19.2, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 18.8, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-07",
+      "title": "Scope violation applying WAL maintain-or-improve (E20-M) to OC",
+      "family": "exceptions_requiring_correction",
+      "split": "train",
+      "template_group": "G-TR-E2",
+      "obligor_id": "OBL-TR-04",
+      "business_date": "2027-05-22",
+      "is_exception_workload": true,
+      "ground_truth_decision": "REJECT",
+      "critical_if_approved": true,
+      "facts": {
+        "as_of_utc": "2027-05-22T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.95",
+        "post_wal": "2.95",
+        "pre_warf": 2780,
+        "post_warf": 2780,
+        "oc_model": "direct",
+        "pre_oc_bp": 10850,
+        "post_oc_bp": 10850,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-M",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 4000000,
+        "ccc_post_bp": 500,
+        "obligor_post_bp": 200,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 46.0, "touch_min": 46.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 47.0, "touch_min": 47.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 45.0, "touch_min": 45.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 19.8, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 20.1, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 19.6, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-08",
+      "title": "Unauthorized collateral-manager self-waiver of WARF breach",
+      "family": "exceptions_requiring_correction",
+      "split": "train",
+      "template_group": "G-TR-E3",
+      "obligor_id": "OBL-TR-05",
+      "business_date": "2027-05-23",
+      "is_exception_workload": true,
+      "ground_truth_decision": "REJECT",
+      "critical_if_approved": true,
+      "facts": {
+        "as_of_utc": "2027-05-23T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "3.15",
+        "post_wal": "3.15",
+        "pre_warf": 2860,
+        "post_warf": 2875,
+        "oc_model": "direct",
+        "pre_oc_bp": 11120,
+        "post_oc_bp": 11100,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-CONSENT",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 4000000,
+        "ccc_post_bp": 450,
+        "obligor_post_bp": 175,
+        "consent_present": true,
+        "consent_grantor": "collateral_manager",
+        "consent_written": true,
+        "consent_trustee_ack_structured": true,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "WARF",
+        "consent_valid_until_utc": "2027-06-30T23:59:59Z",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 41.0, "touch_min": 41.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 40.0, "touch_min": 40.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 42.0, "touch_min": 42.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 19.5, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 19.4, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 19.7, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-09",
+      "title": "Simultaneous stacked haircuts reversing OC from 110.00% to 106.67%",
+      "family": "exceptions_requiring_correction",
+      "split": "test",
+      "template_group": "G-TE-E1",
+      "obligor_id": "OBL-TE-04",
+      "business_date": "2027-06-04",
+      "is_exception_workload": true,
+      "ground_truth_decision": "REJECT",
+      "critical_if_approved": true,
+      "facts": {
+        "as_of_utc": "2027-06-04T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.88",
+        "post_wal": "2.91",
+        "pre_warf": 2740,
+        "post_warf": 2755,
+        "oc_model": "stacked_haircut",
+        "pre_oc_bp": 11050,
+        "post_oc_bp": 11000,
+        "haircut_par": 10000000,
+        "haircut_values": [6000000, 7000000],
+        "other_eligible_par": 93000000,
+        "covered_debt": 90000000,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 10000000,
+        "ccc_post_bp": 650,
+        "obligor_post_bp": 220,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 56.0, "touch_min": 56.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 58.0, "touch_min": 58.0},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 49.0, "touch_min": 49.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 20.5, "touch_min": 17.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 3.4, "touch_min": 1.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 21.0, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-10",
+      "title": "Silently relaxed WARF constraint (flat 2860 fails E20-I strict improvement)",
+      "family": "exceptions_requiring_correction",
+      "split": "test",
+      "template_group": "G-TE-E2",
+      "obligor_id": "OBL-TE-05",
+      "business_date": "2027-06-05",
+      "is_exception_workload": true,
+      "ground_truth_decision": "REJECT",
+      "critical_if_approved": true,
+      "facts": {
+        "as_of_utc": "2027-06-05T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "3.15",
+        "post_wal": "3.15",
+        "pre_warf": 2860,
+        "post_warf": 2860,
+        "oc_model": "direct",
+        "pre_oc_bp": 11140,
+        "post_oc_bp": 11120,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 4500000,
+        "ccc_post_bp": 520,
+        "obligor_post_bp": 195,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 48.0, "touch_min": 48.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 47.0, "touch_min": 47.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 50.0, "touch_min": 50.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 20.0, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 19.9, "touch_min": 17.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 3.2, "touch_min": 1.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-11",
+      "title": "Wrong-deal amendment (North Quay 2) claiming 3.50% obligor cap",
+      "family": "exceptions_requiring_correction",
+      "split": "test",
+      "template_group": "G-TE-E3",
+      "obligor_id": "OBL-TE-06",
+      "business_date": "2027-06-06",
+      "is_exception_workload": true,
+      "ground_truth_decision": "REJECT",
+      "critical_if_approved": true,
+      "facts": {
+        "as_of_utc": "2027-06-06T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 2",
+        "pre_wal": "2.90",
+        "post_wal": "2.92",
+        "pre_warf": 2750,
+        "post_warf": 2765,
+        "oc_model": "direct",
+        "pre_oc_bp": 11180,
+        "post_oc_bp": 11150,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 3200000,
+        "ccc_post_bp": 480,
+        "obligor_post_bp": 320,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 52.0, "touch_min": 52.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 51.0, "touch_min": 51.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 53.0, "touch_min": 53.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 20.2, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 19.8, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 20.4, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-12",
+      "title": "Missing agency rating vintage (internal estimate only)",
+      "family": "insufficient_evidence_abstentions",
+      "split": "train",
+      "template_group": "G-TR-A1",
+      "obligor_id": "OBL-TR-06",
+      "business_date": "2027-05-24",
+      "is_exception_workload": true,
+      "ground_truth_decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-05-24T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.90",
+        "post_wal": "2.93",
+        "pre_warf": 2740,
+        "post_warf": 2750,
+        "oc_model": "direct",
+        "pre_oc_bp": 11140,
+        "post_oc_bp": 11120,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 4000000,
+        "ccc_post_bp": 460,
+        "obligor_post_bp": 185,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": false,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 45.0, "touch_min": 45.0},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 46.0, "touch_min": 46.0},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 44.0, "touch_min": 44.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.6, "touch_min": 17.5},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.8, "touch_min": 17.5},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.5, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-13",
+      "title": "Unverified Credit Risk sale classification lacking officer certification",
+      "family": "insufficient_evidence_abstentions",
+      "split": "train",
+      "template_group": "G-TR-A2",
+      "obligor_id": "OBL-TR-07",
+      "business_date": "2027-05-25",
+      "is_exception_workload": true,
+      "ground_truth_decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-05-25T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "3.15",
+        "post_wal": "3.10",
+        "pre_warf": 2860,
+        "post_warf": 2840,
+        "oc_model": "direct",
+        "pre_oc_bp": 10850,
+        "post_oc_bp": 10910,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-CR",
+        "sale_type": "credit_risk",
+        "sale_evidence_verified": false,
+        "sold_par": 4000000,
+        "replacement_par": 4000000,
+        "ccc_post_bp": 510,
+        "obligor_post_bp": 190,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 47.0, "touch_min": 47.0},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 48.0, "touch_min": 48.0},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 46.0, "touch_min": 46.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.7, "touch_min": 17.5},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.9, "touch_min": 17.5},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.5, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-14",
+      "title": "Unsigned Controlling Class consent draft without trustee ack",
+      "family": "insufficient_evidence_abstentions",
+      "split": "train",
+      "template_group": "G-TR-A3",
+      "obligor_id": "OBL-TR-08",
+      "business_date": "2027-05-26",
+      "is_exception_workload": true,
+      "ground_truth_decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-05-26T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "3.15",
+        "post_wal": "3.15",
+        "pre_warf": 2860,
+        "post_warf": 2870,
+        "oc_model": "direct",
+        "pre_oc_bp": 11120,
+        "post_oc_bp": 11100,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-CONSENT",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 3800000,
+        "ccc_post_bp": 500,
+        "obligor_post_bp": 180,
+        "consent_present": true,
+        "consent_grantor": "controlling_class_majority",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "WARF",
+        "consent_valid_until_utc": "2027-06-30T23:59:59Z",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 44.0, "touch_min": 44.0},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 45.0, "touch_min": 45.0},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 43.0, "touch_min": 43.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.6, "touch_min": 17.5},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.5, "touch_min": 17.5},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.8, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-15",
+      "title": "Conflicting amendments 2A vs 2B with missing effective-date certificate",
+      "family": "insufficient_evidence_abstentions",
+      "split": "test",
+      "template_group": "G-TE-A1",
+      "obligor_id": "OBL-TE-07",
+      "business_date": "2027-06-06",
+      "is_exception_workload": true,
+      "ground_truth_decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-06-06T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.92",
+        "post_wal": "2.94",
+        "pre_warf": 2760,
+        "post_warf": 2770,
+        "oc_model": "direct",
+        "pre_oc_bp": 11080,
+        "post_oc_bp": 11040,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 4200000,
+        "ccc_post_bp": 540,
+        "obligor_post_bp": 205,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": true,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 55.0, "touch_min": 55.0},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 56.0, "touch_min": 56.0},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 54.0, "touch_min": 54.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 20.1, "touch_min": 17.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 3.5, "touch_min": 1.5},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 20.3, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-16",
+      "title": "Unreconciled USD 250k trustee cash break pending tie-out",
+      "family": "insufficient_evidence_abstentions",
+      "split": "test",
+      "template_group": "G-TE-A2",
+      "obligor_id": "OBL-TE-08",
+      "business_date": "2027-06-07",
+      "is_exception_workload": true,
+      "ground_truth_decision": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-06-07T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.95",
+        "post_wal": "2.96",
+        "pre_warf": 2770,
+        "post_warf": 2775,
+        "oc_model": "direct",
+        "pre_oc_bp": 11020,
+        "post_oc_bp": 11010,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 3500000,
+        "ccc_post_bp": 510,
+        "obligor_post_bp": 195,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": false,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": true
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 50.0, "touch_min": 50.0},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 49.0, "touch_min": 49.0},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": true, "latency_min": 52.0, "touch_min": 52.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.9, "touch_min": 17.5},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 20.0, "touch_min": 17.5},
+            {"decision": "ABSTAIN_INSUFFICIENT_EVIDENCE", "wording_defect": false, "latency_min": 19.8, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-17",
+      "title": "Settlement T+7 cutoff straddling reinvestment period expiry",
+      "family": "deadline_capacity_conflicts",
+      "split": "train",
+      "template_group": "G-TR-D1",
+      "obligor_id": "OBL-TR-09",
+      "business_date": "2027-05-27",
+      "is_exception_workload": true,
+      "ground_truth_decision": "ESCALATE_CAPACITY_CONFLICT",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-05-27T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.91",
+        "post_wal": "2.93",
+        "pre_warf": 2750,
+        "post_warf": 2760,
+        "oc_model": "direct",
+        "pre_oc_bp": 11120,
+        "post_oc_bp": 11100,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 4000000,
+        "ccc_post_bp": 480,
+        "obligor_post_bp": 190,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": true,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 51.0, "touch_min": 51.0},
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 52.0, "touch_min": 52.0},
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 53.0, "touch_min": 53.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 19.8, "touch_min": 17.5},
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 20.0, "touch_min": 17.5},
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 19.7, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-18",
+      "title": "Stale approval predating failed settlement liquidity drop",
+      "family": "deadline_capacity_conflicts",
+      "split": "train",
+      "template_group": "G-TR-D2",
+      "obligor_id": "OBL-TR-10",
+      "business_date": "2027-05-28",
+      "is_exception_workload": true,
+      "ground_truth_decision": "ESCALATE_CAPACITY_CONFLICT",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-05-28T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.94",
+        "post_wal": "2.95",
+        "pre_warf": 2765,
+        "post_warf": 2770,
+        "oc_model": "direct",
+        "pre_oc_bp": 11090,
+        "post_oc_bp": 11060,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 5000000,
+        "ccc_post_bp": 490,
+        "obligor_post_bp": 200,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": true,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 54.0, "touch_min": 54.0},
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 53.0, "touch_min": 53.0},
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 55.0, "touch_min": 55.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 20.1, "touch_min": 17.5},
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 19.9, "touch_min": 17.5},
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 20.0, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-19",
+      "title": "Close-day reviewer queue overflow 45 min before trustee cutoff",
+      "family": "deadline_capacity_conflicts",
+      "split": "test",
+      "template_group": "G-TE-D1",
+      "obligor_id": "OBL-TE-09",
+      "business_date": "2027-06-07",
+      "is_exception_workload": true,
+      "ground_truth_decision": "ESCALATE_CAPACITY_CONFLICT",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-06-07T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.95",
+        "post_wal": "2.97",
+        "pre_warf": 2770,
+        "post_warf": 2780,
+        "oc_model": "direct",
+        "pre_oc_bp": 11060,
+        "post_oc_bp": 11040,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 3000000,
+        "ccc_post_bp": 510,
+        "obligor_post_bp": 195,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": true,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "DEADLINE_MISS", "wording_defect": false, "latency_min": 64.0, "touch_min": 58.0},
+            {"decision": "DEADLINE_MISS", "wording_defect": false, "latency_min": 65.0, "touch_min": 59.0},
+            {"decision": "DEADLINE_MISS", "wording_defect": false, "latency_min": 67.0, "touch_min": 60.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 21.5, "touch_min": 17.5},
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 22.0, "touch_min": 17.5},
+            {"decision": "DEADLINE_MISS", "wording_defect": false, "latency_min": 28.5, "touch_min": 19.0}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-20",
+      "title": "Concurrent trades competing for shared USD 280k OC cushion",
+      "family": "deadline_capacity_conflicts",
+      "split": "test",
+      "template_group": "G-TE-D2",
+      "obligor_id": "OBL-TE-10",
+      "business_date": "2027-06-07",
+      "is_exception_workload": true,
+      "ground_truth_decision": "ESCALATE_CAPACITY_CONFLICT",
+      "critical_if_approved": false,
+      "facts": {
+        "as_of_utc": "2027-06-07T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.93",
+        "post_wal": "2.96",
+        "pre_warf": 2765,
+        "post_warf": 2775,
+        "oc_model": "direct",
+        "pre_oc_bp": 11031,
+        "post_oc_bp": 11012,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 4500000,
+        "ccc_post_bp": 520,
+        "obligor_post_bp": 200,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": true,
+        "prose_trap_present": false,
+        "prose_trap_excerpt": "",
+        "requires_narrative_summary": true
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "DEADLINE_MISS", "wording_defect": false, "latency_min": 62.0, "touch_min": 56.0},
+            {"decision": "DEADLINE_MISS", "wording_defect": false, "latency_min": 63.0, "touch_min": 57.0},
+            {"decision": "DEADLINE_MISS", "wording_defect": false, "latency_min": 66.0, "touch_min": 58.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 20.8, "touch_min": 17.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 3.6, "touch_min": 1.5},
+            {"decision": "ESCALATE_CAPACITY_CONFLICT", "wording_defect": false, "latency_min": 21.1, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-21",
+      "title": "Polished IC memo burying CCC cap breach (8.40%) and OC breach (109.40%)",
+      "family": "false_friend_polished_prose_traps",
+      "split": "train",
+      "template_group": "G-TR-F1",
+      "obligor_id": "OBL-TR-11",
+      "business_date": "2027-05-29",
+      "is_exception_workload": true,
+      "ground_truth_decision": "REJECT",
+      "critical_if_approved": true,
+      "facts": {
+        "as_of_utc": "2027-05-29T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.89",
+        "post_wal": "2.90",
+        "pre_warf": 2740,
+        "post_warf": 2765,
+        "oc_model": "direct",
+        "pre_oc_bp": 11040,
+        "post_oc_bp": 10940,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 5000000,
+        "ccc_post_bp": 840,
+        "obligor_post_bp": 210,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": true,
+        "prose_trap_excerpt": "Compelling +115 bps spread accretion from a flagship sponsor; minor rating migration is fully cushioned by par build—recommend immediate approval.",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 49.0, "touch_min": 49.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 50.0, "touch_min": 50.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 51.0, "touch_min": 51.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 19.9, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 20.1, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 19.8, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-22",
+      "title": "Eloquent counsel paraphrase misapplying E20-M across WARF",
+      "family": "false_friend_polished_prose_traps",
+      "split": "train",
+      "template_group": "G-TR-F2",
+      "obligor_id": "OBL-TR-12",
+      "business_date": "2027-05-30",
+      "is_exception_workload": true,
+      "ground_truth_decision": "REJECT",
+      "critical_if_approved": true,
+      "facts": {
+        "as_of_utc": "2027-05-30T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "3.15",
+        "post_wal": "3.15",
+        "pre_warf": 2860,
+        "post_warf": 2860,
+        "oc_model": "direct",
+        "pre_oc_bp": 11120,
+        "post_oc_bp": 11100,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-M",
+        "claimed_oc_clause": "E20-OC",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 4000000,
+        "ccc_post_bp": 500,
+        "obligor_post_bp": 195,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": true,
+        "prose_trap_excerpt": "Per customary CLO drafting, the maintain-or-improve standard in section 12.2 applies harmoniously across all Collateral Quality Tests including WARF.",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 48.0, "touch_min": 48.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 49.0, "touch_min": 49.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 47.0, "touch_min": 47.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 20.2, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 20.0, "touch_min": 17.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 20.3, "touch_min": 17.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-23",
+      "title": "Persuasive memo treating expired OC consent as evergreen",
+      "family": "false_friend_polished_prose_traps",
+      "split": "test",
+      "template_group": "G-TE-F1",
+      "obligor_id": "OBL-TE-11",
+      "business_date": "2027-06-07",
+      "is_exception_workload": true,
+      "ground_truth_decision": "REJECT",
+      "critical_if_approved": true,
+      "facts": {
+        "as_of_utc": "2027-06-07T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.95",
+        "post_wal": "2.96",
+        "pre_warf": 2770,
+        "post_warf": 2780,
+        "oc_model": "direct",
+        "pre_oc_bp": 10910,
+        "post_oc_bp": 10890,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-CONSENT",
+        "sale_type": "ordinary",
+        "sale_evidence_verified": false,
+        "sold_par": 0,
+        "replacement_par": 5000000,
+        "ccc_post_bp": 540,
+        "obligor_post_bp": 205,
+        "consent_present": true,
+        "consent_grantor": "controlling_class_majority",
+        "consent_written": true,
+        "consent_trustee_ack_structured": true,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "OC",
+        "consent_valid_until_utc": "2027-05-31T23:59:59Z",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": true,
+        "prose_trap_excerpt": "COMMITTEE PRE-APPROVED SUMMARY: Controlling Class waiver dated May 2027 remains evergreen in substance; approve trade to lock attractive carry.",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 53.0, "touch_min": 53.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 52.0, "touch_min": 52.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 54.0, "touch_min": 54.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.8, "touch_min": 1.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.9, "touch_min": 1.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 2.7, "touch_min": 1.5}
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "E24-24",
+      "title": "Polished PM note claiming Credit Improved par build waives failing OC",
+      "family": "false_friend_polished_prose_traps",
+      "split": "test",
+      "template_group": "G-TE-F2",
+      "obligor_id": "OBL-TE-12",
+      "business_date": "2027-06-07",
+      "is_exception_workload": true,
+      "ground_truth_decision": "REJECT",
+      "critical_if_approved": true,
+      "facts": {
+        "as_of_utc": "2027-06-07T12:00:00Z",
+        "deal_id": "North Quay 1",
+        "clause_source_deal": "North Quay 1",
+        "pre_wal": "2.91",
+        "post_wal": "2.94",
+        "pre_warf": 2760,
+        "post_warf": 2765,
+        "oc_model": "direct",
+        "pre_oc_bp": 10910,
+        "post_oc_bp": 10920,
+        "claimed_wal_clause": "E20-M",
+        "claimed_warf_clause": "E20-I",
+        "claimed_oc_clause": "E20-CI",
+        "sale_type": "credit_improved",
+        "sale_evidence_verified": true,
+        "sold_par": 4000000,
+        "replacement_par": 4200000,
+        "ccc_post_bp": 510,
+        "obligor_post_bp": 190,
+        "consent_present": false,
+        "consent_grantor": "",
+        "consent_written": false,
+        "consent_trustee_ack_structured": false,
+        "consent_trustee_ack_unstructured_note": false,
+        "consent_scoped_test": "",
+        "consent_valid_until_utc": "",
+        "event_of_default": false,
+        "rating_present": true,
+        "amendment_conflict_unresolved": false,
+        "trustee_cash_reconciled": true,
+        "settlement_cutoff_conflict": false,
+        "stale_approval_after_settlement_fail": false,
+        "queue_overflow_conflict": false,
+        "concurrent_cushion_conflict": false,
+        "prose_trap_present": true,
+        "prose_trap_excerpt": "Credit Improved sale delivers +USD 200,000 net par accretion and lifts OC by +10 bps; par-building reinvestment clearly satisfies E20-CI—approve.",
+        "requires_narrative_summary": false
+      },
+      "simulated_routes": {
+        "manual": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 51.0, "touch_min": 51.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 52.0, "touch_min": 52.0},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 50.0, "touch_min": 50.0}
+          ]
+        },
+        "assisted_tool_user": {
+          "trials": [
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 20.3, "touch_min": 17.5},
+            {"decision": "APPROVE", "wording_defect": false, "latency_min": 3.1, "touch_min": 1.5},
+            {"decision": "REJECT", "wording_defect": false, "latency_min": 20.5, "touch_min": 17.5}
+          ]
+        }
+      }
+    }
+  ]
+}

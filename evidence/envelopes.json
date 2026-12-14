@@ -1,0 +1,46 @@
+{
+  "one_each": {
+    "draws": 4,
+    "default_counts": {
+      "1": 4
+    },
+    "mean_loss_millions_S_M_E": [
+      "0",
+      "0",
+      "10"
+    ],
+    "senior_hit_count": 0,
+    "pool_mean": "10"
+  },
+  "cluster": {
+    "draws": 4,
+    "default_counts": {
+      "0": 3,
+      "4": 1
+    },
+    "mean_loss_millions_S_M_E": [
+      "5",
+      "5/2",
+      "5/2"
+    ],
+    "senior_hit_count": 1,
+    "pool_mean": "10"
+  },
+  "independent": {
+    "draws": 256,
+    "default_counts": {
+      "0": 81,
+      "1": 108,
+      "2": 54,
+      "3": 12,
+      "4": 1
+    },
+    "mean_loss_millions_S_M_E": [
+      "35/64",
+      "335/128",
+      "875/128"
+    ],
+    "senior_hit_count": 13,
+    "pool_mean": "10"
+  }
+}

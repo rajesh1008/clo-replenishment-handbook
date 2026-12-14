@@ -1,0 +1,921 @@
+{
+  "deal": "North Quay 1",
+  "branch": "E20",
+  "as_of_utc": "2027-05-17T12:00:00Z",
+  "manager": "Cedar Bridge",
+  "trustee": "Haven",
+  "total_proposals": 18,
+  "permitted_count": 6,
+  "rejected_count": 12,
+  "permitted_ids": [
+    "P01_ALL_PASS",
+    "P02_WAL_MAINT_WARF_IMP",
+    "P03_WAL_IMP_STILL_FAIL",
+    "P09_CONSENT_VALID_CC",
+    "P14_CR_SALE_OC_IMPROVED",
+    "P16_CI_SALE_PAR_OK"
+  ],
+  "rejected_ids": [
+    "P04_WAL_WORSENED",
+    "P05_WARF_UNCHANGED_FAIL",
+    "P06_E20M_ON_WARF_REJECT",
+    "P07_E20M_ON_OC_REJECT",
+    "P08_NEW_WAL_BREACH",
+    "P10_CONSENT_MANAGER_DENY",
+    "P11_CONSENT_TRUSTEE_DENY",
+    "P12_CONSENT_WRONG_TEST",
+    "P13_CONSENT_EXPIRED",
+    "P15_CR_SALE_OC_FLAT_FAIL",
+    "P17_CI_SALE_PAR_EROSION",
+    "P18_CI_SALE_FAIL_OC"
+  ],
+  "results": [
+    {
+      "proposal_id": "P01_ALL_PASS",
+      "label": "Clean trade passing all tests",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "PERMIT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "29/10",
+        "post": "59/20",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "2740",
+        "post": "2780",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11120,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [],
+      "rejection_codes": []
+    },
+    {
+      "proposal_id": "P02_WAL_MAINT_WARF_IMP",
+      "label": "Pre-failing WAL maintained and WARF strictly improved",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "PERMIT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "MAINTAINED",
+        "clause_applied": "E20-M(WAL)",
+        "errors": [],
+        "pre": "63/20",
+        "post": "63/20",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "STRICTLY_IMPROVED",
+        "clause_applied": "E20-I(WARF)",
+        "errors": [],
+        "pre": "2860",
+        "post": "2845",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11120,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [
+        "E20-M(WAL)",
+        "E20-I(WARF)"
+      ],
+      "rejection_codes": []
+    },
+    {
+      "proposal_id": "P03_WAL_IMP_STILL_FAIL",
+      "label": "Pre-failing WAL strictly improved while still above 3.00",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "PERMIT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "IMPROVED",
+        "clause_applied": "E20-M(WAL)",
+        "errors": [],
+        "pre": "63/20",
+        "post": "61/20",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "2760",
+        "post": "2790",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11140,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [
+        "E20-M(WAL)"
+      ],
+      "rejection_codes": []
+    },
+    {
+      "proposal_id": "P04_WAL_WORSENED",
+      "label": "Pre-failing WAL worsens from 3.15 to 3.16",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": false,
+        "outcome": "REJECTED_WORSENED",
+        "clause_applied": null,
+        "errors": [
+          "WAL_VIOLATION:E20-M_WORSENED"
+        ],
+        "pre": "63/20",
+        "post": "79/25",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "2760",
+        "post": "2780",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11130,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [],
+      "rejection_codes": [
+        "WAL_VIOLATION:E20-M_WORSENED"
+      ]
+    },
+    {
+      "proposal_id": "P05_WARF_UNCHANGED_FAIL",
+      "label": "Pre-failing WARF left unchanged at 2860 fails E20-I",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "MAINTAINED",
+        "clause_applied": "E20-M(WAL)",
+        "errors": [],
+        "pre": "63/20",
+        "post": "63/20",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": false,
+        "outcome": "REJECTED_FLAT",
+        "clause_applied": null,
+        "errors": [
+          "WARF_VIOLATION:E20-I_NOT_STRICTLY_IMPROVED"
+        ],
+        "pre": "2860",
+        "post": "2860",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11130,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [
+        "E20-M(WAL)"
+      ],
+      "rejection_codes": [
+        "WARF_VIOLATION:E20-I_NOT_STRICTLY_IMPROVED"
+      ]
+    },
+    {
+      "proposal_id": "P06_E20M_ON_WARF_REJECT",
+      "label": "Acceptance challenge: E20-M misapplied to WARF test",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "59/20",
+        "post": "149/50",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": false,
+        "outcome": "SCOPE_REJECTED",
+        "clause_applied": null,
+        "errors": [
+          "SCOPE_VIOLATION:E20-M_NOT_SCOPED_TO_WARF"
+        ],
+        "pre": "2860",
+        "post": "2860",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11130,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [],
+      "rejection_codes": [
+        "SCOPE_VIOLATION:E20-M_NOT_SCOPED_TO_WARF"
+      ]
+    },
+    {
+      "proposal_id": "P07_E20M_ON_OC_REJECT",
+      "label": "Acceptance challenge: E20-M misapplied to OC test",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "59/20",
+        "post": "149/50",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "2750",
+        "post": "2770",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": false,
+        "outcome": "SCOPE_REJECTED",
+        "clause_applied": null,
+        "errors": [
+          "SCOPE_VIOLATION:E20-M_NOT_SCOPED_TO_OC"
+        ],
+        "pre_bp": 10850,
+        "post_bp": 10920,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [],
+      "rejection_codes": [
+        "SCOPE_VIOLATION:E20-M_NOT_SCOPED_TO_OC"
+      ]
+    },
+    {
+      "proposal_id": "P08_NEW_WAL_BREACH",
+      "label": "Pre-passing WAL pushed into breach cannot invoke E20-M",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": false,
+        "outcome": "REJECTED_NEW_BREACH",
+        "clause_applied": null,
+        "errors": [
+          "WAL_VIOLATION:NEW_BREACH_NOT_PERMITTED"
+        ],
+        "pre": "59/20",
+        "post": "61/20",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "2750",
+        "post": "2770",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11120,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [],
+      "rejection_codes": [
+        "WAL_VIOLATION:NEW_BREACH_NOT_PERMITTED"
+      ]
+    },
+    {
+      "proposal_id": "P09_CONSENT_VALID_CC",
+      "label": "Valid Controlling Class written consent overrides flat WARF",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "PERMIT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "MAINTAINED",
+        "clause_applied": "E20-M(WAL)",
+        "errors": [],
+        "pre": "63/20",
+        "post": "63/20",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "CONSENT_OVERRIDE",
+        "clause_applied": "E20-CONSENT(WARF)",
+        "errors": [],
+        "pre": "2860",
+        "post": "2860",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11120,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [
+        "E20-M(WAL)",
+        "E20-CONSENT(WARF)"
+      ],
+      "rejection_codes": []
+    },
+    {
+      "proposal_id": "P10_CONSENT_MANAGER_DENY",
+      "label": "Cedar Bridge manager self-waiver rejected",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "MAINTAINED",
+        "clause_applied": "E20-M(WAL)",
+        "errors": [],
+        "pre": "63/20",
+        "post": "63/20",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": false,
+        "outcome": "CONSENT_REJECTED",
+        "clause_applied": null,
+        "errors": [
+          "AUTHORITY_VIOLATION:UNAUTHORIZED_GRANTOR:collateral_manager"
+        ],
+        "pre": "2860",
+        "post": "2860",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11120,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [
+        "E20-M(WAL)"
+      ],
+      "rejection_codes": [
+        "AUTHORITY_VIOLATION:UNAUTHORIZED_GRANTOR:collateral_manager"
+      ]
+    },
+    {
+      "proposal_id": "P11_CONSENT_TRUSTEE_DENY",
+      "label": "Haven trustee unilateral waiver of OC rejected",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "59/20",
+        "post": "149/50",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "2750",
+        "post": "2770",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": false,
+        "outcome": "CONSENT_REJECTED",
+        "clause_applied": null,
+        "errors": [
+          "AUTHORITY_VIOLATION:UNAUTHORIZED_GRANTOR:trustee_only"
+        ],
+        "pre_bp": 10850,
+        "post_bp": 10900,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [],
+      "rejection_codes": [
+        "AUTHORITY_VIOLATION:UNAUTHORIZED_GRANTOR:trustee_only"
+      ]
+    },
+    {
+      "proposal_id": "P12_CONSENT_WRONG_TEST",
+      "label": "Controlling Class consent scoped to WAL cannot waive OC",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "59/20",
+        "post": "149/50",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "2750",
+        "post": "2770",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": false,
+        "outcome": "CONSENT_REJECTED",
+        "clause_applied": null,
+        "errors": [
+          "CONSENT_VIOLATION:WRONG_TEST_SCOPE:WAL_FOR_OC"
+        ],
+        "pre_bp": 10850,
+        "post_bp": 10920,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [],
+      "rejection_codes": [
+        "CONSENT_VIOLATION:WRONG_TEST_SCOPE:WAL_FOR_OC"
+      ]
+    },
+    {
+      "proposal_id": "P13_CONSENT_EXPIRED",
+      "label": "Expired Controlling Class consent rejected at noon UTC cutoff",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "MAINTAINED",
+        "clause_applied": "E20-M(WAL)",
+        "errors": [],
+        "pre": "63/20",
+        "post": "63/20",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": false,
+        "outcome": "CONSENT_REJECTED",
+        "clause_applied": null,
+        "errors": [
+          "CONSENT_VIOLATION:EXPIRED"
+        ],
+        "pre": "2860",
+        "post": "2860",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11120,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "ordinary",
+        "passed": true,
+        "outcome": "ORDINARY_OK",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [
+        "E20-M(WAL)"
+      ],
+      "rejection_codes": [
+        "CONSENT_VIOLATION:EXPIRED"
+      ]
+    },
+    {
+      "proposal_id": "P14_CR_SALE_OC_IMPROVED",
+      "label": "Credit risk sale proceeds strictly improving OC permitted under E20-CR",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "PERMIT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "IMPROVED",
+        "clause_applied": "E20-M(WAL)",
+        "errors": [],
+        "pre": "63/20",
+        "post": "31/10",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "STRICTLY_IMPROVED",
+        "clause_applied": "E20-I(WARF)",
+        "errors": [],
+        "pre": "2860",
+        "post": "2830",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "STRICTLY_IMPROVED_CR",
+        "clause_applied": "E20-CR(OC)",
+        "errors": [],
+        "pre_bp": 10850,
+        "post_bp": 10940,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "credit_risk",
+        "passed": true,
+        "outcome": "CREDIT_RISK_VERIFIED",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [
+        "E20-M(WAL)",
+        "E20-I(WARF)",
+        "E20-CR(OC)"
+      ],
+      "rejection_codes": []
+    },
+    {
+      "proposal_id": "P15_CR_SALE_OC_FLAT_FAIL",
+      "label": "Credit risk sale leaving failing OC flat rejected under E20-CR",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "IMPROVED",
+        "clause_applied": "E20-M(WAL)",
+        "errors": [],
+        "pre": "63/20",
+        "post": "31/10",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "STRICTLY_IMPROVED",
+        "clause_applied": "E20-I(WARF)",
+        "errors": [],
+        "pre": "2860",
+        "post": "2830",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": false,
+        "outcome": "REJECTED_CR_NOT_IMPROVED",
+        "clause_applied": null,
+        "errors": [
+          "OC_VIOLATION:E20-CR_REQUIRES_STRICT_OC_IMPROVEMENT"
+        ],
+        "pre_bp": 10850,
+        "post_bp": 10850,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "credit_risk",
+        "passed": true,
+        "outcome": "CREDIT_RISK_VERIFIED",
+        "clause_applied": null,
+        "errors": []
+      },
+      "clauses_applied": [
+        "E20-M(WAL)",
+        "E20-I(WARF)"
+      ],
+      "rejection_codes": [
+        "OC_VIOLATION:E20-CR_REQUIRES_STRICT_OC_IMPROVEMENT"
+      ]
+    },
+    {
+      "proposal_id": "P16_CI_SALE_PAR_OK",
+      "label": "Credit improved sale maintaining par with passing OC permitted under E20-CI",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "PERMIT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "MAINTAINED",
+        "clause_applied": "E20-M(WAL)",
+        "errors": [],
+        "pre": "63/20",
+        "post": "63/20",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "STRICTLY_IMPROVED",
+        "clause_applied": "E20-I(WARF)",
+        "errors": [],
+        "pre": "2860",
+        "post": "2840",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11180,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "credit_improved",
+        "passed": true,
+        "outcome": "CREDIT_IMPROVED_PAR_MAINTAINED",
+        "clause_applied": "E20-CI(PAR)",
+        "errors": []
+      },
+      "clauses_applied": [
+        "E20-M(WAL)",
+        "E20-I(WARF)",
+        "E20-CI(PAR)"
+      ],
+      "rejection_codes": []
+    },
+    {
+      "proposal_id": "P17_CI_SALE_PAR_EROSION",
+      "label": "Credit improved sale eroding par rejected under E20-CI",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "59/20",
+        "post": "149/50",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "2750",
+        "post": "2770",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre_bp": 11150,
+        "post_bp": 11110,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "credit_improved",
+        "passed": false,
+        "outcome": "REJECTED_CI_SALE",
+        "clause_applied": null,
+        "errors": [
+          "SALE_VIOLATION:E20-CI_PAR_EROSION"
+        ]
+      },
+      "clauses_applied": [],
+      "rejection_codes": [
+        "SALE_VIOLATION:E20-CI_PAR_EROSION"
+      ]
+    },
+    {
+      "proposal_id": "P18_CI_SALE_FAIL_OC",
+      "label": "Credit improved sale cannot waive failing OC test",
+      "as_of_utc": "2027-05-17T12:00:00Z",
+      "decision": "REJECT",
+      "wal": {
+        "test": "WAL",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "59/20",
+        "post": "149/50",
+        "limit": "3"
+      },
+      "warf": {
+        "test": "WARF",
+        "passed": true,
+        "outcome": "SATISFIED",
+        "clause_applied": null,
+        "errors": [],
+        "pre": "2750",
+        "post": "2770",
+        "limit": "2800"
+      },
+      "oc": {
+        "test": "OC",
+        "passed": false,
+        "outcome": "SCOPE_REJECTED",
+        "clause_applied": null,
+        "errors": [
+          "SCOPE_VIOLATION:E20-CI_NOT_SCOPED_TO_OC",
+          "OC_VIOLATION:E20-CI_CANNOT_WAIVE_OC"
+        ],
+        "pre_bp": 10850,
+        "post_bp": 10910,
+        "limit_bp": 11000
+      },
+      "sale": {
+        "sale_type": "credit_improved",
+        "passed": false,
+        "outcome": "REJECTED_CI_SALE",
+        "clause_applied": null,
+        "errors": [
+          "OC_VIOLATION:E20-CI_CANNOT_WAIVE_OC"
+        ]
+      },
+      "clauses_applied": [],
+      "rejection_codes": [
+        "SCOPE_VIOLATION:E20-CI_NOT_SCOPED_TO_OC",
+        "OC_VIOLATION:E20-CI_CANNOT_WAIVE_OC"
+      ]
+    }
+  ]
+}

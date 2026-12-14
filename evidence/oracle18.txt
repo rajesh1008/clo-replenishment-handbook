@@ -1,0 +1,70 @@
+=== CHAPTER 18 INDEPENDENT EXACT ORACLE (oracle18.py) ===
+Branch: North Quay 1 S18 | As-of: 2027-05-03T12:00:00Z | Arithmetic: exact Fraction
+
+1. REQUIRED INVESTIGATION 4 (universe5.csv, 2^5 = 32 subsets)
+   Feasible subsets : 8 / 32 (7 non-empty + 1 hold-cash)
+   Greedy (by bps)  : ('G1',) -> spread=$294,000.00 (HC=25,000,000, cash=$6,000,000.00)
+   Greedy (by USD)  : ('G1',) -> spread=$294,000.00
+   Exact optimum    : ('P1', 'P2') -> spread=$430,000.00 (HC=24,000,000, cash=$10,000,000.00, WAS=430.00 bp, WAL=2.75 yrs)
+   Optimum - Greedy : +$136,000.00/yr (+46.26%)
+
+   All 8 feasible subsets (sorted by annual spread USD):
+     P1;P2      | cash=10,000,000 | HC=24,000,000 | WAS=430.00 | WAL=2.75 | spread=$430,000.00
+     P1;D1      | cash= 9,000,000 | HC=24,000,000 | WAS=400.00 | WAL=3.00 | spread=$360,000.00
+     D1;D2      | cash= 8,000,000 | HC=23,000,000 | WAS=405.00 | WAL=3.00 | spread=$324,000.00
+     G1         | cash= 6,000,000 | HC=25,000,000 | WAS=490.00 | WAL=2.80 | spread=$294,000.00
+     P1         | cash= 5,000,000 | HC=24,000,000 | WAS=440.00 | WAL=2.60 | spread=$220,000.00
+     P2         | cash= 5,000,000 | HC=19,000,000 | WAS=420.00 | WAL=2.90 | spread=$210,000.00
+     D2         | cash= 4,000,000 | HC=23,000,000 | WAS=460.00 | WAL=2.50 | spread=$184,000.00
+     NONE       | cash=         0 | HC=19,000,000 | WAS=NA | WAL=NA | spread=$      0.00
+
+2. HIDDEN ACCEPTANCE CASE (hidden_case.csv, 2^3 = 8 subsets, 5m HC room)
+   Pair (A, B)      : REJECTED | HC=26,000,000 > 25,000,000 | fails=['healthcare_cap']
+   Alternative (C)  : REFERRED | fails=['missing_effective_rating']
+   Singleton (A)    : FEASIBLE | spread=$135,000.00 | cash_carry=$175,000.00 | combined=$310,000.00
+   Singleton (B)    : FEASIBLE | spread=$129,000.00 | cash_carry=$175,000.00 | combined=$304,000.00
+   Hold Cash ()     : FEASIBLE | spread=$0.00 | cash_carry=$250,000.00 | combined=$250,000.00 (preserves 5m HC room)
+
+3. EXHAUSTIVE INFEASIBILITY PROOF (infeasible.csv, 2^5 = 32 subsets)
+   Feasible subsets : 0 / 32 -> PROVEN_INFEASIBLE (complete 32-subset witness):
+     mask=00000 | NONE             | fails=min_deploy
+     mask=00001 | I1               | fails=healthcare_cap
+     mask=00010 | I2               | fails=min_was
+     mask=00011 | I1;I2            | fails=healthcare_cap
+     mask=00100 | I3               | fails=max_wal
+     mask=00101 | I1;I3            | fails=healthcare_cap,max_wal
+     mask=00110 | I2;I3            | fails=min_was,max_wal
+     mask=00111 | I1;I2;I3         | fails=cash_budget,healthcare_cap
+     mask=01000 | I4               | fails=min_deploy,obligor_cap
+     mask=01001 | I1;I4            | fails=healthcare_cap,obligor_cap
+     mask=01010 | I2;I4            | fails=obligor_cap,min_was
+     mask=01011 | I1;I2;I4         | fails=cash_budget,healthcare_cap,obligor_cap
+     mask=01100 | I3;I4            | fails=obligor_cap,max_wal
+     mask=01101 | I1;I3;I4         | fails=cash_budget,healthcare_cap,obligor_cap
+     mask=01110 | I2;I3;I4         | fails=cash_budget,obligor_cap
+     mask=01111 | I1;I2;I3;I4      | fails=cash_budget,healthcare_cap,obligor_cap
+     mask=10000 | I5               | fails=min_deploy
+     mask=10001 | I1;I5            | fails=healthcare_cap
+     mask=10010 | I2;I5            | fails=min_was
+     mask=10011 | I1;I2;I5         | fails=cash_budget,healthcare_cap
+     mask=10100 | I3;I5            | fails=max_wal
+     mask=10101 | I1;I3;I5         | fails=cash_budget,healthcare_cap,max_wal
+     mask=10110 | I2;I3;I5         | fails=cash_budget,min_was,max_wal
+     mask=10111 | I1;I2;I3;I5      | fails=cash_budget,healthcare_cap
+     mask=11000 | I4;I5            | fails=obligor_cap
+     mask=11001 | I1;I4;I5         | fails=cash_budget,healthcare_cap,obligor_cap
+     mask=11010 | I2;I4;I5         | fails=cash_budget,obligor_cap
+     mask=11011 | I1;I2;I4;I5      | fails=cash_budget,healthcare_cap,obligor_cap
+     mask=11100 | I3;I4;I5         | fails=cash_budget,obligor_cap,max_wal
+     mask=11101 | I1;I3;I4;I5      | fails=cash_budget,healthcare_cap,obligor_cap
+     mask=11110 | I2;I3;I4;I5      | fails=cash_budget,obligor_cap
+     mask=11111 | I1;I2;I3;I4;I5   | fails=cash_budget,healthcare_cap,obligor_cap
+
+4. WEIGHTED-AVERAGE LINEARISATION VERIFICATION
+   universe5.csv    : 31/31 non-empty subsets exact WAS & WAL algebraic identity + equivalence PASS
+   hidden_case.csv  : 7/7 non-empty subsets exact WAS & WAL algebraic identity + equivalence PASS
+   infeasible.csv   : 31/31 non-empty subsets exact WAS & WAL algebraic identity + equivalence PASS
+   Zero-denom guard : W=0 -> linear slack 0 >= 0 vacuously, ratio 0/0 undefined (guarded PASS)
+   Neg-denom trap   : W=-6 < 0 -> direct ratio 600 >= 380 (PASS) vs linear slack -1320 < 0 (FAIL, sign reversed -> proves W > 0 mandatory)
+
+ALL ORACLE CHECKS PASSED (32 + 8 + 32 = 72 subsets, exact linearisation, greedy vs optimum, infeasibility witness).

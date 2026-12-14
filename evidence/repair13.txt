@@ -1,0 +1,6 @@
+original {'state': 'reject', 'reason': ['life']}
+forecast arithmetic only []
+forecast with schedule control {'state': 'refer schedule', 'missing': [('H', '2034-03-22', '10')], 'unapproved': [('H', '2032-03-22', '10')]}
+other proposal {'state': 'further review', 'reason': []}
+joined face 140
+distinct face 90

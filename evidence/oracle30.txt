@@ -1,0 +1,31 @@
+=== CHAPTER 30 INDEPENDENT CAPSTONE VERIFICATION ORACLE (oracle30.py) ===
+Deal: North Quay 1 | Branch: CAP30 | Cycles: 2 | Amendment: NQ1-AMD-03 -> NQ1-AMD-04 (A4)
+
+1. CYCLE 1 RECONCILIATION & GOVERNANCE (NQ1-AMD-03, Settle 2027-08-19, Epoch 0)
+  Interest Account : Open USD 50,000 + Loans 1,901,250 + Repaid 102,500 + Sweep 30,000 = 2,083,750 | Equity Dist: USD 646,250 | Close: USD 0 (Residual: 0)
+  Principal Account: Open USD 3,000,000 + Amort 1,000,000 + Prepay 4,000,000 = 8,000,000 | Purchases (C1-L1;C1-L2): 7,890,000 | Close: USD 110,000 (Residual: 0)
+  Post-Trade Tests : OC 3337/3000 (111.2333% PASS) | IC 38517/25750 (149.5806% PASS) | WAL 2.8420y (<=3.05y) | Healthcare 23.9736% (<=25.00%)
+  Larch Bank View  : CAPITAL_RELIEF_ELIGIBLE_SEPARATELY_VERIFIED | RWA USD 11,550,000 | Retained SPV USD 11,000,000 (USD 6,000,000 off-tranche absent from OC/IC) | inferred_from_clo_tests=False
+
+2. MID-FLIGHT AMENDMENT A4 SWITCH & CYCLE 2A APPROVAL (NQ1-AMD-04, Settle 2027-11-18, Epoch 1)
+  A4 Term Changes  : Healthcare Cap 25.00% -> 22.00% (blocks C2-L4 @ 23.96%, counterfactual PASS under AMD-03); WAL 3.05y -> stepped 2.75y (<=Nov 30) / 2.65y (>=Dec 01) (blocks C2-L3 @ 2.7758y)
+  Roll-Forward     : Open Principal USD 110,000 + Amort 3,000,000 + Prepay 3,000,000 = 6,110,000 | Open Interest USD 0 | Equity Dist: USD 638,350 | Close Interest: USD 0
+  Cycle 2A Approved: Primary C2-L1 (cost USD 4,900,000, WAL 2.6192y, OC 10021/9000, IC 77059/51500) | #2 Backup C2-L5 (WAL 2.6545y) | #3 C2-L2 (WAL 2.5918y)
+  Immutable Hash   : f64e3a17951f12150190010bd1aefa059effcb8fb610adfe9bce88c6f5ca81dd
+  Larch Bank View  : CAPITAL_RELIEF_UNPROVEN (RWA USD 100,000,000, Relief USD 0; post-A4 SRT gate unconfirmed, desk non-inference claim STRUCK)
+
+3. ACCEPTANCE CHALLENGE — POST-APPROVAL WITHDRAWAL + SETTLEMENT-DATE SHIFT REOPENING (Epoch 1 -> Epoch 2)
+  Path 2B (SHOCK_2B_WITHDRAW_AND_SHIFT): C2-L1 withdrawn + settle 2027-11-18 -> 2027-12-08 (+20d -> A4 WAL steps down to 2.65y)
+    - Original Cycle 2A immutable dossier hash preserved 100% untouched -> PASS
+    - Stale Cycle 2A #2 backup C2-L5 (WAL 2920/11 = 2.6545y > 2.65y) REJECTED on CAP30-QUAL-WAL -> PASS
+    - Fresh feasible proposal C2-L2 selected (cost USD 3,960,000, WAL 2.5918y, OC 2003/1800, IC 170972/115875 with 20/90 cash drag, Close Cash USD 2,150,000) -> PASS
+  Path 2C (SHOCK_2C_SEVERE_WITHDRAWAL_NO_FEASIBLE): C2-L1 & C2-L2 withdrawn + settle 2027-12-08
+    - Original Cycle 2A immutable dossier hash preserved 100% untouched -> PASS
+    - Emits legitimate NO_FEASIBLE_SET certificate (Binding Clauses: CAP30-CONC-HEALTHCARE [C2-L4], CAP30-QUAL-WAL [C2-L3, C2-L5]) -> PASS
+    - Cash-Retention Valuation: Retained USD 6,110,000 @ 400 bp = USD 244,400.00/yr | OC 3337/3000 | IC 18636/12875 | Opp Cost vs C2-L1: USD 251,500.00/yr -> PASS
+
+4. ZERO SILENT RELAXATION (UNKNOWN CLAUSE GUARD) & EVIDENCE TIE-OUT
+  Unknown Clause   : Injected CAP30-ESG-CARBON-CAP -> BLOCKED_UNKNOWN_CLAUSE (zero_silent_relaxation=True) -> PASS
+  Evidence Tie-Out : 5/5 stages in capstone30.json and cap30-key.csv matched 100% -> PASS
+
+ALL CHAPTER 30 ORACLE CHECKS PASSED (2 cycles; Amendment A4 switch; both reopening paths; Larch CRE40.24 non-inference; zero residual).

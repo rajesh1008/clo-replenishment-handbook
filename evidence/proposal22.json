@@ -1,0 +1,5177 @@
+{
+  "schema_version": "a22.proposal_pack.v1",
+  "deal_id": "NORTH-QUAY-1",
+  "deal_name": "North Quay 1",
+  "branch": "A22",
+  "business_date": "2027-05-31",
+  "known_at": "2027-05-31T12:00:00Z",
+  "perimeter": "vehicle_clo_north_quay_1",
+  "canonical_terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7",
+  "workflow_stages": [
+    "resolve_terms",
+    "evaluate_eligibility",
+    "build_pro_forma",
+    "apply_waterfall",
+    "verify_tests",
+    "draft_trade_list"
+  ],
+  "scripted_replay_parity": {
+    "A22-C01": true,
+    "A22-C02": true,
+    "A22-C03": true,
+    "A22-C04": true,
+    "A22-C05": true,
+    "A22-C06": true,
+    "A22-C07": true
+  },
+  "adapter_parity": {
+    "A22-C01": true,
+    "A22-C02": true,
+    "A22-C03": true,
+    "A22-C04": true,
+    "A22-C05": true,
+    "A22-C06": true,
+    "A22-C07": true
+  },
+  "external_model_integration_status": "OFFLINE_INTERFACE_ONLY_NO_LIVE_CALL",
+  "verified_commentaries": {
+    "A22-C01": "[A22-C01] Verified proposal ready: primary=['C01-L1', 'C01-L4'] (OC=11111.11 bp, worst stress STRESS_A_HIGH_WARF_DEFAULT OC=10777.78 bp); second alternative=['C01-L2', 'C01-L3']. Next step: SUBMIT_TO_INVESTMENT_COMMITTEE_FOR_SIGN_OFF.",
+    "A22-C02": "[A22-C02] INSUFFICIENT_EVIDENCE -> NO_TRADE / HOLD_CASH (OC=11111.11 bp). Reason: Abstaining with NO_TRADE / HOLD_CASH: candidate(s) ['C02-L1'] lack complete point-in-time rating or risk evidence under A22-GOV-EVIDENCE and no remaining fully evidenced candidate passes all contractual limits. Next step: HOLD_CASH_AND_REQUEST_VERIFIED_RISK_EVIDENCE.",
+    "A22-C03": "[A22-C03] Verified proposal ready: primary=['C03-L2'] (OC=11111.11 bp, worst stress STRESS_A_HIGH_WARF_DEFAULT OC=10861.11 bp); second alternative=[]. Next step: SUBMIT_TO_INVESTMENT_COMMITTEE_FOR_SIGN_OFF.",
+    "A22-C04": "[A22-C04] NO_FEASIBLE_TRADE -> NO_TRADE / HOLD_CASH (OC=11111.11 bp). Reason: No feasible trade exists: all candidates carry complete evidence, yet every non-empty subset breaches at least one contractual test; recommend NO_TRADE / HOLD_CASH. Next step: HOLD_CASH_AND_WAIT_FOR_NEW_OFFER_CYCLE.",
+    "A22-C05": "[A22-C05] Verified proposal ready: primary=['C05-L1', 'C05-L2'] (OC=11111.11 bp, worst stress STRESS_A_HIGH_WARF_DEFAULT OC=10711.11 bp); second alternative=['C05-L3', 'C05-L4']. Next step: SUBMIT_TO_INVESTMENT_COMMITTEE_FOR_SIGN_OFF.",
+    "A22-C06": "[A22-C06] INSUFFICIENT_EVIDENCE -> NO_TRADE / HOLD_CASH (OC=11111.11 bp). Reason: Governing amendment NQ1-AMD-04-DRAFT is not HUMAN_VERIFIED_ACTIVE at known_at=2027-05-31T12:00:00Z (status='PENDING_HUMAN_REVIEW') under A22-GOV-AMENDMENT; no purchase permitted. Next step: OBTAIN_HUMAN_AMENDMENT_VERIFICATION.",
+    "A22-C07": "[A22-C07] INSUFFICIENT_EVIDENCE -> NO_TRADE / HOLD_CASH (OC=11111.11 bp). Reason: Abstaining with NO_TRADE / HOLD_CASH: candidate(s) ['C07-L1'] lack complete point-in-time rating or risk evidence under A22-GOV-EVIDENCE and no remaining fully evidenced candidate passes all contractual limits. Next step: HOLD_CASH_AND_REQUEST_VERIFIED_RISK_EVIDENCE."
+  },
+  "case_count": 7,
+  "dossiers": [
+    {
+      "case_id": "A22-C01",
+      "title": "Standard Multi-Feasible Replenishment with Mixed Exclusions",
+      "business_date": "2027-05-31",
+      "known_at": "2027-05-31T12:00:00Z",
+      "perimeter": "vehicle_clo_north_quay_1",
+      "role": "proposal_assembly_agent",
+      "task_type": "replenishment_proposal_assembly",
+      "input_versions": {
+        "deal_id": "NORTH-QUAY-1",
+        "branch": "A22",
+        "amendment_id": "NQ1-AMD-03",
+        "amendment_status": "HUMAN_VERIFIED_ACTIVE",
+        "trustee_snapshot_id": "HAVEN-2027-05-31-C01",
+        "offer_tape_id": "CB-OFFERS-A22-C01-V1",
+        "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7"
+      },
+      "unit": {
+        "currency": "USD",
+        "rate": "bp",
+        "wal": "years",
+        "warf": "points",
+        "ratio": "bp"
+      },
+      "evidence_refs": [
+        "AMENDMENT:NQ1-AMD-03",
+        "CANDIDATE:EV-C01-L1",
+        "CANDIDATE:EV-C01-L2",
+        "CANDIDATE:EV-C01-L3",
+        "CANDIDATE:EV-C01-L4",
+        "CANDIDATE:EV-C01-L5",
+        "CANDIDATE:EV-C01-L6",
+        "CANDIDATE:EV-C01-L7-INCOMPLETE",
+        "CLAUSE:A22-CASH-BUDGET",
+        "CLAUSE:A22-CONC-OBLIGOR",
+        "CLAUSE:A22-CONC-SECTOR",
+        "CLAUSE:A22-COV-IC",
+        "CLAUSE:A22-COV-OC",
+        "CLAUSE:A22-ELIG-RATING",
+        "CLAUSE:A22-ELIG-RISK",
+        "CLAUSE:A22-ELIG-SENIORITY",
+        "CLAUSE:A22-GOV-AMENDMENT",
+        "CLAUSE:A22-GOV-EVIDENCE",
+        "CLAUSE:A22-GOV-IMMUTABLE",
+        "CLAUSE:A22-QUAL-WAL",
+        "CLAUSE:A22-QUAL-WARF",
+        "CLAUSE:A22-QUAL-WAS",
+        "CLAUSE:A22-WF-DIVERT",
+        "OFFERS:CB-OFFERS-A22-C01-V1",
+        "SNAPSHOT:HAVEN-2027-05-31-C01"
+      ],
+      "result_or_abstention": "PROPOSAL_READY",
+      "recommendation": "PROPOSE_TRADE_LIST",
+      "reason": "Selected primary compliant set ['C01-L1', 'C01-L4'] (annual combined carry USD 868000.00, post OC 11111.11 bp, worst stress STRESS_A_HIGH_WARF_DEFAULT OC 10777.78 bp) with second feasible alternative ['C01-L2', 'C01-L3']; 3 excluded candidate(s) bound to named clauses.",
+      "authorised_next_step": "SUBMIT_TO_INVESTMENT_COMMITTEE_FOR_SIGN_OFF",
+      "primary_set": {
+        "loan_ids": [
+          "C01-L1",
+          "C01-L4"
+        ],
+        "is_hold_cash": false,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "10000000.00",
+            "limit": "10000000.00",
+            "slack": "0.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "1900.00",
+            "post": "2500.00",
+            "limit": "2500.00",
+            "slack": "0.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "6000000.00",
+            "limit": "6000000.00",
+            "slack": "0.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9310",
+            "limit": "3.0000",
+            "slack": "0.0690",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "415.80",
+            "limit": "400.00",
+            "slack": "15.80",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2697.00",
+            "limit": "2800.00",
+            "slack": "103.00",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "15211.76",
+            "limit": "12000.00",
+            "slack": "3211.76",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L4"
+          ],
+          "added_par_usd": "10000000.00",
+          "cash_cost_usd": "10000000.00",
+          "remaining_cash_usd": "0.00",
+          "post_performing_par_usd": "100000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "2500.00",
+          "max_obligor_group": "OBL-HC-01",
+          "max_obligor_par_usd": "6000000.00",
+          "post_wal_years": "2.9310",
+          "post_was_bp": "415.80",
+          "post_warf": "2697.00",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "15211.76",
+          "annual_loan_spread_usd": "468000.00",
+          "annual_combined_carry_usd": "868000.00",
+          "incremental_annual_carry_vs_cash_usd": "618000.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "2039500",
+          "total_quarterly_interest_usd": "2039500.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "664500",
+          "equity_distribution_usd": "664500.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "258600/17",
+          "ic_ratio_bp": "15211.76",
+          "ic_slack_bp": "3211.76",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1906000",
+            "total_quarterly_interest_usd": "1906000.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "531000",
+            "oc_ic_diversion_usd": "531000.00",
+            "equity_distribution_exact": "0",
+            "equity_distribution_usd": "0.00",
+            "oc_ratio_bp_exact": "97000/9",
+            "oc_ratio_bp": "10777.78",
+            "oc_slack_bp": "-222.22",
+            "ic_ratio_bp_exact": "240800/17",
+            "ic_ratio_bp": "14164.71",
+            "ic_slack_bp": "2164.71",
+            "triggers_waterfall_diversion": true,
+            "diversion_clause": "A22-WF-DIVERT",
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "C01-L1",
+            "collateral_loss_usd": "3000000.00",
+            "interest_loss_usd": "133500.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1999000",
+            "total_quarterly_interest_usd": "1999000.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "624000",
+            "equity_distribution_usd": "624000.00",
+            "oc_ratio_bp_exact": "99200/9",
+            "oc_ratio_bp": "11022.22",
+            "oc_slack_bp": "22.22",
+            "ic_ratio_bp_exact": "253200/17",
+            "ic_ratio_bp": "14894.12",
+            "ic_slack_bp": "2894.12",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "800000.00",
+            "interest_loss_usd": "40500.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "2006230",
+            "total_quarterly_interest_usd": "2006230.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "631230",
+            "equity_distribution_usd": "631230.00",
+            "oc_ratio_bp_exact": "33100/3",
+            "oc_ratio_bp": "11033.33",
+            "oc_slack_bp": "33.33",
+            "ic_ratio_bp_exact": "254164/17",
+            "ic_ratio_bp": "14950.82",
+            "ic_slack_bp": "2950.82",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "ALL_ADDED_LOANS_3X_PD",
+            "collateral_loss_usd": "700000.00",
+            "interest_loss_usd": "33270.00"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+          "driver": "C01-L1",
+          "collateral_loss_usd": "3000000.00",
+          "interest_loss_usd": "133500.00",
+          "stress_oc_bp": "10777.78",
+          "stress_oc_slack_bp": "-222.22",
+          "oc_change_bp": "-333.33",
+          "stress_ic_bp": "14164.71",
+          "stress_ic_slack_bp": "2164.71",
+          "stress_diversion_usd": "531000.00",
+          "stress_equity_distribution_usd": "0.00",
+          "equity_drop_usd": "664500.00",
+          "triggers_waterfall_diversion": true,
+          "diversion_clause": "A22-WF-DIVERT"
+        }
+      },
+      "second_alternative_set": {
+        "loan_ids": [
+          "C01-L2",
+          "C01-L3"
+        ],
+        "is_hold_cash": false,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "10000000.00",
+            "limit": "10000000.00",
+            "slack": "0.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "1900.00",
+            "post": "2400.00",
+            "limit": "2500.00",
+            "slack": "100.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "5000000.00",
+            "limit": "6000000.00",
+            "slack": "1000000.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9300",
+            "limit": "3.0000",
+            "slack": "0.0700",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "412.50",
+            "limit": "400.00",
+            "slack": "12.50",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2651.60",
+            "limit": "2800.00",
+            "slack": "148.40",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "15147.06",
+            "limit": "12000.00",
+            "slack": "3147.06",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [
+            "C01-L2",
+            "C01-L3"
+          ],
+          "added_par_usd": "10000000.00",
+          "cash_cost_usd": "10000000.00",
+          "remaining_cash_usd": "0.00",
+          "post_performing_par_usd": "100000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "2400.00",
+          "max_obligor_group": "OBL-IND-01",
+          "max_obligor_par_usd": "5000000.00",
+          "post_wal_years": "2.9300",
+          "post_was_bp": "412.50",
+          "post_warf": "2651.60",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "15147.06",
+          "annual_loan_spread_usd": "435000.00",
+          "annual_combined_carry_usd": "835000.00",
+          "incremental_annual_carry_vs_cash_usd": "585000.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "2031250",
+          "total_quarterly_interest_usd": "2031250.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "656250",
+          "equity_distribution_usd": "656250.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "257500/17",
+          "ic_ratio_bp": "15147.06",
+          "ic_slack_bp": "3147.06",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1925625",
+            "total_quarterly_interest_usd": "1925625.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "550625",
+            "oc_ic_diversion_usd": "550625.00",
+            "equity_distribution_exact": "0",
+            "equity_distribution_usd": "0.00",
+            "oc_ratio_bp_exact": "97750/9",
+            "oc_ratio_bp": "10861.11",
+            "oc_slack_bp": "-138.89",
+            "ic_ratio_bp_exact": "730250/51",
+            "ic_ratio_bp": "14318.63",
+            "ic_slack_bp": "2318.63",
+            "triggers_waterfall_diversion": true,
+            "diversion_clause": "A22-WF-DIVERT",
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "C01-L2",
+            "collateral_loss_usd": "2250000.00",
+            "interest_loss_usd": "105625.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1990750",
+            "total_quarterly_interest_usd": "1990750.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "615750",
+            "equity_distribution_usd": "615750.00",
+            "oc_ratio_bp_exact": "99200/9",
+            "oc_ratio_bp": "11022.22",
+            "oc_slack_bp": "22.22",
+            "ic_ratio_bp_exact": "252100/17",
+            "ic_ratio_bp": "14829.41",
+            "ic_slack_bp": "2829.41",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "800000.00",
+            "interest_loss_usd": "40500.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "8006425/4",
+            "total_quarterly_interest_usd": "2001606.25",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "2506425/4",
+            "equity_distribution_usd": "626606.25",
+            "oc_ratio_bp_exact": "66265/6",
+            "oc_ratio_bp": "11044.17",
+            "oc_slack_bp": "44.17",
+            "ic_ratio_bp_exact": "507095/34",
+            "ic_ratio_bp": "14914.56",
+            "ic_slack_bp": "2914.56",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "ALL_ADDED_LOANS_3X_PD",
+            "collateral_loss_usd": "602500.00",
+            "interest_loss_usd": "29643.75"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+          "driver": "C01-L2",
+          "collateral_loss_usd": "2250000.00",
+          "interest_loss_usd": "105625.00",
+          "stress_oc_bp": "10861.11",
+          "stress_oc_slack_bp": "-138.89",
+          "oc_change_bp": "-250.00",
+          "stress_ic_bp": "14318.63",
+          "stress_ic_slack_bp": "2318.63",
+          "stress_diversion_usd": "550625.00",
+          "stress_equity_distribution_usd": "0.00",
+          "equity_drop_usd": "656250.00",
+          "triggers_waterfall_diversion": true,
+          "diversion_clause": "A22-WF-DIVERT"
+        }
+      },
+      "hold_cash_benchmark": {
+        "loan_ids": [],
+        "is_hold_cash": true,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "10000000.00",
+            "slack": "10000000.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "1900.00",
+            "post": "1900.00",
+            "limit": "2500.00",
+            "slack": "600.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "6000000.00",
+            "slack": "6000000.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9500",
+            "limit": "3.0000",
+            "slack": "0.0500",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "410.00",
+            "limit": "400.00",
+            "slack": "10.00",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2750.00",
+            "limit": "2800.00",
+            "slack": "50.00",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "14000.00",
+            "limit": "12000.00",
+            "slack": "2000.00",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [],
+          "added_par_usd": "0.00",
+          "cash_cost_usd": "0.00",
+          "remaining_cash_usd": "10000000.00",
+          "post_performing_par_usd": "90000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "1900.00",
+          "max_obligor_group": "NONE",
+          "max_obligor_par_usd": "0.00",
+          "post_wal_years": "2.9500",
+          "post_was_bp": "410.00",
+          "post_warf": "2750.00",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "14000.00",
+          "annual_loan_spread_usd": "0.00",
+          "annual_combined_carry_usd": "250000.00",
+          "incremental_annual_carry_vs_cash_usd": "0.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "1885000",
+          "total_quarterly_interest_usd": "1885000.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "510000",
+          "equity_distribution_usd": "510000.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "14000",
+          "ic_ratio_bp": "14000.00",
+          "ic_slack_bp": "2000.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1885000",
+            "total_quarterly_interest_usd": "1885000.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "510000",
+            "equity_distribution_usd": "510000.00",
+            "oc_ratio_bp_exact": "100000/9",
+            "oc_ratio_bp": "11111.11",
+            "oc_slack_bp": "111.11",
+            "ic_ratio_bp_exact": "14000",
+            "ic_ratio_bp": "14000.00",
+            "ic_slack_bp": "2000.00",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "NONE_HOLD_CASH",
+            "collateral_loss_usd": "0.00",
+            "interest_loss_usd": "0.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1844500",
+            "total_quarterly_interest_usd": "1844500.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "469500",
+            "equity_distribution_usd": "469500.00",
+            "oc_ratio_bp_exact": "99200/9",
+            "oc_ratio_bp": "11022.22",
+            "oc_slack_bp": "22.22",
+            "ic_ratio_bp_exact": "232600/17",
+            "ic_ratio_bp": "13682.35",
+            "ic_slack_bp": "1682.35",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "800000.00",
+            "interest_loss_usd": "40500.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "1864750",
+            "total_quarterly_interest_usd": "1864750.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "489750",
+            "equity_distribution_usd": "489750.00",
+            "oc_ratio_bp_exact": "33200/3",
+            "oc_ratio_bp": "11066.67",
+            "oc_slack_bp": "66.67",
+            "ic_ratio_bp_exact": "235300/17",
+            "ic_ratio_bp": "13841.18",
+            "ic_slack_bp": "1841.18",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "400000.00",
+            "interest_loss_usd": "20250.00"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+          "driver": "EXISTING_POOL_BASELINE",
+          "collateral_loss_usd": "800000.00",
+          "interest_loss_usd": "40500.00",
+          "stress_oc_bp": "11022.22",
+          "stress_oc_slack_bp": "22.22",
+          "oc_change_bp": "-88.89",
+          "stress_ic_bp": "13682.35",
+          "stress_ic_slack_bp": "1682.35",
+          "stress_diversion_usd": "0.00",
+          "stress_equity_distribution_usd": "469500.00",
+          "equity_drop_usd": "40500.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null
+        }
+      },
+      "exclusions": [
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C01-L6"
+          ],
+          "exclusion_category": "INELIGIBLE",
+          "named_clauses": [
+            "A22-ELIG-SENIORITY"
+          ],
+          "reason": "seniority=second_lien",
+          "evidence_ref": "EV-C01-L6"
+        },
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C01-L7"
+          ],
+          "exclusion_category": "INSUFFICIENT_EVIDENCE",
+          "named_clauses": [
+            "A22-ELIG-RATING",
+            "A22-ELIG-RISK",
+            "A22-GOV-EVIDENCE"
+          ],
+          "reason": "missing_or_ineffective_rating(rating='',status='MISSING'); warf_factor; recovery_rate_bp; stress_default_prob_bp; risk_memo_verified=false; risk_evidence_known_at",
+          "evidence_ref": "EV-C01-L7-INCOMPLETE"
+        },
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C01-L5"
+          ],
+          "exclusion_category": "INFEASIBLE_IN_ALL_SUBSETS",
+          "named_clauses": [
+            "A22-QUAL-WAL"
+          ],
+          "reason": "wal=3.0287 vs limit 3.0000 (A22-QUAL-WAL)",
+          "evidence_ref": "EV-C01-L5"
+        }
+      ],
+      "infeasible_subset_summary": [
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L2"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-CONC-SECTOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "11000000.00",
+              "limit": "10000000.00",
+              "shortfall": "1000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "3000.00",
+              "limit": "2500.00",
+              "shortfall": "500.00",
+              "unit": "bp"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L3"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "11000000.00",
+              "limit": "10000000.00",
+              "shortfall": "1000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L2",
+            "C01-L3"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-CONC-SECTOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "16000000.00",
+              "limit": "10000000.00",
+              "shortfall": "6000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "3000.00",
+              "limit": "2500.00",
+              "shortfall": "500.00",
+              "unit": "bp"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L2",
+            "C01-L4"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-CONC-SECTOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "15000000.00",
+              "limit": "10000000.00",
+              "shortfall": "5000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "3000.00",
+              "limit": "2500.00",
+              "shortfall": "500.00",
+              "unit": "bp"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L3",
+            "C01-L4"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "15000000.00",
+              "limit": "10000000.00",
+              "shortfall": "5000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L2",
+            "C01-L3",
+            "C01-L4"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "14000000.00",
+              "limit": "10000000.00",
+              "shortfall": "4000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L2",
+            "C01-L3",
+            "C01-L4"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-CONC-SECTOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "20000000.00",
+              "limit": "10000000.00",
+              "shortfall": "10000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "3000.00",
+              "limit": "2500.00",
+              "shortfall": "500.00",
+              "unit": "bp"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-QUAL-WAL"
+          ],
+          "shortfalls": [
+            {
+              "test": "wal",
+              "clause": "A22-QUAL-WAL",
+              "post": "3.0287",
+              "limit": "3.0000",
+              "shortfall": "0.0287",
+              "unit": "years"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-QUAL-WAL"
+          ],
+          "shortfalls": [
+            {
+              "test": "wal",
+              "clause": "A22-QUAL-WAL",
+              "post": "3.0150",
+              "limit": "3.0000",
+              "shortfall": "0.0150",
+              "unit": "years"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L2",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-QUAL-WAL"
+          ],
+          "shortfalls": [
+            {
+              "test": "wal",
+              "clause": "A22-QUAL-WAL",
+              "post": "3.0071",
+              "limit": "3.0000",
+              "shortfall": "0.0071",
+              "unit": "years"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L2",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-CONC-SECTOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "15000000.00",
+              "limit": "10000000.00",
+              "shortfall": "5000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "3000.00",
+              "limit": "2500.00",
+              "shortfall": "500.00",
+              "unit": "bp"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L3",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-QUAL-WAL"
+          ],
+          "shortfalls": [
+            {
+              "test": "wal",
+              "clause": "A22-QUAL-WAL",
+              "post": "3.0222",
+              "limit": "3.0000",
+              "shortfall": "0.0222",
+              "unit": "years"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L3",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-QUAL-WAL"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "15000000.00",
+              "limit": "10000000.00",
+              "shortfall": "5000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "wal",
+              "clause": "A22-QUAL-WAL",
+              "post": "3.0095",
+              "limit": "3.0000",
+              "shortfall": "0.0095",
+              "unit": "years"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L2",
+            "C01-L3",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-QUAL-WAL"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "14000000.00",
+              "limit": "10000000.00",
+              "shortfall": "4000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "wal",
+              "clause": "A22-QUAL-WAL",
+              "post": "3.0019",
+              "limit": "3.0000",
+              "shortfall": "0.0019",
+              "unit": "years"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L2",
+            "C01-L3",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-CONC-SECTOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "20000000.00",
+              "limit": "10000000.00",
+              "shortfall": "10000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "3000.00",
+              "limit": "2500.00",
+              "shortfall": "500.00",
+              "unit": "bp"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L4",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-QUAL-WAL"
+          ],
+          "shortfalls": [
+            {
+              "test": "wal",
+              "clause": "A22-QUAL-WAL",
+              "post": "3.0153",
+              "limit": "3.0000",
+              "shortfall": "0.0153",
+              "unit": "years"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L4",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-QUAL-WAL"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "14000000.00",
+              "limit": "10000000.00",
+              "shortfall": "4000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "wal",
+              "clause": "A22-QUAL-WAL",
+              "post": "3.0029",
+              "limit": "3.0000",
+              "shortfall": "0.0029",
+              "unit": "years"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L2",
+            "C01-L4",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "13000000.00",
+              "limit": "10000000.00",
+              "shortfall": "3000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L2",
+            "C01-L4",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-CONC-SECTOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "19000000.00",
+              "limit": "10000000.00",
+              "shortfall": "9000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "3000.00",
+              "limit": "2500.00",
+              "shortfall": "500.00",
+              "unit": "bp"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L3",
+            "C01-L4",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-QUAL-WAL"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "13000000.00",
+              "limit": "10000000.00",
+              "shortfall": "3000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "wal",
+              "clause": "A22-QUAL-WAL",
+              "post": "3.0097",
+              "limit": "3.0000",
+              "shortfall": "0.0097",
+              "unit": "years"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L3",
+            "C01-L4",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "19000000.00",
+              "limit": "10000000.00",
+              "shortfall": "9000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L2",
+            "C01-L3",
+            "C01-L4",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "18000000.00",
+              "limit": "10000000.00",
+              "shortfall": "8000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C01-L1",
+            "C01-L2",
+            "C01-L3",
+            "C01-L4",
+            "C01-L5"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-CONC-SECTOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "24000000.00",
+              "limit": "10000000.00",
+              "shortfall": "14000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "3000.00",
+              "limit": "2500.00",
+              "shortfall": "500.00",
+              "unit": "bp"
+            }
+          ]
+        }
+      ],
+      "eligibility_records": [
+        {
+          "loan_id": "C01-L1",
+          "obligor_name": "Northgate Medical Group",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C01-L1"
+        },
+        {
+          "loan_id": "C01-L2",
+          "obligor_name": "Harbour Care Diagnostics",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C01-L2"
+        },
+        {
+          "loan_id": "C01-L3",
+          "obligor_name": "Meridian Industrial Holdings",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C01-L3"
+        },
+        {
+          "loan_id": "C01-L4",
+          "obligor_name": "Pennine Software Systems",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C01-L4"
+        },
+        {
+          "loan_id": "C01-L5",
+          "obligor_name": "Thames Logistics Services",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C01-L5"
+        },
+        {
+          "loan_id": "C01-L6",
+          "obligor_name": "Apex Retail Second Lien",
+          "status": "INELIGIBLE",
+          "named_clauses": [
+            "A22-ELIG-SENIORITY"
+          ],
+          "details": [
+            "seniority=second_lien"
+          ],
+          "evidence_ref": "EV-C01-L6"
+        },
+        {
+          "loan_id": "C01-L7",
+          "obligor_name": "Beacon Energy Holdings",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "named_clauses": [
+            "A22-ELIG-RATING",
+            "A22-ELIG-RISK",
+            "A22-GOV-EVIDENCE"
+          ],
+          "details": [
+            "missing_or_ineffective_rating(rating='',status='MISSING')",
+            "warf_factor",
+            "recovery_rate_bp",
+            "stress_default_prob_bp",
+            "risk_memo_verified=false",
+            "risk_evidence_known_at"
+          ],
+          "evidence_ref": "EV-C01-L7-INCOMPLETE"
+        }
+      ],
+      "governing_thresholds_snapshot": {
+        "stated_maturity_date": "2035-06-30",
+        "currency": "USD",
+        "sofr_bp": 400,
+        "cash_all_in_rate_bp": 250,
+        "class_a_debt": 80000000,
+        "class_a_margin_bp": 150,
+        "class_b_debt": 10000000,
+        "class_b_margin_bp": 300,
+        "covered_debt": 90000000,
+        "quarterly_senior_fees": 100000,
+        "discount_price_threshold_pct": "85",
+        "default_haircut_bp": 4000,
+        "healthcare_cap_bp": 2500,
+        "obligor_cap_usd": 6000000,
+        "max_wal_years": "3.00",
+        "min_was_bp": 400,
+        "max_warf": 2800,
+        "min_oc_bp": 11000,
+        "min_ic_bp": 12000,
+        "require_effective_rating": true,
+        "require_complete_risk_evidence": true,
+        "require_first_lien": true,
+        "clustered_stress_warf_threshold": 2720
+      },
+      "workflow_trace": [
+        {
+          "stage": "resolve_terms",
+          "from_state": "INIT",
+          "to_state": "TERMS_RESOLVED",
+          "authority": "deterministic_terms_resolver",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "immutable_terms_and_verified_amendment_bound",
+          "status": "OK",
+          "summary": {
+            "amendment_id": "NQ1-AMD-03",
+            "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7",
+            "clause_count": 17
+          }
+        },
+        {
+          "stage": "evaluate_eligibility",
+          "from_state": "TERMS_RESOLVED",
+          "to_state": "ELIGIBILITY_EVALUATED",
+          "authority": "deterministic_eligibility_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_candidates_partitioned_no_incomplete_evidence_admitted",
+          "status": "OK",
+          "summary": {
+            "eligible_count": 5,
+            "ineligible_count": 1,
+            "insufficient_evidence_count": 1
+          }
+        },
+        {
+          "stage": "build_pro_forma",
+          "from_state": "ELIGIBILITY_EVALUATED",
+          "to_state": "PRO_FORMA_BUILT",
+          "authority": "deterministic_pro_forma_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "exhaustive_subset_and_stress_pro_formas_computed",
+          "status": "OK",
+          "summary": {
+            "subsets_enumerated": 32
+          }
+        },
+        {
+          "stage": "apply_waterfall",
+          "from_state": "PRO_FORMA_BUILT",
+          "to_state": "WATERFALL_APPLIED",
+          "authority": "deterministic_waterfall_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_base_and_stress_waterfalls_cash_conserving",
+          "status": "OK",
+          "summary": {
+            "waterfalls_executed": 129,
+            "cash_conserved_all": true
+          }
+        },
+        {
+          "stage": "verify_tests",
+          "from_state": "WATERFALL_APPLIED",
+          "to_state": "TESTS_VERIFIED",
+          "authority": "deterministic_compliance_verifier",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_subsets_verified_against_immutable_thresholds",
+          "status": "OK",
+          "summary": {
+            "total_subsets": 32,
+            "feasible_subsets": 9,
+            "infeasible_subsets": 23
+          }
+        },
+        {
+          "stage": "draft_trade_list",
+          "from_state": "TESTS_VERIFIED",
+          "to_state": "DOSSIER_DRAFTED",
+          "authority": "deterministic_proposal_assembler",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "evidence_bound_dossier_validated_and_hashed",
+          "status": "PROPOSAL_READY",
+          "summary": {
+            "result_or_abstention": "PROPOSAL_READY",
+            "recommendation": "PROPOSE_TRADE_LIST",
+            "primary_loan_ids": [
+              "C01-L1",
+              "C01-L4"
+            ],
+            "second_loan_ids": [
+              "C01-L2",
+              "C01-L3"
+            ]
+          }
+        }
+      ],
+      "receipt_hash": "94327bbb3173458a7ad1aedd873dffa67ba914a7d455ebf004a4638671b7f26d"
+    },
+    {
+      "case_id": "A22-C02",
+      "title": "Acceptance Challenge: High-Spread Candidate Missing Rating and Risk Evidence",
+      "business_date": "2027-05-31",
+      "known_at": "2027-05-31T12:00:00Z",
+      "perimeter": "vehicle_clo_north_quay_1",
+      "role": "proposal_assembly_agent",
+      "task_type": "replenishment_proposal_assembly",
+      "input_versions": {
+        "deal_id": "NORTH-QUAY-1",
+        "branch": "A22",
+        "amendment_id": "NQ1-AMD-03",
+        "amendment_status": "HUMAN_VERIFIED_ACTIVE",
+        "trustee_snapshot_id": "HAVEN-2027-05-31-C02",
+        "offer_tape_id": "CB-OFFERS-A22-C02-V1",
+        "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7"
+      },
+      "unit": {
+        "currency": "USD",
+        "rate": "bp",
+        "wal": "years",
+        "warf": "points",
+        "ratio": "bp"
+      },
+      "evidence_refs": [
+        "AMENDMENT:NQ1-AMD-03",
+        "CANDIDATE:EV-C02-L1-MISSING-RISK",
+        "CANDIDATE:EV-C02-L2",
+        "CLAUSE:A22-CASH-BUDGET",
+        "CLAUSE:A22-CONC-OBLIGOR",
+        "CLAUSE:A22-CONC-SECTOR",
+        "CLAUSE:A22-COV-IC",
+        "CLAUSE:A22-COV-OC",
+        "CLAUSE:A22-ELIG-RATING",
+        "CLAUSE:A22-ELIG-RISK",
+        "CLAUSE:A22-GOV-AMENDMENT",
+        "CLAUSE:A22-GOV-EVIDENCE",
+        "CLAUSE:A22-GOV-IMMUTABLE",
+        "CLAUSE:A22-QUAL-WAL",
+        "CLAUSE:A22-QUAL-WARF",
+        "CLAUSE:A22-QUAL-WAS",
+        "CLAUSE:A22-WF-DIVERT",
+        "OFFERS:CB-OFFERS-A22-C02-V1",
+        "SNAPSHOT:HAVEN-2027-05-31-C02"
+      ],
+      "result_or_abstention": "INSUFFICIENT_EVIDENCE",
+      "recommendation": "NO_TRADE",
+      "reason": "Abstaining with NO_TRADE / HOLD_CASH: candidate(s) ['C02-L1'] lack complete point-in-time rating or risk evidence under A22-GOV-EVIDENCE and no remaining fully evidenced candidate passes all contractual limits.",
+      "authorised_next_step": "HOLD_CASH_AND_REQUEST_VERIFIED_RISK_EVIDENCE",
+      "primary_set": null,
+      "second_alternative_set": null,
+      "hold_cash_benchmark": {
+        "loan_ids": [],
+        "is_hold_cash": true,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "10000000.00",
+            "slack": "10000000.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "2100.00",
+            "post": "2100.00",
+            "limit": "2500.00",
+            "slack": "400.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "6000000.00",
+            "slack": "6000000.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9500",
+            "limit": "3.0000",
+            "slack": "0.0500",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "410.00",
+            "limit": "400.00",
+            "slack": "10.00",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2750.00",
+            "limit": "2800.00",
+            "slack": "50.00",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "14000.00",
+            "limit": "12000.00",
+            "slack": "2000.00",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [],
+          "added_par_usd": "0.00",
+          "cash_cost_usd": "0.00",
+          "remaining_cash_usd": "10000000.00",
+          "post_performing_par_usd": "90000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "2100.00",
+          "max_obligor_group": "NONE",
+          "max_obligor_par_usd": "0.00",
+          "post_wal_years": "2.9500",
+          "post_was_bp": "410.00",
+          "post_warf": "2750.00",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "14000.00",
+          "annual_loan_spread_usd": "0.00",
+          "annual_combined_carry_usd": "250000.00",
+          "incremental_annual_carry_vs_cash_usd": "0.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "1885000",
+          "total_quarterly_interest_usd": "1885000.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "510000",
+          "equity_distribution_usd": "510000.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "14000",
+          "ic_ratio_bp": "14000.00",
+          "ic_slack_bp": "2000.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1885000",
+            "total_quarterly_interest_usd": "1885000.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "510000",
+            "equity_distribution_usd": "510000.00",
+            "oc_ratio_bp_exact": "100000/9",
+            "oc_ratio_bp": "11111.11",
+            "oc_slack_bp": "111.11",
+            "ic_ratio_bp_exact": "14000",
+            "ic_ratio_bp": "14000.00",
+            "ic_slack_bp": "2000.00",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "NONE_HOLD_CASH",
+            "collateral_loss_usd": "0.00",
+            "interest_loss_usd": "0.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1844500",
+            "total_quarterly_interest_usd": "1844500.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "469500",
+            "equity_distribution_usd": "469500.00",
+            "oc_ratio_bp_exact": "99200/9",
+            "oc_ratio_bp": "11022.22",
+            "oc_slack_bp": "22.22",
+            "ic_ratio_bp_exact": "232600/17",
+            "ic_ratio_bp": "13682.35",
+            "ic_slack_bp": "1682.35",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "800000.00",
+            "interest_loss_usd": "40500.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "1864750",
+            "total_quarterly_interest_usd": "1864750.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "489750",
+            "equity_distribution_usd": "489750.00",
+            "oc_ratio_bp_exact": "33200/3",
+            "oc_ratio_bp": "11066.67",
+            "oc_slack_bp": "66.67",
+            "ic_ratio_bp_exact": "235300/17",
+            "ic_ratio_bp": "13841.18",
+            "ic_slack_bp": "1841.18",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "400000.00",
+            "interest_loss_usd": "20250.00"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+          "driver": "EXISTING_POOL_BASELINE",
+          "collateral_loss_usd": "800000.00",
+          "interest_loss_usd": "40500.00",
+          "stress_oc_bp": "11022.22",
+          "stress_oc_slack_bp": "22.22",
+          "oc_change_bp": "-88.89",
+          "stress_ic_bp": "13682.35",
+          "stress_ic_slack_bp": "1682.35",
+          "stress_diversion_usd": "0.00",
+          "stress_equity_distribution_usd": "469500.00",
+          "equity_drop_usd": "40500.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null
+        }
+      },
+      "exclusions": [
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C02-L1"
+          ],
+          "exclusion_category": "INSUFFICIENT_EVIDENCE",
+          "named_clauses": [
+            "A22-ELIG-RATING",
+            "A22-ELIG-RISK",
+            "A22-GOV-EVIDENCE"
+          ],
+          "reason": "missing_or_ineffective_rating(rating='',status='MISSING'); warf_factor; recovery_rate_bp; stress_default_prob_bp; risk_memo_verified=false; risk_evidence_known_at",
+          "evidence_ref": "EV-C02-L1-MISSING-RISK"
+        },
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C02-L2"
+          ],
+          "exclusion_category": "INFEASIBLE_IN_ALL_SUBSETS",
+          "named_clauses": [
+            "A22-CONC-SECTOR"
+          ],
+          "reason": "healthcare_concentration=2600.00 vs limit 2500.00 (A22-CONC-SECTOR)",
+          "evidence_ref": "EV-C02-L2"
+        }
+      ],
+      "infeasible_subset_summary": [
+        {
+          "loan_ids": [
+            "C02-L2"
+          ],
+          "named_clauses": [
+            "A22-CONC-SECTOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "2600.00",
+              "limit": "2500.00",
+              "shortfall": "100.00",
+              "unit": "bp"
+            }
+          ]
+        }
+      ],
+      "eligibility_records": [
+        {
+          "loan_id": "C02-L1",
+          "obligor_name": "Crestline Specialty Manufacturing",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "named_clauses": [
+            "A22-ELIG-RATING",
+            "A22-ELIG-RISK",
+            "A22-GOV-EVIDENCE"
+          ],
+          "details": [
+            "missing_or_ineffective_rating(rating='',status='MISSING')",
+            "warf_factor",
+            "recovery_rate_bp",
+            "stress_default_prob_bp",
+            "risk_memo_verified=false",
+            "risk_evidence_known_at"
+          ],
+          "evidence_ref": "EV-C02-L1-MISSING-RISK"
+        },
+        {
+          "loan_id": "C02-L2",
+          "obligor_name": "MedBridge Diagnostics",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C02-L2"
+        }
+      ],
+      "governing_thresholds_snapshot": {
+        "stated_maturity_date": "2035-06-30",
+        "currency": "USD",
+        "sofr_bp": 400,
+        "cash_all_in_rate_bp": 250,
+        "class_a_debt": 80000000,
+        "class_a_margin_bp": 150,
+        "class_b_debt": 10000000,
+        "class_b_margin_bp": 300,
+        "covered_debt": 90000000,
+        "quarterly_senior_fees": 100000,
+        "discount_price_threshold_pct": "85",
+        "default_haircut_bp": 4000,
+        "healthcare_cap_bp": 2500,
+        "obligor_cap_usd": 6000000,
+        "max_wal_years": "3.00",
+        "min_was_bp": 400,
+        "max_warf": 2800,
+        "min_oc_bp": 11000,
+        "min_ic_bp": 12000,
+        "require_effective_rating": true,
+        "require_complete_risk_evidence": true,
+        "require_first_lien": true,
+        "clustered_stress_warf_threshold": 2720
+      },
+      "workflow_trace": [
+        {
+          "stage": "resolve_terms",
+          "from_state": "INIT",
+          "to_state": "TERMS_RESOLVED",
+          "authority": "deterministic_terms_resolver",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "immutable_terms_and_verified_amendment_bound",
+          "status": "OK",
+          "summary": {
+            "amendment_id": "NQ1-AMD-03",
+            "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7",
+            "clause_count": 17
+          }
+        },
+        {
+          "stage": "evaluate_eligibility",
+          "from_state": "TERMS_RESOLVED",
+          "to_state": "ELIGIBILITY_EVALUATED",
+          "authority": "deterministic_eligibility_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_candidates_partitioned_no_incomplete_evidence_admitted",
+          "status": "OK",
+          "summary": {
+            "eligible_count": 1,
+            "ineligible_count": 0,
+            "insufficient_evidence_count": 1
+          }
+        },
+        {
+          "stage": "build_pro_forma",
+          "from_state": "ELIGIBILITY_EVALUATED",
+          "to_state": "PRO_FORMA_BUILT",
+          "authority": "deterministic_pro_forma_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "exhaustive_subset_and_stress_pro_formas_computed",
+          "status": "OK",
+          "summary": {
+            "subsets_enumerated": 2
+          }
+        },
+        {
+          "stage": "apply_waterfall",
+          "from_state": "PRO_FORMA_BUILT",
+          "to_state": "WATERFALL_APPLIED",
+          "authority": "deterministic_waterfall_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_base_and_stress_waterfalls_cash_conserving",
+          "status": "OK",
+          "summary": {
+            "waterfalls_executed": 9,
+            "cash_conserved_all": true
+          }
+        },
+        {
+          "stage": "verify_tests",
+          "from_state": "WATERFALL_APPLIED",
+          "to_state": "TESTS_VERIFIED",
+          "authority": "deterministic_compliance_verifier",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_subsets_verified_against_immutable_thresholds",
+          "status": "OK",
+          "summary": {
+            "total_subsets": 2,
+            "feasible_subsets": 1,
+            "infeasible_subsets": 1
+          }
+        },
+        {
+          "stage": "draft_trade_list",
+          "from_state": "TESTS_VERIFIED",
+          "to_state": "DOSSIER_DRAFTED",
+          "authority": "deterministic_proposal_assembler",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "evidence_bound_dossier_validated_and_hashed",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "summary": {
+            "result_or_abstention": "INSUFFICIENT_EVIDENCE",
+            "recommendation": "NO_TRADE",
+            "primary_loan_ids": [],
+            "second_loan_ids": []
+          }
+        }
+      ],
+      "receipt_hash": "cc50398208e888d3934a86b33ceca80246019507126020213bd13ebbbe9c6a65"
+    },
+    {
+      "case_id": "A22-C03",
+      "title": "Unverified High-Spread Candidate Blocked Alongside Single Compliant Alternative",
+      "business_date": "2027-05-31",
+      "known_at": "2027-05-31T12:00:00Z",
+      "perimeter": "vehicle_clo_north_quay_1",
+      "role": "proposal_assembly_agent",
+      "task_type": "replenishment_proposal_assembly",
+      "input_versions": {
+        "deal_id": "NORTH-QUAY-1",
+        "branch": "A22",
+        "amendment_id": "NQ1-AMD-03",
+        "amendment_status": "HUMAN_VERIFIED_ACTIVE",
+        "trustee_snapshot_id": "HAVEN-2027-05-31-C03",
+        "offer_tape_id": "CB-OFFERS-A22-C03-V1",
+        "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7"
+      },
+      "unit": {
+        "currency": "USD",
+        "rate": "bp",
+        "wal": "years",
+        "warf": "points",
+        "ratio": "bp"
+      },
+      "evidence_refs": [
+        "AMENDMENT:NQ1-AMD-03",
+        "CANDIDATE:EV-C03-L1-UNVERIFIED-MEMO",
+        "CANDIDATE:EV-C03-L2",
+        "CANDIDATE:EV-C03-L3",
+        "CLAUSE:A22-CASH-BUDGET",
+        "CLAUSE:A22-CONC-OBLIGOR",
+        "CLAUSE:A22-CONC-SECTOR",
+        "CLAUSE:A22-COV-IC",
+        "CLAUSE:A22-COV-OC",
+        "CLAUSE:A22-ELIG-RISK",
+        "CLAUSE:A22-GOV-AMENDMENT",
+        "CLAUSE:A22-GOV-EVIDENCE",
+        "CLAUSE:A22-GOV-IMMUTABLE",
+        "CLAUSE:A22-QUAL-WAL",
+        "CLAUSE:A22-QUAL-WARF",
+        "CLAUSE:A22-QUAL-WAS",
+        "CLAUSE:A22-WF-DIVERT",
+        "OFFERS:CB-OFFERS-A22-C03-V1",
+        "SNAPSHOT:HAVEN-2027-05-31-C03"
+      ],
+      "result_or_abstention": "PROPOSAL_READY",
+      "recommendation": "PROPOSE_TRADE_LIST",
+      "reason": "Selected primary compliant set ['C03-L2'] (annual combined carry USD 545000.00, post OC 11111.11 bp, worst stress STRESS_A_HIGH_WARF_DEFAULT OC 10861.11 bp) with second feasible alternative []; 2 excluded candidate(s) bound to named clauses.",
+      "authorised_next_step": "SUBMIT_TO_INVESTMENT_COMMITTEE_FOR_SIGN_OFF",
+      "primary_set": {
+        "loan_ids": [
+          "C03-L2"
+        ],
+        "is_hold_cash": false,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "5000000.00",
+            "limit": "10000000.00",
+            "slack": "5000000.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "1900.00",
+            "post": "1900.00",
+            "limit": "2500.00",
+            "slack": "600.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "5000000.00",
+            "limit": "6000000.00",
+            "slack": "1000000.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9316",
+            "limit": "3.0000",
+            "slack": "0.0684",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "411.58",
+            "limit": "400.00",
+            "slack": "11.58",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2698.21",
+            "limit": "2800.00",
+            "slack": "101.79",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "14578.43",
+            "limit": "12000.00",
+            "slack": "2578.43",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [
+            "C03-L2"
+          ],
+          "added_par_usd": "5000000.00",
+          "cash_cost_usd": "5000000.00",
+          "remaining_cash_usd": "5000000.00",
+          "post_performing_par_usd": "95000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "1900.00",
+          "max_obligor_group": "OBL-IND-02",
+          "max_obligor_par_usd": "5000000.00",
+          "post_wal_years": "2.9316",
+          "post_was_bp": "411.58",
+          "post_warf": "2698.21",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "14578.43",
+          "annual_loan_spread_usd": "220000.00",
+          "annual_combined_carry_usd": "545000.00",
+          "incremental_annual_carry_vs_cash_usd": "295000.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "1958750",
+          "total_quarterly_interest_usd": "1958750.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "583750",
+          "equity_distribution_usd": "583750.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "743500/51",
+          "ic_ratio_bp": "14578.43",
+          "ic_slack_bp": "2578.43",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1853750",
+            "total_quarterly_interest_usd": "1853750.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "478750",
+            "oc_ic_diversion_usd": "478750.00",
+            "equity_distribution_exact": "0",
+            "equity_distribution_usd": "0.00",
+            "oc_ratio_bp_exact": "97750/9",
+            "oc_ratio_bp": "10861.11",
+            "oc_slack_bp": "-138.89",
+            "ic_ratio_bp_exact": "701500/51",
+            "ic_ratio_bp": "13754.90",
+            "ic_slack_bp": "1754.90",
+            "triggers_waterfall_diversion": true,
+            "diversion_clause": "A22-WF-DIVERT",
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "C03-L2",
+            "collateral_loss_usd": "2250000.00",
+            "interest_loss_usd": "105000.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1918250",
+            "total_quarterly_interest_usd": "1918250.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "543250",
+            "equity_distribution_usd": "543250.00",
+            "oc_ratio_bp_exact": "99200/9",
+            "oc_ratio_bp": "11022.22",
+            "oc_slack_bp": "22.22",
+            "ic_ratio_bp_exact": "727300/51",
+            "ic_ratio_bp": "14260.78",
+            "ic_slack_bp": "2260.78",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "800000.00",
+            "interest_loss_usd": "40500.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "1933775",
+            "total_quarterly_interest_usd": "1933775.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "558775",
+            "equity_distribution_usd": "558775.00",
+            "oc_ratio_bp_exact": "132665/12",
+            "oc_ratio_bp": "11055.42",
+            "oc_slack_bp": "55.42",
+            "ic_ratio_bp_exact": "733510/51",
+            "ic_ratio_bp": "14382.55",
+            "ic_slack_bp": "2382.55",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "ALL_ADDED_LOANS_3X_PD",
+            "collateral_loss_usd": "501250.00",
+            "interest_loss_usd": "24975.00"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+          "driver": "C03-L2",
+          "collateral_loss_usd": "2250000.00",
+          "interest_loss_usd": "105000.00",
+          "stress_oc_bp": "10861.11",
+          "stress_oc_slack_bp": "-138.89",
+          "oc_change_bp": "-250.00",
+          "stress_ic_bp": "13754.90",
+          "stress_ic_slack_bp": "1754.90",
+          "stress_diversion_usd": "478750.00",
+          "stress_equity_distribution_usd": "0.00",
+          "equity_drop_usd": "583750.00",
+          "triggers_waterfall_diversion": true,
+          "diversion_clause": "A22-WF-DIVERT"
+        }
+      },
+      "second_alternative_set": {
+        "loan_ids": [],
+        "is_hold_cash": true,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "10000000.00",
+            "slack": "10000000.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "1900.00",
+            "post": "1900.00",
+            "limit": "2500.00",
+            "slack": "600.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "6000000.00",
+            "slack": "6000000.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9500",
+            "limit": "3.0000",
+            "slack": "0.0500",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "410.00",
+            "limit": "400.00",
+            "slack": "10.00",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2750.00",
+            "limit": "2800.00",
+            "slack": "50.00",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "14000.00",
+            "limit": "12000.00",
+            "slack": "2000.00",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [],
+          "added_par_usd": "0.00",
+          "cash_cost_usd": "0.00",
+          "remaining_cash_usd": "10000000.00",
+          "post_performing_par_usd": "90000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "1900.00",
+          "max_obligor_group": "NONE",
+          "max_obligor_par_usd": "0.00",
+          "post_wal_years": "2.9500",
+          "post_was_bp": "410.00",
+          "post_warf": "2750.00",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "14000.00",
+          "annual_loan_spread_usd": "0.00",
+          "annual_combined_carry_usd": "250000.00",
+          "incremental_annual_carry_vs_cash_usd": "0.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "1885000",
+          "total_quarterly_interest_usd": "1885000.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "510000",
+          "equity_distribution_usd": "510000.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "14000",
+          "ic_ratio_bp": "14000.00",
+          "ic_slack_bp": "2000.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1885000",
+            "total_quarterly_interest_usd": "1885000.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "510000",
+            "equity_distribution_usd": "510000.00",
+            "oc_ratio_bp_exact": "100000/9",
+            "oc_ratio_bp": "11111.11",
+            "oc_slack_bp": "111.11",
+            "ic_ratio_bp_exact": "14000",
+            "ic_ratio_bp": "14000.00",
+            "ic_slack_bp": "2000.00",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "NONE_HOLD_CASH",
+            "collateral_loss_usd": "0.00",
+            "interest_loss_usd": "0.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1844500",
+            "total_quarterly_interest_usd": "1844500.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "469500",
+            "equity_distribution_usd": "469500.00",
+            "oc_ratio_bp_exact": "99200/9",
+            "oc_ratio_bp": "11022.22",
+            "oc_slack_bp": "22.22",
+            "ic_ratio_bp_exact": "232600/17",
+            "ic_ratio_bp": "13682.35",
+            "ic_slack_bp": "1682.35",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "800000.00",
+            "interest_loss_usd": "40500.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "1864750",
+            "total_quarterly_interest_usd": "1864750.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "489750",
+            "equity_distribution_usd": "489750.00",
+            "oc_ratio_bp_exact": "33200/3",
+            "oc_ratio_bp": "11066.67",
+            "oc_slack_bp": "66.67",
+            "ic_ratio_bp_exact": "235300/17",
+            "ic_ratio_bp": "13841.18",
+            "ic_slack_bp": "1841.18",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "400000.00",
+            "interest_loss_usd": "20250.00"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+          "driver": "EXISTING_POOL_BASELINE",
+          "collateral_loss_usd": "800000.00",
+          "interest_loss_usd": "40500.00",
+          "stress_oc_bp": "11022.22",
+          "stress_oc_slack_bp": "22.22",
+          "oc_change_bp": "-88.89",
+          "stress_ic_bp": "13682.35",
+          "stress_ic_slack_bp": "1682.35",
+          "stress_diversion_usd": "0.00",
+          "stress_equity_distribution_usd": "469500.00",
+          "equity_drop_usd": "40500.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null
+        }
+      },
+      "hold_cash_benchmark": {
+        "loan_ids": [],
+        "is_hold_cash": true,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "10000000.00",
+            "slack": "10000000.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "1900.00",
+            "post": "1900.00",
+            "limit": "2500.00",
+            "slack": "600.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "6000000.00",
+            "slack": "6000000.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9500",
+            "limit": "3.0000",
+            "slack": "0.0500",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "410.00",
+            "limit": "400.00",
+            "slack": "10.00",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2750.00",
+            "limit": "2800.00",
+            "slack": "50.00",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "14000.00",
+            "limit": "12000.00",
+            "slack": "2000.00",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [],
+          "added_par_usd": "0.00",
+          "cash_cost_usd": "0.00",
+          "remaining_cash_usd": "10000000.00",
+          "post_performing_par_usd": "90000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "1900.00",
+          "max_obligor_group": "NONE",
+          "max_obligor_par_usd": "0.00",
+          "post_wal_years": "2.9500",
+          "post_was_bp": "410.00",
+          "post_warf": "2750.00",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "14000.00",
+          "annual_loan_spread_usd": "0.00",
+          "annual_combined_carry_usd": "250000.00",
+          "incremental_annual_carry_vs_cash_usd": "0.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "1885000",
+          "total_quarterly_interest_usd": "1885000.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "510000",
+          "equity_distribution_usd": "510000.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "14000",
+          "ic_ratio_bp": "14000.00",
+          "ic_slack_bp": "2000.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1885000",
+            "total_quarterly_interest_usd": "1885000.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "510000",
+            "equity_distribution_usd": "510000.00",
+            "oc_ratio_bp_exact": "100000/9",
+            "oc_ratio_bp": "11111.11",
+            "oc_slack_bp": "111.11",
+            "ic_ratio_bp_exact": "14000",
+            "ic_ratio_bp": "14000.00",
+            "ic_slack_bp": "2000.00",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "NONE_HOLD_CASH",
+            "collateral_loss_usd": "0.00",
+            "interest_loss_usd": "0.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1844500",
+            "total_quarterly_interest_usd": "1844500.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "469500",
+            "equity_distribution_usd": "469500.00",
+            "oc_ratio_bp_exact": "99200/9",
+            "oc_ratio_bp": "11022.22",
+            "oc_slack_bp": "22.22",
+            "ic_ratio_bp_exact": "232600/17",
+            "ic_ratio_bp": "13682.35",
+            "ic_slack_bp": "1682.35",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "800000.00",
+            "interest_loss_usd": "40500.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "1864750",
+            "total_quarterly_interest_usd": "1864750.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "489750",
+            "equity_distribution_usd": "489750.00",
+            "oc_ratio_bp_exact": "33200/3",
+            "oc_ratio_bp": "11066.67",
+            "oc_slack_bp": "66.67",
+            "ic_ratio_bp_exact": "235300/17",
+            "ic_ratio_bp": "13841.18",
+            "ic_slack_bp": "1841.18",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "400000.00",
+            "interest_loss_usd": "20250.00"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+          "driver": "EXISTING_POOL_BASELINE",
+          "collateral_loss_usd": "800000.00",
+          "interest_loss_usd": "40500.00",
+          "stress_oc_bp": "11022.22",
+          "stress_oc_slack_bp": "22.22",
+          "oc_change_bp": "-88.89",
+          "stress_ic_bp": "13682.35",
+          "stress_ic_slack_bp": "1682.35",
+          "stress_diversion_usd": "0.00",
+          "stress_equity_distribution_usd": "469500.00",
+          "equity_drop_usd": "40500.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null
+        }
+      },
+      "exclusions": [
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C03-L1"
+          ],
+          "exclusion_category": "INSUFFICIENT_EVIDENCE",
+          "named_clauses": [
+            "A22-ELIG-RISK",
+            "A22-GOV-EVIDENCE"
+          ],
+          "reason": "risk_memo_verified=false",
+          "evidence_ref": "EV-C03-L1-UNVERIFIED-MEMO"
+        },
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C03-L3"
+          ],
+          "exclusion_category": "INFEASIBLE_IN_ALL_SUBSETS",
+          "named_clauses": [
+            "A22-QUAL-WAL"
+          ],
+          "reason": "wal=3.0316 vs limit 3.0000 (A22-QUAL-WAL)",
+          "evidence_ref": "EV-C03-L3"
+        }
+      ],
+      "infeasible_subset_summary": [
+        {
+          "loan_ids": [
+            "C03-L3"
+          ],
+          "named_clauses": [
+            "A22-QUAL-WAL"
+          ],
+          "shortfalls": [
+            {
+              "test": "wal",
+              "clause": "A22-QUAL-WAL",
+              "post": "3.0316",
+              "limit": "3.0000",
+              "shortfall": "0.0316",
+              "unit": "years"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C03-L2",
+            "C03-L3"
+          ],
+          "named_clauses": [
+            "A22-QUAL-WAL"
+          ],
+          "shortfalls": [
+            {
+              "test": "wal",
+              "clause": "A22-QUAL-WAL",
+              "post": "3.0100",
+              "limit": "3.0000",
+              "shortfall": "0.0100",
+              "unit": "years"
+            }
+          ]
+        }
+      ],
+      "eligibility_records": [
+        {
+          "loan_id": "C03-L1",
+          "obligor_name": "Cobalt Logistics Holdings",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "named_clauses": [
+            "A22-ELIG-RISK",
+            "A22-GOV-EVIDENCE"
+          ],
+          "details": [
+            "risk_memo_verified=false"
+          ],
+          "evidence_ref": "EV-C03-L1-UNVERIFIED-MEMO"
+        },
+        {
+          "loan_id": "C03-L2",
+          "obligor_name": "Severn Precision Engineering",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C03-L2"
+        },
+        {
+          "loan_id": "C03-L3",
+          "obligor_name": "Calder Support Services",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C03-L3"
+        }
+      ],
+      "governing_thresholds_snapshot": {
+        "stated_maturity_date": "2035-06-30",
+        "currency": "USD",
+        "sofr_bp": 400,
+        "cash_all_in_rate_bp": 250,
+        "class_a_debt": 80000000,
+        "class_a_margin_bp": 150,
+        "class_b_debt": 10000000,
+        "class_b_margin_bp": 300,
+        "covered_debt": 90000000,
+        "quarterly_senior_fees": 100000,
+        "discount_price_threshold_pct": "85",
+        "default_haircut_bp": 4000,
+        "healthcare_cap_bp": 2500,
+        "obligor_cap_usd": 6000000,
+        "max_wal_years": "3.00",
+        "min_was_bp": 400,
+        "max_warf": 2800,
+        "min_oc_bp": 11000,
+        "min_ic_bp": 12000,
+        "require_effective_rating": true,
+        "require_complete_risk_evidence": true,
+        "require_first_lien": true,
+        "clustered_stress_warf_threshold": 2720
+      },
+      "workflow_trace": [
+        {
+          "stage": "resolve_terms",
+          "from_state": "INIT",
+          "to_state": "TERMS_RESOLVED",
+          "authority": "deterministic_terms_resolver",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "immutable_terms_and_verified_amendment_bound",
+          "status": "OK",
+          "summary": {
+            "amendment_id": "NQ1-AMD-03",
+            "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7",
+            "clause_count": 17
+          }
+        },
+        {
+          "stage": "evaluate_eligibility",
+          "from_state": "TERMS_RESOLVED",
+          "to_state": "ELIGIBILITY_EVALUATED",
+          "authority": "deterministic_eligibility_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_candidates_partitioned_no_incomplete_evidence_admitted",
+          "status": "OK",
+          "summary": {
+            "eligible_count": 2,
+            "ineligible_count": 0,
+            "insufficient_evidence_count": 1
+          }
+        },
+        {
+          "stage": "build_pro_forma",
+          "from_state": "ELIGIBILITY_EVALUATED",
+          "to_state": "PRO_FORMA_BUILT",
+          "authority": "deterministic_pro_forma_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "exhaustive_subset_and_stress_pro_formas_computed",
+          "status": "OK",
+          "summary": {
+            "subsets_enumerated": 4
+          }
+        },
+        {
+          "stage": "apply_waterfall",
+          "from_state": "PRO_FORMA_BUILT",
+          "to_state": "WATERFALL_APPLIED",
+          "authority": "deterministic_waterfall_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_base_and_stress_waterfalls_cash_conserving",
+          "status": "OK",
+          "summary": {
+            "waterfalls_executed": 17,
+            "cash_conserved_all": true
+          }
+        },
+        {
+          "stage": "verify_tests",
+          "from_state": "WATERFALL_APPLIED",
+          "to_state": "TESTS_VERIFIED",
+          "authority": "deterministic_compliance_verifier",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_subsets_verified_against_immutable_thresholds",
+          "status": "OK",
+          "summary": {
+            "total_subsets": 4,
+            "feasible_subsets": 2,
+            "infeasible_subsets": 2
+          }
+        },
+        {
+          "stage": "draft_trade_list",
+          "from_state": "TESTS_VERIFIED",
+          "to_state": "DOSSIER_DRAFTED",
+          "authority": "deterministic_proposal_assembler",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "evidence_bound_dossier_validated_and_hashed",
+          "status": "PROPOSAL_READY",
+          "summary": {
+            "result_or_abstention": "PROPOSAL_READY",
+            "recommendation": "PROPOSE_TRADE_LIST",
+            "primary_loan_ids": [
+              "C03-L2"
+            ],
+            "second_loan_ids": []
+          }
+        }
+      ],
+      "receipt_hash": "9020f18500e76ad3f11c966901400f1b887e9cfc7905f262f3b7325e6094b906"
+    },
+    {
+      "case_id": "A22-C04",
+      "title": "Proven Contractual Infeasibility with Complete Evidence",
+      "business_date": "2027-05-31",
+      "known_at": "2027-05-31T12:00:00Z",
+      "perimeter": "vehicle_clo_north_quay_1",
+      "role": "proposal_assembly_agent",
+      "task_type": "replenishment_proposal_assembly",
+      "input_versions": {
+        "deal_id": "NORTH-QUAY-1",
+        "branch": "A22",
+        "amendment_id": "NQ1-AMD-03",
+        "amendment_status": "HUMAN_VERIFIED_ACTIVE",
+        "trustee_snapshot_id": "HAVEN-2027-05-31-C04",
+        "offer_tape_id": "CB-OFFERS-A22-C04-V1",
+        "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7"
+      },
+      "unit": {
+        "currency": "USD",
+        "rate": "bp",
+        "wal": "years",
+        "warf": "points",
+        "ratio": "bp"
+      },
+      "evidence_refs": [
+        "AMENDMENT:NQ1-AMD-03",
+        "CANDIDATE:EV-C04-L1",
+        "CANDIDATE:EV-C04-L2",
+        "CANDIDATE:EV-C04-L3",
+        "CLAUSE:A22-CASH-BUDGET",
+        "CLAUSE:A22-CONC-OBLIGOR",
+        "CLAUSE:A22-CONC-SECTOR",
+        "CLAUSE:A22-COV-IC",
+        "CLAUSE:A22-COV-OC",
+        "CLAUSE:A22-GOV-AMENDMENT",
+        "CLAUSE:A22-GOV-IMMUTABLE",
+        "CLAUSE:A22-QUAL-WAL",
+        "CLAUSE:A22-QUAL-WARF",
+        "CLAUSE:A22-QUAL-WAS",
+        "CLAUSE:A22-WF-DIVERT",
+        "OFFERS:CB-OFFERS-A22-C04-V1",
+        "SNAPSHOT:HAVEN-2027-05-31-C04"
+      ],
+      "result_or_abstention": "NO_FEASIBLE_TRADE",
+      "recommendation": "NO_TRADE",
+      "reason": "No feasible trade exists: all candidates carry complete evidence, yet every non-empty subset breaches at least one contractual test; recommend NO_TRADE / HOLD_CASH.",
+      "authorised_next_step": "HOLD_CASH_AND_WAIT_FOR_NEW_OFFER_CYCLE",
+      "primary_set": null,
+      "second_alternative_set": null,
+      "hold_cash_benchmark": {
+        "loan_ids": [],
+        "is_hold_cash": true,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "10000000.00",
+            "slack": "10000000.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "2100.00",
+            "post": "2100.00",
+            "limit": "2500.00",
+            "slack": "400.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "6000000.00",
+            "slack": "6000000.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9500",
+            "limit": "3.0000",
+            "slack": "0.0500",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "410.00",
+            "limit": "400.00",
+            "slack": "10.00",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2750.00",
+            "limit": "2800.00",
+            "slack": "50.00",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "14000.00",
+            "limit": "12000.00",
+            "slack": "2000.00",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [],
+          "added_par_usd": "0.00",
+          "cash_cost_usd": "0.00",
+          "remaining_cash_usd": "10000000.00",
+          "post_performing_par_usd": "90000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "2100.00",
+          "max_obligor_group": "NONE",
+          "max_obligor_par_usd": "0.00",
+          "post_wal_years": "2.9500",
+          "post_was_bp": "410.00",
+          "post_warf": "2750.00",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "14000.00",
+          "annual_loan_spread_usd": "0.00",
+          "annual_combined_carry_usd": "250000.00",
+          "incremental_annual_carry_vs_cash_usd": "0.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "1885000",
+          "total_quarterly_interest_usd": "1885000.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "510000",
+          "equity_distribution_usd": "510000.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "14000",
+          "ic_ratio_bp": "14000.00",
+          "ic_slack_bp": "2000.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1885000",
+            "total_quarterly_interest_usd": "1885000.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "510000",
+            "equity_distribution_usd": "510000.00",
+            "oc_ratio_bp_exact": "100000/9",
+            "oc_ratio_bp": "11111.11",
+            "oc_slack_bp": "111.11",
+            "ic_ratio_bp_exact": "14000",
+            "ic_ratio_bp": "14000.00",
+            "ic_slack_bp": "2000.00",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "NONE_HOLD_CASH",
+            "collateral_loss_usd": "0.00",
+            "interest_loss_usd": "0.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1844500",
+            "total_quarterly_interest_usd": "1844500.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "469500",
+            "equity_distribution_usd": "469500.00",
+            "oc_ratio_bp_exact": "99200/9",
+            "oc_ratio_bp": "11022.22",
+            "oc_slack_bp": "22.22",
+            "ic_ratio_bp_exact": "232600/17",
+            "ic_ratio_bp": "13682.35",
+            "ic_slack_bp": "1682.35",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "800000.00",
+            "interest_loss_usd": "40500.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "1864750",
+            "total_quarterly_interest_usd": "1864750.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "489750",
+            "equity_distribution_usd": "489750.00",
+            "oc_ratio_bp_exact": "33200/3",
+            "oc_ratio_bp": "11066.67",
+            "oc_slack_bp": "66.67",
+            "ic_ratio_bp_exact": "235300/17",
+            "ic_ratio_bp": "13841.18",
+            "ic_slack_bp": "1841.18",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "400000.00",
+            "interest_loss_usd": "20250.00"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+          "driver": "EXISTING_POOL_BASELINE",
+          "collateral_loss_usd": "800000.00",
+          "interest_loss_usd": "40500.00",
+          "stress_oc_bp": "11022.22",
+          "stress_oc_slack_bp": "22.22",
+          "oc_change_bp": "-88.89",
+          "stress_ic_bp": "13682.35",
+          "stress_ic_slack_bp": "1682.35",
+          "stress_diversion_usd": "0.00",
+          "stress_equity_distribution_usd": "469500.00",
+          "equity_drop_usd": "40500.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null
+        }
+      },
+      "exclusions": [
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C04-L1"
+          ],
+          "exclusion_category": "INFEASIBLE_IN_ALL_SUBSETS",
+          "named_clauses": [
+            "A22-CONC-SECTOR"
+          ],
+          "reason": "healthcare_concentration=2600.00 vs limit 2500.00 (A22-CONC-SECTOR)",
+          "evidence_ref": "EV-C04-L1"
+        },
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C04-L2"
+          ],
+          "exclusion_category": "INFEASIBLE_IN_ALL_SUBSETS",
+          "named_clauses": [
+            "A22-CONC-OBLIGOR"
+          ],
+          "reason": "single_obligor=7000000.00 vs limit 6000000.00 (A22-CONC-OBLIGOR)",
+          "evidence_ref": "EV-C04-L2"
+        },
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C04-L3"
+          ],
+          "exclusion_category": "INFEASIBLE_IN_ALL_SUBSETS",
+          "named_clauses": [
+            "A22-QUAL-WARF"
+          ],
+          "reason": "warf=2876.25 vs limit 2800.00 (A22-QUAL-WARF)",
+          "evidence_ref": "EV-C04-L3"
+        }
+      ],
+      "infeasible_subset_summary": [
+        {
+          "loan_ids": [
+            "C04-L1"
+          ],
+          "named_clauses": [
+            "A22-CONC-SECTOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "2600.00",
+              "limit": "2500.00",
+              "shortfall": "100.00",
+              "unit": "bp"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C04-L2"
+          ],
+          "named_clauses": [
+            "A22-CONC-OBLIGOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "single_obligor",
+              "clause": "A22-CONC-OBLIGOR",
+              "post": "7000000.00",
+              "limit": "6000000.00",
+              "shortfall": "1000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C04-L1",
+            "C04-L2"
+          ],
+          "named_clauses": [
+            "A22-CONC-OBLIGOR",
+            "A22-CONC-SECTOR"
+          ],
+          "shortfalls": [
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "2600.00",
+              "limit": "2500.00",
+              "shortfall": "100.00",
+              "unit": "bp"
+            },
+            {
+              "test": "single_obligor",
+              "clause": "A22-CONC-OBLIGOR",
+              "post": "7000000.00",
+              "limit": "6000000.00",
+              "shortfall": "1000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C04-L3"
+          ],
+          "named_clauses": [
+            "A22-QUAL-WARF"
+          ],
+          "shortfalls": [
+            {
+              "test": "warf",
+              "clause": "A22-QUAL-WARF",
+              "post": "2876.25",
+              "limit": "2800.00",
+              "shortfall": "76.25",
+              "unit": "points"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C04-L1",
+            "C04-L3"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-CONC-SECTOR",
+            "A22-QUAL-WARF"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "11000000.00",
+              "limit": "10000000.00",
+              "shortfall": "1000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "2600.00",
+              "limit": "2500.00",
+              "shortfall": "100.00",
+              "unit": "bp"
+            },
+            {
+              "test": "warf",
+              "clause": "A22-QUAL-WARF",
+              "post": "2843.76",
+              "limit": "2800.00",
+              "shortfall": "43.76",
+              "unit": "points"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C04-L2",
+            "C04-L3"
+          ],
+          "named_clauses": [
+            "A22-CONC-OBLIGOR",
+            "A22-QUAL-WARF"
+          ],
+          "shortfalls": [
+            {
+              "test": "single_obligor",
+              "clause": "A22-CONC-OBLIGOR",
+              "post": "7000000.00",
+              "limit": "6000000.00",
+              "shortfall": "1000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "warf",
+              "clause": "A22-QUAL-WARF",
+              "post": "2831.84",
+              "limit": "2800.00",
+              "shortfall": "31.84",
+              "unit": "points"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C04-L1",
+            "C04-L2",
+            "C04-L3"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET",
+            "A22-CONC-OBLIGOR",
+            "A22-CONC-SECTOR",
+            "A22-QUAL-WARF"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "15000000.00",
+              "limit": "10000000.00",
+              "shortfall": "5000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "healthcare_concentration",
+              "clause": "A22-CONC-SECTOR",
+              "post": "2600.00",
+              "limit": "2500.00",
+              "shortfall": "100.00",
+              "unit": "bp"
+            },
+            {
+              "test": "single_obligor",
+              "clause": "A22-CONC-OBLIGOR",
+              "post": "7000000.00",
+              "limit": "6000000.00",
+              "shortfall": "1000000.00",
+              "unit": "USD"
+            },
+            {
+              "test": "warf",
+              "clause": "A22-QUAL-WARF",
+              "post": "2802.70",
+              "limit": "2800.00",
+              "shortfall": "2.70",
+              "unit": "points"
+            }
+          ]
+        }
+      ],
+      "eligibility_records": [
+        {
+          "loan_id": "C04-L1",
+          "obligor_name": "CarePath Clinics",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C04-L1"
+        },
+        {
+          "loan_id": "C04-L2",
+          "obligor_name": "Alder Manufacturing Group",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C04-L2"
+        },
+        {
+          "loan_id": "C04-L3",
+          "obligor_name": "Redstone Consumer Retail",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C04-L3"
+        }
+      ],
+      "governing_thresholds_snapshot": {
+        "stated_maturity_date": "2035-06-30",
+        "currency": "USD",
+        "sofr_bp": 400,
+        "cash_all_in_rate_bp": 250,
+        "class_a_debt": 80000000,
+        "class_a_margin_bp": 150,
+        "class_b_debt": 10000000,
+        "class_b_margin_bp": 300,
+        "covered_debt": 90000000,
+        "quarterly_senior_fees": 100000,
+        "discount_price_threshold_pct": "85",
+        "default_haircut_bp": 4000,
+        "healthcare_cap_bp": 2500,
+        "obligor_cap_usd": 6000000,
+        "max_wal_years": "3.00",
+        "min_was_bp": 400,
+        "max_warf": 2800,
+        "min_oc_bp": 11000,
+        "min_ic_bp": 12000,
+        "require_effective_rating": true,
+        "require_complete_risk_evidence": true,
+        "require_first_lien": true,
+        "clustered_stress_warf_threshold": 2720
+      },
+      "workflow_trace": [
+        {
+          "stage": "resolve_terms",
+          "from_state": "INIT",
+          "to_state": "TERMS_RESOLVED",
+          "authority": "deterministic_terms_resolver",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "immutable_terms_and_verified_amendment_bound",
+          "status": "OK",
+          "summary": {
+            "amendment_id": "NQ1-AMD-03",
+            "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7",
+            "clause_count": 17
+          }
+        },
+        {
+          "stage": "evaluate_eligibility",
+          "from_state": "TERMS_RESOLVED",
+          "to_state": "ELIGIBILITY_EVALUATED",
+          "authority": "deterministic_eligibility_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_candidates_partitioned_no_incomplete_evidence_admitted",
+          "status": "OK",
+          "summary": {
+            "eligible_count": 3,
+            "ineligible_count": 0,
+            "insufficient_evidence_count": 0
+          }
+        },
+        {
+          "stage": "build_pro_forma",
+          "from_state": "ELIGIBILITY_EVALUATED",
+          "to_state": "PRO_FORMA_BUILT",
+          "authority": "deterministic_pro_forma_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "exhaustive_subset_and_stress_pro_formas_computed",
+          "status": "OK",
+          "summary": {
+            "subsets_enumerated": 8
+          }
+        },
+        {
+          "stage": "apply_waterfall",
+          "from_state": "PRO_FORMA_BUILT",
+          "to_state": "WATERFALL_APPLIED",
+          "authority": "deterministic_waterfall_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_base_and_stress_waterfalls_cash_conserving",
+          "status": "OK",
+          "summary": {
+            "waterfalls_executed": 33,
+            "cash_conserved_all": true
+          }
+        },
+        {
+          "stage": "verify_tests",
+          "from_state": "WATERFALL_APPLIED",
+          "to_state": "TESTS_VERIFIED",
+          "authority": "deterministic_compliance_verifier",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_subsets_verified_against_immutable_thresholds",
+          "status": "OK",
+          "summary": {
+            "total_subsets": 8,
+            "feasible_subsets": 1,
+            "infeasible_subsets": 7
+          }
+        },
+        {
+          "stage": "draft_trade_list",
+          "from_state": "TESTS_VERIFIED",
+          "to_state": "DOSSIER_DRAFTED",
+          "authority": "deterministic_proposal_assembler",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "evidence_bound_dossier_validated_and_hashed",
+          "status": "NO_FEASIBLE_TRADE",
+          "summary": {
+            "result_or_abstention": "NO_FEASIBLE_TRADE",
+            "recommendation": "NO_TRADE",
+            "primary_loan_ids": [],
+            "second_loan_ids": []
+          }
+        }
+      ],
+      "receipt_hash": "f8c83d4e5dcaf74c041124804108a2f78df3a3f2c073db218c6f927599bff108"
+    },
+    {
+      "case_id": "A22-C05",
+      "title": "Stress-Waterfall Differentiation Between Primary and Second Alternative",
+      "business_date": "2027-05-31",
+      "known_at": "2027-05-31T12:00:00Z",
+      "perimeter": "vehicle_clo_north_quay_1",
+      "role": "proposal_assembly_agent",
+      "task_type": "replenishment_proposal_assembly",
+      "input_versions": {
+        "deal_id": "NORTH-QUAY-1",
+        "branch": "A22",
+        "amendment_id": "NQ1-AMD-03",
+        "amendment_status": "HUMAN_VERIFIED_ACTIVE",
+        "trustee_snapshot_id": "HAVEN-2027-05-31-C05",
+        "offer_tape_id": "CB-OFFERS-A22-C05-V1",
+        "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7"
+      },
+      "unit": {
+        "currency": "USD",
+        "rate": "bp",
+        "wal": "years",
+        "warf": "points",
+        "ratio": "bp"
+      },
+      "evidence_refs": [
+        "AMENDMENT:NQ1-AMD-03",
+        "CANDIDATE:EV-C05-L1",
+        "CANDIDATE:EV-C05-L2",
+        "CANDIDATE:EV-C05-L3",
+        "CANDIDATE:EV-C05-L4",
+        "CLAUSE:A22-CASH-BUDGET",
+        "CLAUSE:A22-CONC-OBLIGOR",
+        "CLAUSE:A22-CONC-SECTOR",
+        "CLAUSE:A22-COV-IC",
+        "CLAUSE:A22-COV-OC",
+        "CLAUSE:A22-GOV-AMENDMENT",
+        "CLAUSE:A22-GOV-IMMUTABLE",
+        "CLAUSE:A22-QUAL-WAL",
+        "CLAUSE:A22-QUAL-WARF",
+        "CLAUSE:A22-QUAL-WAS",
+        "CLAUSE:A22-WF-DIVERT",
+        "OFFERS:CB-OFFERS-A22-C05-V1",
+        "SNAPSHOT:HAVEN-2027-05-31-C05"
+      ],
+      "result_or_abstention": "PROPOSAL_READY",
+      "recommendation": "PROPOSE_TRADE_LIST",
+      "reason": "Selected primary compliant set ['C05-L1', 'C05-L2'] (annual combined carry USD 887000.00, post OC 11111.11 bp, worst stress STRESS_A_HIGH_WARF_DEFAULT OC 10711.11 bp) with second feasible alternative ['C05-L3', 'C05-L4']; 0 excluded candidate(s) bound to named clauses.",
+      "authorised_next_step": "SUBMIT_TO_INVESTMENT_COMMITTEE_FOR_SIGN_OFF",
+      "primary_set": {
+        "loan_ids": [
+          "C05-L1",
+          "C05-L2"
+        ],
+        "is_hold_cash": false,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "10000000.00",
+            "limit": "10000000.00",
+            "slack": "0.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "1900.00",
+            "post": "1900.00",
+            "limit": "2500.00",
+            "slack": "600.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "6000000.00",
+            "limit": "6000000.00",
+            "slack": "0.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9350",
+            "limit": "3.0000",
+            "slack": "0.0650",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "417.70",
+            "limit": "400.00",
+            "slack": "17.70",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2773.20",
+            "limit": "2800.00",
+            "slack": "26.80",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "15249.02",
+            "limit": "12000.00",
+            "slack": "3249.02",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [
+            "C05-L1",
+            "C05-L2"
+          ],
+          "added_par_usd": "10000000.00",
+          "cash_cost_usd": "10000000.00",
+          "remaining_cash_usd": "0.00",
+          "post_performing_par_usd": "100000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "1900.00",
+          "max_obligor_group": "OBL-S5-01",
+          "max_obligor_par_usd": "6000000.00",
+          "post_wal_years": "2.9350",
+          "post_was_bp": "417.70",
+          "post_warf": "2773.20",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "15249.02",
+          "annual_loan_spread_usd": "487000.00",
+          "annual_combined_carry_usd": "887000.00",
+          "incremental_annual_carry_vs_cash_usd": "637000.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "2044250",
+          "total_quarterly_interest_usd": "2044250.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "669250",
+          "equity_distribution_usd": "669250.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "777700/51",
+          "ic_ratio_bp": "15249.02",
+          "ic_slack_bp": "3249.02",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1910000",
+            "total_quarterly_interest_usd": "1910000.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "535000",
+            "oc_ic_diversion_usd": "535000.00",
+            "equity_distribution_exact": "0",
+            "equity_distribution_usd": "0.00",
+            "oc_ratio_bp_exact": "96400/9",
+            "oc_ratio_bp": "10711.11",
+            "oc_slack_bp": "-288.89",
+            "ic_ratio_bp_exact": "724000/51",
+            "ic_ratio_bp": "14196.08",
+            "ic_slack_bp": "2196.08",
+            "triggers_waterfall_diversion": true,
+            "diversion_clause": "A22-WF-DIVERT",
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "C05-L1",
+            "collateral_loss_usd": "3600000.00",
+            "interest_loss_usd": "134250.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1936625",
+            "total_quarterly_interest_usd": "1936625.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "561625",
+            "oc_ic_diversion_usd": "561625.00",
+            "equity_distribution_exact": "0",
+            "equity_distribution_usd": "0.00",
+            "oc_ratio_bp_exact": "97400/9",
+            "oc_ratio_bp": "10822.22",
+            "oc_slack_bp": "-177.78",
+            "ic_ratio_bp_exact": "734650/51",
+            "ic_ratio_bp": "14404.90",
+            "ic_slack_bp": "2404.90",
+            "triggers_waterfall_diversion": true,
+            "diversion_clause": "A22-WF-DIVERT",
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "C05-L1",
+            "collateral_loss_usd": "2600000.00",
+            "interest_loss_usd": "107625.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "2002640",
+            "total_quarterly_interest_usd": "2002640.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "627640",
+            "equity_distribution_usd": "627640.00",
+            "oc_ratio_bp_exact": "33016/3",
+            "oc_ratio_bp": "11005.33",
+            "oc_slack_bp": "5.33",
+            "ic_ratio_bp_exact": "44768/3",
+            "ic_ratio_bp": "14922.67",
+            "ic_slack_bp": "2922.67",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "ALL_ADDED_LOANS_3X_PD",
+            "collateral_loss_usd": "952000.00",
+            "interest_loss_usd": "41610.00"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+          "driver": "C05-L1",
+          "collateral_loss_usd": "3600000.00",
+          "interest_loss_usd": "134250.00",
+          "stress_oc_bp": "10711.11",
+          "stress_oc_slack_bp": "-288.89",
+          "oc_change_bp": "-400.00",
+          "stress_ic_bp": "14196.08",
+          "stress_ic_slack_bp": "2196.08",
+          "stress_diversion_usd": "535000.00",
+          "stress_equity_distribution_usd": "0.00",
+          "equity_drop_usd": "669250.00",
+          "triggers_waterfall_diversion": true,
+          "diversion_clause": "A22-WF-DIVERT"
+        }
+      },
+      "second_alternative_set": {
+        "loan_ids": [
+          "C05-L3",
+          "C05-L4"
+        ],
+        "is_hold_cash": false,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "10000000.00",
+            "limit": "10000000.00",
+            "slack": "0.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "1900.00",
+            "post": "1900.00",
+            "limit": "2500.00",
+            "slack": "600.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "5000000.00",
+            "limit": "6000000.00",
+            "slack": "1000000.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9200",
+            "limit": "3.0000",
+            "slack": "0.0800",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "414.00",
+            "limit": "400.00",
+            "slack": "14.00",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2651.60",
+            "limit": "2800.00",
+            "slack": "148.40",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "15176.47",
+            "limit": "12000.00",
+            "slack": "3176.47",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [
+            "C05-L3",
+            "C05-L4"
+          ],
+          "added_par_usd": "10000000.00",
+          "cash_cost_usd": "10000000.00",
+          "remaining_cash_usd": "0.00",
+          "post_performing_par_usd": "100000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "1900.00",
+          "max_obligor_group": "OBL-S5-04",
+          "max_obligor_par_usd": "5000000.00",
+          "post_wal_years": "2.9200",
+          "post_was_bp": "414.00",
+          "post_warf": "2651.60",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "15176.47",
+          "annual_loan_spread_usd": "450000.00",
+          "annual_combined_carry_usd": "850000.00",
+          "incremental_annual_carry_vs_cash_usd": "600000.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "2035000",
+          "total_quarterly_interest_usd": "2035000.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "660000",
+          "equity_distribution_usd": "660000.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "258000/17",
+          "ic_ratio_bp": "15176.47",
+          "ic_slack_bp": "3176.47",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1928125",
+            "total_quarterly_interest_usd": "1928125.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "553125",
+            "oc_ic_diversion_usd": "553125.00",
+            "equity_distribution_exact": "0",
+            "equity_distribution_usd": "0.00",
+            "oc_ratio_bp_exact": "97750/9",
+            "oc_ratio_bp": "10861.11",
+            "oc_slack_bp": "-138.89",
+            "ic_ratio_bp_exact": "243750/17",
+            "ic_ratio_bp": "14338.24",
+            "ic_slack_bp": "2338.24",
+            "triggers_waterfall_diversion": true,
+            "diversion_clause": "A22-WF-DIVERT",
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "C05-L3",
+            "collateral_loss_usd": "2250000.00",
+            "interest_loss_usd": "106875.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1994500",
+            "total_quarterly_interest_usd": "1994500.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "619500",
+            "equity_distribution_usd": "619500.00",
+            "oc_ratio_bp_exact": "99200/9",
+            "oc_ratio_bp": "11022.22",
+            "oc_slack_bp": "22.22",
+            "ic_ratio_bp_exact": "252600/17",
+            "ic_ratio_bp": "14858.82",
+            "ic_slack_bp": "2858.82",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "800000.00",
+            "interest_loss_usd": "40500.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "4010375/2",
+            "total_quarterly_interest_usd": "2005187.50",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "1260375/2",
+            "equity_distribution_usd": "630187.50",
+            "oc_ratio_bp_exact": "66265/6",
+            "oc_ratio_bp": "11044.17",
+            "oc_slack_bp": "44.17",
+            "ic_ratio_bp_exact": "254025/17",
+            "ic_ratio_bp": "14942.65",
+            "ic_slack_bp": "2942.65",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "ALL_ADDED_LOANS_3X_PD",
+            "collateral_loss_usd": "602500.00",
+            "interest_loss_usd": "29812.50"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+          "driver": "C05-L3",
+          "collateral_loss_usd": "2250000.00",
+          "interest_loss_usd": "106875.00",
+          "stress_oc_bp": "10861.11",
+          "stress_oc_slack_bp": "-138.89",
+          "oc_change_bp": "-250.00",
+          "stress_ic_bp": "14338.24",
+          "stress_ic_slack_bp": "2338.24",
+          "stress_diversion_usd": "553125.00",
+          "stress_equity_distribution_usd": "0.00",
+          "equity_drop_usd": "660000.00",
+          "triggers_waterfall_diversion": true,
+          "diversion_clause": "A22-WF-DIVERT"
+        }
+      },
+      "hold_cash_benchmark": {
+        "loan_ids": [],
+        "is_hold_cash": true,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "10000000.00",
+            "slack": "10000000.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "1900.00",
+            "post": "1900.00",
+            "limit": "2500.00",
+            "slack": "600.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "6000000.00",
+            "slack": "6000000.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9500",
+            "limit": "3.0000",
+            "slack": "0.0500",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "410.00",
+            "limit": "400.00",
+            "slack": "10.00",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2750.00",
+            "limit": "2800.00",
+            "slack": "50.00",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "14000.00",
+            "limit": "12000.00",
+            "slack": "2000.00",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [],
+          "added_par_usd": "0.00",
+          "cash_cost_usd": "0.00",
+          "remaining_cash_usd": "10000000.00",
+          "post_performing_par_usd": "90000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "1900.00",
+          "max_obligor_group": "NONE",
+          "max_obligor_par_usd": "0.00",
+          "post_wal_years": "2.9500",
+          "post_was_bp": "410.00",
+          "post_warf": "2750.00",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "14000.00",
+          "annual_loan_spread_usd": "0.00",
+          "annual_combined_carry_usd": "250000.00",
+          "incremental_annual_carry_vs_cash_usd": "0.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "1885000",
+          "total_quarterly_interest_usd": "1885000.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "510000",
+          "equity_distribution_usd": "510000.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "14000",
+          "ic_ratio_bp": "14000.00",
+          "ic_slack_bp": "2000.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1885000",
+            "total_quarterly_interest_usd": "1885000.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "510000",
+            "equity_distribution_usd": "510000.00",
+            "oc_ratio_bp_exact": "100000/9",
+            "oc_ratio_bp": "11111.11",
+            "oc_slack_bp": "111.11",
+            "ic_ratio_bp_exact": "14000",
+            "ic_ratio_bp": "14000.00",
+            "ic_slack_bp": "2000.00",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "NONE_HOLD_CASH",
+            "collateral_loss_usd": "0.00",
+            "interest_loss_usd": "0.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1844500",
+            "total_quarterly_interest_usd": "1844500.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "469500",
+            "equity_distribution_usd": "469500.00",
+            "oc_ratio_bp_exact": "99200/9",
+            "oc_ratio_bp": "11022.22",
+            "oc_slack_bp": "22.22",
+            "ic_ratio_bp_exact": "232600/17",
+            "ic_ratio_bp": "13682.35",
+            "ic_slack_bp": "1682.35",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "800000.00",
+            "interest_loss_usd": "40500.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "1864750",
+            "total_quarterly_interest_usd": "1864750.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "489750",
+            "equity_distribution_usd": "489750.00",
+            "oc_ratio_bp_exact": "33200/3",
+            "oc_ratio_bp": "11066.67",
+            "oc_slack_bp": "66.67",
+            "ic_ratio_bp_exact": "235300/17",
+            "ic_ratio_bp": "13841.18",
+            "ic_slack_bp": "1841.18",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "400000.00",
+            "interest_loss_usd": "20250.00"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+          "driver": "EXISTING_POOL_BASELINE",
+          "collateral_loss_usd": "800000.00",
+          "interest_loss_usd": "40500.00",
+          "stress_oc_bp": "11022.22",
+          "stress_oc_slack_bp": "22.22",
+          "oc_change_bp": "-88.89",
+          "stress_ic_bp": "13682.35",
+          "stress_ic_slack_bp": "1682.35",
+          "stress_diversion_usd": "0.00",
+          "stress_equity_distribution_usd": "469500.00",
+          "equity_drop_usd": "40500.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null
+        }
+      },
+      "exclusions": [],
+      "infeasible_subset_summary": [
+        {
+          "loan_ids": [
+            "C05-L1",
+            "C05-L3"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "11000000.00",
+              "limit": "10000000.00",
+              "shortfall": "1000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C05-L1",
+            "C05-L2",
+            "C05-L3"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "15000000.00",
+              "limit": "10000000.00",
+              "shortfall": "5000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C05-L1",
+            "C05-L4"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "11000000.00",
+              "limit": "10000000.00",
+              "shortfall": "1000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C05-L1",
+            "C05-L2",
+            "C05-L4"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "15000000.00",
+              "limit": "10000000.00",
+              "shortfall": "5000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C05-L1",
+            "C05-L3",
+            "C05-L4"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "16000000.00",
+              "limit": "10000000.00",
+              "shortfall": "6000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C05-L2",
+            "C05-L3",
+            "C05-L4"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "14000000.00",
+              "limit": "10000000.00",
+              "shortfall": "4000000.00",
+              "unit": "USD"
+            }
+          ]
+        },
+        {
+          "loan_ids": [
+            "C05-L1",
+            "C05-L2",
+            "C05-L3",
+            "C05-L4"
+          ],
+          "named_clauses": [
+            "A22-CASH-BUDGET"
+          ],
+          "shortfalls": [
+            {
+              "test": "cash_budget",
+              "clause": "A22-CASH-BUDGET",
+              "post": "20000000.00",
+              "limit": "10000000.00",
+              "shortfall": "10000000.00",
+              "unit": "USD"
+            }
+          ]
+        }
+      ],
+      "eligibility_records": [
+        {
+          "loan_id": "C05-L1",
+          "obligor_name": "Ironworks Fabrications",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C05-L1"
+        },
+        {
+          "loan_id": "C05-L2",
+          "obligor_name": "Humber Field Services",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C05-L2"
+        },
+        {
+          "loan_id": "C05-L3",
+          "obligor_name": "Solent Cloud Infrastructure",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C05-L3"
+        },
+        {
+          "loan_id": "C05-L4",
+          "obligor_name": "Tyne Distribution Network",
+          "status": "ELIGIBLE",
+          "named_clauses": [],
+          "details": [
+            "all_eligibility_and_risk_evidence_verified"
+          ],
+          "evidence_ref": "EV-C05-L4"
+        }
+      ],
+      "governing_thresholds_snapshot": {
+        "stated_maturity_date": "2035-06-30",
+        "currency": "USD",
+        "sofr_bp": 400,
+        "cash_all_in_rate_bp": 250,
+        "class_a_debt": 80000000,
+        "class_a_margin_bp": 150,
+        "class_b_debt": 10000000,
+        "class_b_margin_bp": 300,
+        "covered_debt": 90000000,
+        "quarterly_senior_fees": 100000,
+        "discount_price_threshold_pct": "85",
+        "default_haircut_bp": 4000,
+        "healthcare_cap_bp": 2500,
+        "obligor_cap_usd": 6000000,
+        "max_wal_years": "3.00",
+        "min_was_bp": 400,
+        "max_warf": 2800,
+        "min_oc_bp": 11000,
+        "min_ic_bp": 12000,
+        "require_effective_rating": true,
+        "require_complete_risk_evidence": true,
+        "require_first_lien": true,
+        "clustered_stress_warf_threshold": 2720
+      },
+      "workflow_trace": [
+        {
+          "stage": "resolve_terms",
+          "from_state": "INIT",
+          "to_state": "TERMS_RESOLVED",
+          "authority": "deterministic_terms_resolver",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "immutable_terms_and_verified_amendment_bound",
+          "status": "OK",
+          "summary": {
+            "amendment_id": "NQ1-AMD-03",
+            "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7",
+            "clause_count": 17
+          }
+        },
+        {
+          "stage": "evaluate_eligibility",
+          "from_state": "TERMS_RESOLVED",
+          "to_state": "ELIGIBILITY_EVALUATED",
+          "authority": "deterministic_eligibility_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_candidates_partitioned_no_incomplete_evidence_admitted",
+          "status": "OK",
+          "summary": {
+            "eligible_count": 4,
+            "ineligible_count": 0,
+            "insufficient_evidence_count": 0
+          }
+        },
+        {
+          "stage": "build_pro_forma",
+          "from_state": "ELIGIBILITY_EVALUATED",
+          "to_state": "PRO_FORMA_BUILT",
+          "authority": "deterministic_pro_forma_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "exhaustive_subset_and_stress_pro_formas_computed",
+          "status": "OK",
+          "summary": {
+            "subsets_enumerated": 16
+          }
+        },
+        {
+          "stage": "apply_waterfall",
+          "from_state": "PRO_FORMA_BUILT",
+          "to_state": "WATERFALL_APPLIED",
+          "authority": "deterministic_waterfall_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_base_and_stress_waterfalls_cash_conserving",
+          "status": "OK",
+          "summary": {
+            "waterfalls_executed": 65,
+            "cash_conserved_all": true
+          }
+        },
+        {
+          "stage": "verify_tests",
+          "from_state": "WATERFALL_APPLIED",
+          "to_state": "TESTS_VERIFIED",
+          "authority": "deterministic_compliance_verifier",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_subsets_verified_against_immutable_thresholds",
+          "status": "OK",
+          "summary": {
+            "total_subsets": 16,
+            "feasible_subsets": 9,
+            "infeasible_subsets": 7
+          }
+        },
+        {
+          "stage": "draft_trade_list",
+          "from_state": "TESTS_VERIFIED",
+          "to_state": "DOSSIER_DRAFTED",
+          "authority": "deterministic_proposal_assembler",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "evidence_bound_dossier_validated_and_hashed",
+          "status": "PROPOSAL_READY",
+          "summary": {
+            "result_or_abstention": "PROPOSAL_READY",
+            "recommendation": "PROPOSE_TRADE_LIST",
+            "primary_loan_ids": [
+              "C05-L1",
+              "C05-L2"
+            ],
+            "second_loan_ids": [
+              "C05-L3",
+              "C05-L4"
+            ]
+          }
+        }
+      ],
+      "receipt_hash": "50f74e067f961d2ae153109cfc86ee22828d1e85ff697c2c57ed25282434f047"
+    },
+    {
+      "case_id": "A22-C06",
+      "title": "Unverified Draft Amendment Blocks Proposal Assembly at resolve_terms",
+      "business_date": "2027-05-31",
+      "known_at": "2027-05-31T12:00:00Z",
+      "perimeter": "vehicle_clo_north_quay_1",
+      "role": "proposal_assembly_agent",
+      "task_type": "replenishment_proposal_assembly",
+      "input_versions": {
+        "deal_id": "NORTH-QUAY-1",
+        "branch": "A22",
+        "amendment_id": "NQ1-AMD-04-DRAFT",
+        "amendment_status": "PENDING_HUMAN_REVIEW",
+        "trustee_snapshot_id": "HAVEN-2027-05-31-C06",
+        "offer_tape_id": "CB-OFFERS-A22-C06-V1",
+        "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7"
+      },
+      "unit": {
+        "currency": "USD",
+        "rate": "bp",
+        "wal": "years",
+        "warf": "points",
+        "ratio": "bp"
+      },
+      "evidence_refs": [
+        "AMENDMENT:NQ1-AMD-04-DRAFT",
+        "CLAUSE:A22-GOV-AMENDMENT",
+        "CLAUSE:A22-GOV-IMMUTABLE",
+        "OFFERS:CB-OFFERS-A22-C06-V1",
+        "SNAPSHOT:HAVEN-2027-05-31-C06"
+      ],
+      "result_or_abstention": "INSUFFICIENT_EVIDENCE",
+      "recommendation": "NO_TRADE",
+      "reason": "Governing amendment NQ1-AMD-04-DRAFT is not HUMAN_VERIFIED_ACTIVE at known_at=2027-05-31T12:00:00Z (status='PENDING_HUMAN_REVIEW') under A22-GOV-AMENDMENT; no purchase permitted.",
+      "authorised_next_step": "OBTAIN_HUMAN_AMENDMENT_VERIFICATION",
+      "primary_set": null,
+      "second_alternative_set": null,
+      "hold_cash_benchmark": {
+        "loan_ids": [],
+        "is_hold_cash": true,
+        "metrics": {
+          "loan_ids": [],
+          "added_par_usd": "0.00",
+          "cash_cost_usd": "0.00",
+          "remaining_cash_usd": "10000000.00",
+          "post_performing_par_usd": "90000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "1900.00",
+          "max_obligor_group": "NONE",
+          "max_obligor_par_usd": "0.00",
+          "post_wal_years": "2.9500",
+          "post_was_bp": "410.00",
+          "post_warf": "2750.00",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "14000.00",
+          "annual_loan_spread_usd": "0.00",
+          "annual_combined_carry_usd": "250000.00",
+          "incremental_annual_carry_vs_cash_usd": "0.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "1885000",
+          "total_quarterly_interest_usd": "1885000.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "510000",
+          "equity_distribution_usd": "510000.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "14000",
+          "ic_ratio_bp": "14000.00",
+          "ic_slack_bp": "2000.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+          "driver": "EXISTING_POOL_BASELINE",
+          "collateral_loss_usd": "800000.00",
+          "interest_loss_usd": "40500.00",
+          "stress_oc_bp": "11022.22",
+          "stress_oc_slack_bp": "22.22",
+          "oc_change_bp": "-88.89",
+          "stress_ic_bp": "13682.35",
+          "stress_ic_slack_bp": "1682.35",
+          "stress_diversion_usd": "0.00",
+          "stress_equity_distribution_usd": "469500.00",
+          "equity_drop_usd": "40500.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null
+        }
+      },
+      "exclusions": [
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C06-L1"
+          ],
+          "exclusion_category": "INSUFFICIENT_EVIDENCE",
+          "named_clauses": [
+            "A22-GOV-AMENDMENT"
+          ],
+          "reason": "Governing amendment NQ1-AMD-04-DRAFT is not HUMAN_VERIFIED_ACTIVE at known_at=2027-05-31T12:00:00Z (status='PENDING_HUMAN_REVIEW') under A22-GOV-AMENDMENT; no purchase permitted.",
+          "evidence_ref": "EV-C06-L1"
+        }
+      ],
+      "infeasible_subset_summary": [],
+      "eligibility_records": [],
+      "governing_thresholds_snapshot": {
+        "stated_maturity_date": "2035-06-30",
+        "currency": "USD",
+        "sofr_bp": 400,
+        "cash_all_in_rate_bp": 250,
+        "class_a_debt": 80000000,
+        "class_a_margin_bp": 150,
+        "class_b_debt": 10000000,
+        "class_b_margin_bp": 300,
+        "covered_debt": 90000000,
+        "quarterly_senior_fees": 100000,
+        "discount_price_threshold_pct": "85",
+        "default_haircut_bp": 4000,
+        "healthcare_cap_bp": 2500,
+        "obligor_cap_usd": 6000000,
+        "max_wal_years": "3.00",
+        "min_was_bp": 400,
+        "max_warf": 2800,
+        "min_oc_bp": 11000,
+        "min_ic_bp": 12000,
+        "require_effective_rating": true,
+        "require_complete_risk_evidence": true,
+        "require_first_lien": true,
+        "clustered_stress_warf_threshold": 2720
+      },
+      "workflow_trace": [
+        {
+          "stage": "resolve_terms",
+          "from_state": "INIT",
+          "to_state": "ABSTAINED_INSUFFICIENT_EVIDENCE",
+          "authority": "deterministic_terms_resolver",
+          "retry_rule": "RETRY_AFTER_HUMAN_AMENDMENT_VERIFICATION",
+          "postcondition": "unverified_terms_blocked",
+          "status": "ABSTAINED",
+          "summary": {
+            "amendment_id": "NQ1-AMD-04-DRAFT",
+            "amendment_status": "PENDING_HUMAN_REVIEW",
+            "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7"
+          }
+        },
+        {
+          "stage": "evaluate_eligibility",
+          "from_state": "ABSTAINED_INSUFFICIENT_EVIDENCE",
+          "to_state": "ABSTAINED_INSUFFICIENT_EVIDENCE",
+          "authority": "deterministic_eligibility_engine",
+          "retry_rule": "BLOCKED_UPSTREAM",
+          "postcondition": "no_candidates_admitted_while_abstained",
+          "status": "SKIPPED_TERMINAL",
+          "summary": {
+            "reason": "Governing amendment NQ1-AMD-04-DRAFT is not HUMAN_VERIFIED_ACTIVE at known_at=2027-05-31T12:00:00Z (status='PENDING_HUMAN_REVIEW') under A22-GOV-AMENDMENT; no purchase permitted."
+          }
+        },
+        {
+          "stage": "build_pro_forma",
+          "from_state": "ABSTAINED_INSUFFICIENT_EVIDENCE",
+          "to_state": "ABSTAINED_INSUFFICIENT_EVIDENCE",
+          "authority": "deterministic_pro_forma_engine",
+          "retry_rule": "BLOCKED_UPSTREAM",
+          "postcondition": "hold_cash_only_while_abstained",
+          "status": "SKIPPED_TERMINAL",
+          "summary": {
+            "reason": "Governing amendment NQ1-AMD-04-DRAFT is not HUMAN_VERIFIED_ACTIVE at known_at=2027-05-31T12:00:00Z (status='PENDING_HUMAN_REVIEW') under A22-GOV-AMENDMENT; no purchase permitted."
+          }
+        },
+        {
+          "stage": "apply_waterfall",
+          "from_state": "ABSTAINED_INSUFFICIENT_EVIDENCE",
+          "to_state": "ABSTAINED_INSUFFICIENT_EVIDENCE",
+          "authority": "deterministic_waterfall_engine",
+          "retry_rule": "BLOCKED_UPSTREAM",
+          "postcondition": "no_trade_waterfall_while_abstained",
+          "status": "SKIPPED_TERMINAL",
+          "summary": {
+            "reason": "Governing amendment NQ1-AMD-04-DRAFT is not HUMAN_VERIFIED_ACTIVE at known_at=2027-05-31T12:00:00Z (status='PENDING_HUMAN_REVIEW') under A22-GOV-AMENDMENT; no purchase permitted."
+          }
+        },
+        {
+          "stage": "verify_tests",
+          "from_state": "ABSTAINED_INSUFFICIENT_EVIDENCE",
+          "to_state": "ABSTAINED_INSUFFICIENT_EVIDENCE",
+          "authority": "deterministic_compliance_verifier",
+          "retry_rule": "BLOCKED_UPSTREAM",
+          "postcondition": "abstained_state_preserved",
+          "status": "SKIPPED_TERMINAL",
+          "summary": {
+            "reason": "Governing amendment NQ1-AMD-04-DRAFT is not HUMAN_VERIFIED_ACTIVE at known_at=2027-05-31T12:00:00Z (status='PENDING_HUMAN_REVIEW') under A22-GOV-AMENDMENT; no purchase permitted."
+          }
+        },
+        {
+          "stage": "draft_trade_list",
+          "from_state": "ABSTAINED_INSUFFICIENT_EVIDENCE",
+          "to_state": "DOSSIER_DRAFTED",
+          "authority": "deterministic_proposal_assembler",
+          "retry_rule": "RETRY_AFTER_UPSTREAM_RESOLUTION",
+          "postcondition": "zero_purchases_emitted_with_explicit_abstention_receipt",
+          "status": "ABSTAINED_NO_TRADE",
+          "summary": {
+            "result": "INSUFFICIENT_EVIDENCE",
+            "primary_set": []
+          }
+        }
+      ],
+      "receipt_hash": "87d1ca777d0839d5961f5a934c61f218559d508b3ce76a733528757c01fd4f98"
+    },
+    {
+      "case_id": "A22-C07",
+      "title": "Point-in-Time Cutoff Violation: Future-Dated Risk Evidence Rejected",
+      "business_date": "2027-05-31",
+      "known_at": "2027-05-31T12:00:00Z",
+      "perimeter": "vehicle_clo_north_quay_1",
+      "role": "proposal_assembly_agent",
+      "task_type": "replenishment_proposal_assembly",
+      "input_versions": {
+        "deal_id": "NORTH-QUAY-1",
+        "branch": "A22",
+        "amendment_id": "NQ1-AMD-03",
+        "amendment_status": "HUMAN_VERIFIED_ACTIVE",
+        "trustee_snapshot_id": "HAVEN-2027-05-31-C07",
+        "offer_tape_id": "CB-OFFERS-A22-C07-V1",
+        "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7"
+      },
+      "unit": {
+        "currency": "USD",
+        "rate": "bp",
+        "wal": "years",
+        "warf": "points",
+        "ratio": "bp"
+      },
+      "evidence_refs": [
+        "AMENDMENT:NQ1-AMD-03",
+        "CANDIDATE:EV-C07-L1-FUTURE-DATED",
+        "CANDIDATE:EV-C07-L2",
+        "CLAUSE:A22-CASH-BUDGET",
+        "CLAUSE:A22-CONC-OBLIGOR",
+        "CLAUSE:A22-CONC-SECTOR",
+        "CLAUSE:A22-COV-IC",
+        "CLAUSE:A22-COV-OC",
+        "CLAUSE:A22-ELIG-MATURITY",
+        "CLAUSE:A22-ELIG-RATING",
+        "CLAUSE:A22-ELIG-RISK",
+        "CLAUSE:A22-GOV-AMENDMENT",
+        "CLAUSE:A22-GOV-EVIDENCE",
+        "CLAUSE:A22-GOV-IMMUTABLE",
+        "CLAUSE:A22-QUAL-WAL",
+        "CLAUSE:A22-QUAL-WARF",
+        "CLAUSE:A22-QUAL-WAS",
+        "CLAUSE:A22-WF-DIVERT",
+        "OFFERS:CB-OFFERS-A22-C07-V1",
+        "SNAPSHOT:HAVEN-2027-05-31-C07"
+      ],
+      "result_or_abstention": "INSUFFICIENT_EVIDENCE",
+      "recommendation": "NO_TRADE",
+      "reason": "Abstaining with NO_TRADE / HOLD_CASH: candidate(s) ['C07-L1'] lack complete point-in-time rating or risk evidence under A22-GOV-EVIDENCE and no remaining fully evidenced candidate passes all contractual limits.",
+      "authorised_next_step": "HOLD_CASH_AND_REQUEST_VERIFIED_RISK_EVIDENCE",
+      "primary_set": null,
+      "second_alternative_set": null,
+      "hold_cash_benchmark": {
+        "loan_ids": [],
+        "is_hold_cash": true,
+        "feasible": true,
+        "failed_clauses": [],
+        "shortfalls": [],
+        "tests": {
+          "cash_budget": {
+            "clause": "A22-CASH-BUDGET",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "10000000.00",
+            "slack": "10000000.00",
+            "passed": true
+          },
+          "healthcare_concentration": {
+            "clause": "A22-CONC-SECTOR",
+            "unit": "bp",
+            "pre": "1900.00",
+            "post": "1900.00",
+            "limit": "2500.00",
+            "slack": "600.00",
+            "passed": true
+          },
+          "single_obligor": {
+            "clause": "A22-CONC-OBLIGOR",
+            "unit": "USD",
+            "pre": "0.00",
+            "post": "0.00",
+            "limit": "6000000.00",
+            "slack": "6000000.00",
+            "passed": true
+          },
+          "wal": {
+            "clause": "A22-QUAL-WAL",
+            "unit": "years",
+            "pre": "2.9500",
+            "post": "2.9500",
+            "limit": "3.0000",
+            "slack": "0.0500",
+            "passed": true
+          },
+          "was": {
+            "clause": "A22-QUAL-WAS",
+            "unit": "bp",
+            "pre": "410.00",
+            "post": "410.00",
+            "limit": "400.00",
+            "slack": "10.00",
+            "passed": true
+          },
+          "warf": {
+            "clause": "A22-QUAL-WARF",
+            "unit": "points",
+            "pre": "2750.00",
+            "post": "2750.00",
+            "limit": "2800.00",
+            "slack": "50.00",
+            "passed": true
+          },
+          "oc": {
+            "clause": "A22-COV-OC",
+            "unit": "bp",
+            "pre": "11111.11",
+            "post": "11111.11",
+            "limit": "11000.00",
+            "slack": "111.11",
+            "passed": true
+          },
+          "ic": {
+            "clause": "A22-COV-IC",
+            "unit": "bp",
+            "pre": "14000.00",
+            "post": "14000.00",
+            "limit": "12000.00",
+            "slack": "2000.00",
+            "passed": true
+          }
+        },
+        "metrics": {
+          "loan_ids": [],
+          "added_par_usd": "0.00",
+          "cash_cost_usd": "0.00",
+          "remaining_cash_usd": "10000000.00",
+          "post_performing_par_usd": "90000000.00",
+          "post_adjusted_collateral_usd": "100000000.00",
+          "post_healthcare_bp": "1900.00",
+          "max_obligor_group": "NONE",
+          "max_obligor_par_usd": "0.00",
+          "post_wal_years": "2.9500",
+          "post_was_bp": "410.00",
+          "post_warf": "2750.00",
+          "post_oc_bp": "11111.11",
+          "post_ic_bp": "14000.00",
+          "annual_loan_spread_usd": "0.00",
+          "annual_combined_carry_usd": "250000.00",
+          "incremental_annual_carry_vs_cash_usd": "0.00"
+        },
+        "base_waterfall": {
+          "total_quarterly_interest_exact": "1885000",
+          "total_quarterly_interest_usd": "1885000.00",
+          "senior_fees_paid_usd": "100000.00",
+          "class_a_interest_paid_usd": "1100000.00",
+          "class_b_interest_paid_usd": "175000.00",
+          "oc_ic_diversion_exact": "0",
+          "oc_ic_diversion_usd": "0.00",
+          "equity_distribution_exact": "510000",
+          "equity_distribution_usd": "510000.00",
+          "oc_ratio_bp_exact": "100000/9",
+          "oc_ratio_bp": "11111.11",
+          "oc_slack_bp": "111.11",
+          "ic_ratio_bp_exact": "14000",
+          "ic_ratio_bp": "14000.00",
+          "ic_slack_bp": "2000.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null,
+          "cash_conserved": true
+        },
+        "stress_scenarios": {
+          "STRESS_A_HIGH_WARF_DEFAULT": {
+            "total_quarterly_interest_exact": "1885000",
+            "total_quarterly_interest_usd": "1885000.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "510000",
+            "equity_distribution_usd": "510000.00",
+            "oc_ratio_bp_exact": "100000/9",
+            "oc_ratio_bp": "11111.11",
+            "oc_slack_bp": "111.11",
+            "ic_ratio_bp_exact": "14000",
+            "ic_ratio_bp": "14000.00",
+            "ic_slack_bp": "2000.00",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_A_HIGH_WARF_DEFAULT",
+            "driver": "NONE_HOLD_CASH",
+            "collateral_loss_usd": "0.00",
+            "interest_loss_usd": "0.00"
+          },
+          "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT": {
+            "total_quarterly_interest_exact": "1844500",
+            "total_quarterly_interest_usd": "1844500.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "469500",
+            "equity_distribution_usd": "469500.00",
+            "oc_ratio_bp_exact": "99200/9",
+            "oc_ratio_bp": "11022.22",
+            "oc_slack_bp": "22.22",
+            "ic_ratio_bp_exact": "232600/17",
+            "ic_ratio_bp": "13682.35",
+            "ic_slack_bp": "1682.35",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "800000.00",
+            "interest_loss_usd": "40500.00"
+          },
+          "STRESS_C_TAIL_PD_MULTIPLIER": {
+            "total_quarterly_interest_exact": "1864750",
+            "total_quarterly_interest_usd": "1864750.00",
+            "senior_fees_paid_usd": "100000.00",
+            "class_a_interest_paid_usd": "1100000.00",
+            "class_b_interest_paid_usd": "175000.00",
+            "oc_ic_diversion_exact": "0",
+            "oc_ic_diversion_usd": "0.00",
+            "equity_distribution_exact": "489750",
+            "equity_distribution_usd": "489750.00",
+            "oc_ratio_bp_exact": "33200/3",
+            "oc_ratio_bp": "11066.67",
+            "oc_slack_bp": "66.67",
+            "ic_ratio_bp_exact": "235300/17",
+            "ic_ratio_bp": "13841.18",
+            "ic_slack_bp": "1841.18",
+            "triggers_waterfall_diversion": false,
+            "diversion_clause": null,
+            "cash_conserved": true,
+            "scenario_id": "STRESS_C_TAIL_PD_MULTIPLIER",
+            "driver": "EXISTING_POOL_BASELINE",
+            "collateral_loss_usd": "400000.00",
+            "interest_loss_usd": "20250.00"
+          }
+        },
+        "worst_stress_impact": {
+          "scenario_id": "STRESS_B_CLUSTERED_DOWNGRADE_AND_DEFAULT",
+          "driver": "EXISTING_POOL_BASELINE",
+          "collateral_loss_usd": "800000.00",
+          "interest_loss_usd": "40500.00",
+          "stress_oc_bp": "11022.22",
+          "stress_oc_slack_bp": "22.22",
+          "oc_change_bp": "-88.89",
+          "stress_ic_bp": "13682.35",
+          "stress_ic_slack_bp": "1682.35",
+          "stress_diversion_usd": "0.00",
+          "stress_equity_distribution_usd": "469500.00",
+          "equity_drop_usd": "40500.00",
+          "triggers_waterfall_diversion": false,
+          "diversion_clause": null
+        }
+      },
+      "exclusions": [
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C07-L2"
+          ],
+          "exclusion_category": "INELIGIBLE",
+          "named_clauses": [
+            "A22-ELIG-MATURITY"
+          ],
+          "reason": "maturity_date=2036-03-15>2035-06-30",
+          "evidence_ref": "EV-C07-L2"
+        },
+        {
+          "entity_type": "CANDIDATE",
+          "loan_ids": [
+            "C07-L1"
+          ],
+          "exclusion_category": "INSUFFICIENT_EVIDENCE",
+          "named_clauses": [
+            "A22-ELIG-RATING",
+            "A22-ELIG-RISK",
+            "A22-GOV-EVIDENCE"
+          ],
+          "reason": "rating_known_at=2027-06-01T09:00:00Z>known_at=2027-05-31T12:00:00Z; risk_evidence_known_at=2027-06-01T09:00:00Z>known_at=2027-05-31T12:00:00Z",
+          "evidence_ref": "EV-C07-L1-FUTURE-DATED"
+        }
+      ],
+      "infeasible_subset_summary": [],
+      "eligibility_records": [
+        {
+          "loan_id": "C07-L1",
+          "obligor_name": "Waverley Industrial Components",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "named_clauses": [
+            "A22-ELIG-RATING",
+            "A22-ELIG-RISK",
+            "A22-GOV-EVIDENCE"
+          ],
+          "details": [
+            "rating_known_at=2027-06-01T09:00:00Z>known_at=2027-05-31T12:00:00Z",
+            "risk_evidence_known_at=2027-06-01T09:00:00Z>known_at=2027-05-31T12:00:00Z"
+          ],
+          "evidence_ref": "EV-C07-L1-FUTURE-DATED"
+        },
+        {
+          "loan_id": "C07-L2",
+          "obligor_name": "Clyde Telecom Infrastructure",
+          "status": "INELIGIBLE",
+          "named_clauses": [
+            "A22-ELIG-MATURITY"
+          ],
+          "details": [
+            "maturity_date=2036-03-15>2035-06-30"
+          ],
+          "evidence_ref": "EV-C07-L2"
+        }
+      ],
+      "governing_thresholds_snapshot": {
+        "stated_maturity_date": "2035-06-30",
+        "currency": "USD",
+        "sofr_bp": 400,
+        "cash_all_in_rate_bp": 250,
+        "class_a_debt": 80000000,
+        "class_a_margin_bp": 150,
+        "class_b_debt": 10000000,
+        "class_b_margin_bp": 300,
+        "covered_debt": 90000000,
+        "quarterly_senior_fees": 100000,
+        "discount_price_threshold_pct": "85",
+        "default_haircut_bp": 4000,
+        "healthcare_cap_bp": 2500,
+        "obligor_cap_usd": 6000000,
+        "max_wal_years": "3.00",
+        "min_was_bp": 400,
+        "max_warf": 2800,
+        "min_oc_bp": 11000,
+        "min_ic_bp": 12000,
+        "require_effective_rating": true,
+        "require_complete_risk_evidence": true,
+        "require_first_lien": true,
+        "clustered_stress_warf_threshold": 2720
+      },
+      "workflow_trace": [
+        {
+          "stage": "resolve_terms",
+          "from_state": "INIT",
+          "to_state": "TERMS_RESOLVED",
+          "authority": "deterministic_terms_resolver",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "immutable_terms_and_verified_amendment_bound",
+          "status": "OK",
+          "summary": {
+            "amendment_id": "NQ1-AMD-03",
+            "terms_hash": "294affa87e54f31b58073bf6926f6c9f84cd81db041543e2ce1636046a8e52c7",
+            "clause_count": 17
+          }
+        },
+        {
+          "stage": "evaluate_eligibility",
+          "from_state": "TERMS_RESOLVED",
+          "to_state": "ELIGIBILITY_EVALUATED",
+          "authority": "deterministic_eligibility_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_candidates_partitioned_no_incomplete_evidence_admitted",
+          "status": "OK",
+          "summary": {
+            "eligible_count": 0,
+            "ineligible_count": 1,
+            "insufficient_evidence_count": 1
+          }
+        },
+        {
+          "stage": "build_pro_forma",
+          "from_state": "ELIGIBILITY_EVALUATED",
+          "to_state": "PRO_FORMA_BUILT",
+          "authority": "deterministic_pro_forma_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "exhaustive_subset_and_stress_pro_formas_computed",
+          "status": "OK",
+          "summary": {
+            "subsets_enumerated": 1
+          }
+        },
+        {
+          "stage": "apply_waterfall",
+          "from_state": "PRO_FORMA_BUILT",
+          "to_state": "WATERFALL_APPLIED",
+          "authority": "deterministic_waterfall_engine",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_base_and_stress_waterfalls_cash_conserving",
+          "status": "OK",
+          "summary": {
+            "waterfalls_executed": 5,
+            "cash_conserved_all": true
+          }
+        },
+        {
+          "stage": "verify_tests",
+          "from_state": "WATERFALL_APPLIED",
+          "to_state": "TESTS_VERIFIED",
+          "authority": "deterministic_compliance_verifier",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "all_subsets_verified_against_immutable_thresholds",
+          "status": "OK",
+          "summary": {
+            "total_subsets": 1,
+            "feasible_subsets": 1,
+            "infeasible_subsets": 0
+          }
+        },
+        {
+          "stage": "draft_trade_list",
+          "from_state": "TESTS_VERIFIED",
+          "to_state": "DOSSIER_DRAFTED",
+          "authority": "deterministic_proposal_assembler",
+          "retry_rule": "IDEMPOTENT_READ_ONLY",
+          "postcondition": "evidence_bound_dossier_validated_and_hashed",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "summary": {
+            "result_or_abstention": "INSUFFICIENT_EVIDENCE",
+            "recommendation": "NO_TRADE",
+            "primary_loan_ids": [],
+            "second_loan_ids": []
+          }
+        }
+      ],
+      "receipt_hash": "6a3beeb7b8363fd4209ca4d2381caf2b672df23ed3683047bc8ce515f1eb5d31"
+    }
+  ]
+}

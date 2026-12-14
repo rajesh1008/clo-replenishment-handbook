@@ -1,0 +1,119 @@
+{
+  "deal": "North Quay 1",
+  "branch": "E20",
+  "as_of_utc": "2027-05-17T12:00:00Z",
+  "manager": "Cedar Bridge",
+  "trustee": "Haven",
+  "currency": "USD",
+  "tests": {
+    "WAL": {
+      "name": "Weighted Average Life Test",
+      "unit": "years",
+      "limit": "3.00",
+      "direction": "max",
+      "default_clause": "E20-M",
+      "pre_failing_example": "3.15"
+    },
+    "WARF": {
+      "name": "Weighted Average Rating Factor Test",
+      "unit": "points",
+      "limit": "2800",
+      "direction": "max",
+      "default_clause": "E20-I",
+      "pre_failing_example": "2860"
+    },
+    "OC": {
+      "name": "Class A/B Overcollateralisation Test",
+      "unit": "bp",
+      "limit": "11000",
+      "direction": "min",
+      "default_clause": "E20-OC",
+      "pre_passing_example": "11150",
+      "pre_failing_example": "10850"
+    }
+  },
+  "clauses": {
+    "E20-M": {
+      "clause_id": "E20-M",
+      "section": "§12.2(a)(i)",
+      "title": "Weighted Average Life Satisfied-or-Maintained Exception",
+      "effective_utc": "2026-06-12T00:00:00Z",
+      "rule_type": "satisfied_or_maintained",
+      "scoped_tests": ["WAL"],
+      "excluded_tests": ["WARF", "OC"],
+      "applies_when_pre_passes": "must_remain_satisfied",
+      "applies_when_pre_fails": "post_le_pre",
+      "summary": "Applies exclusively to WAL. If pre-trade WAL > 3.00 yrs, trade is permitted if post-trade WAL <= pre-trade WAL (unchanged or improved). Cannot be applied to WARF or OC."
+    },
+    "E20-I": {
+      "clause_id": "E20-I",
+      "section": "§12.2(a)(ii)",
+      "title": "Weighted Average Rating Factor Strictly-Improved Exception",
+      "effective_utc": "2026-06-12T00:00:00Z",
+      "rule_type": "strictly_improved",
+      "scoped_tests": ["WARF"],
+      "excluded_tests": ["WAL", "OC"],
+      "applies_when_pre_passes": "must_remain_satisfied",
+      "applies_when_pre_fails": "post_lt_pre",
+      "summary": "Applies exclusively to WARF. If pre-trade WARF > 2800, trade must strictly reduce WARF (post < pre). Leaving WARF unchanged fails."
+    },
+    "E20-OC": {
+      "clause_id": "E20-OC",
+      "section": "§12.2(a)(iii)",
+      "title": "Overcollateralisation Strict Satisfaction Criterion",
+      "effective_utc": "2026-06-12T00:00:00Z",
+      "rule_type": "strict_satisfaction",
+      "scoped_tests": ["OC"],
+      "excluded_tests": ["WAL", "WARF"],
+      "applies_when_pre_passes": "must_remain_satisfied",
+      "applies_when_pre_fails": "must_cure_to_limit",
+      "summary": "Under ordinary reinvestment, post-trade OC must be >= 110.00% (11000 bp). No maintain-or-improve clause applies to OC."
+    },
+    "E20-CR": {
+      "clause_id": "E20-CR",
+      "section": "§12.2(b)(i)",
+      "title": "Credit Risk Sale Proceeds Reinvestment Exception",
+      "effective_utc": "2026-06-12T00:00:00Z",
+      "rule_type": "credit_risk_oc_strict_improve",
+      "scoped_tests": ["OC"],
+      "required_sale_type": "credit_risk",
+      "requires_verified_sale_evidence": true,
+      "oc_requirement_when_failing": "post_gt_pre",
+      "summary": "Verified Credit Risk Obligation sale proceeds may be reinvested while OC fails (< 11000 bp) only if post-trade OC strictly improves (post_oc_bp > pre_oc_bp). Does not relax WAL or WARF."
+    },
+    "E20-CI": {
+      "clause_id": "E20-CI",
+      "section": "§12.2(b)(ii)",
+      "title": "Credit Improved Sale Proceeds Par-Maintenance Criterion",
+      "effective_utc": "2026-06-12T00:00:00Z",
+      "rule_type": "credit_improved_par_maintain",
+      "scoped_tests": ["PAR"],
+      "required_sale_type": "credit_improved",
+      "requires_verified_sale_evidence": true,
+      "waives_oc_failure": false,
+      "par_requirement": "replacement_par_ge_sold_par",
+      "summary": "Verified Credit Improved Obligation sale proceeds require replacement_par >= sold_par and cannot bypass a failing OC test."
+    },
+    "E20-CONSENT": {
+      "clause_id": "E20-CONSENT",
+      "section": "§12.2(d)",
+      "title": "Written Controlling Class Consent Override",
+      "effective_utc": "2026-06-12T00:00:00Z",
+      "rule_type": "written_consent_override",
+      "scoped_tests": ["WAL", "WARF", "OC"],
+      "authorized_grantors": ["controlling_class_majority"],
+      "unauthorized_grantors": [
+        "collateral_manager",
+        "trustee_only",
+        "deal_counsel",
+        "credit_analyst",
+        "desk_head",
+        "rating_agency_notice_only"
+      ],
+      "requires_written": true,
+      "requires_trustee_ack": true,
+      "blocked_by_event_of_default": true,
+      "summary": "Only a written, trustee-acknowledged consent from the Majority of Class A Controlling Class Noteholders, scoped to the named failing test and unexpired at noon UTC 17 May 2027, may override a failed test when no Event of Default is active."
+    }
+  }
+}

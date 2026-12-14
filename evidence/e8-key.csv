@@ -1,0 +1,6 @@
+facility,event_utc,cut_utc,rank,country,currency,maturity,grade,failures,unresolved,overall,cash_left_usd,health_usd,individual_survivor,evidence_to_request
+TP4,2026-12-04T10:00,2026-12-04T10:00,refer,pass,pass,pass,pass,,rank,refer,6000000,20000000,no,approved review for TP4
+BD2,2026-12-04T10:00,2026-12-04T10:00,pass,pass,pass,pass,pass,,,pass,6000000,20000000,yes,independent review before officer
+FC6,2026-12-04T10:00,2026-12-04T10:00,pass,pass,fail,pass,refer,currency,grade,fail,6000000,20000000,no,changed offer and Compass grade
+RM5,2026-12-04T10:00,2026-12-04T10:00,pass,pass,pass,pass,refer,,grade,refer,6000000,20000000,no,current Compass grade
+HC8,2026-12-04T10:00,2026-12-04T10:00,pass,pass,pass,pass,pass,,,pass,4000000,26000000,no,different ticket or portfolio for sector

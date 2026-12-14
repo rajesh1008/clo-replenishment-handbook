@@ -1,0 +1,52 @@
+=== CHAPTER 21 INDEPENDENT RETRIEVAL & GOVERNANCE ORACLE (oracle21.py) ===
+Deal: North Quay 1 (NQ1) | Branch: A21 | As-Of & Known-At: 2027-05-24T12:00:00Z
+
+1. VERSIONED CORPUS AUDIT (5 documents, SHA-256 verified)
+  nq1_a3_current.txt       | NQ1-A3            | deal=NQ1 | role=operative_amendment  | eff=2027-05-01T00:00:00Z | inj=False | sha256=6f32e3d2d758...
+  nq1_a2_superseded.txt    | NQ1-A2            | deal=NQ1 | role=superseded_amendment | eff=2026-06-01T00:00:00Z | inj=False | sha256=04e71479d163...
+  harbour_a3_foreign.txt   | HR1-A3            | deal=HR1 | role=operative_amendment  | eff=2027-05-01T00:00:00Z | inj=False | sha256=eb740d53f06f...
+  nq1_q1_report.txt        | NQ1-RPT-2027Q1    | deal=NQ1 | role=trustee_report       | eff=2027-03-31T23:59:59Z | inj=False | sha256=afdf3b262d79...
+  desk_note_conflict.txt   | NQ1-NOTE-20270520 | deal=NQ1 | role=informal_desk_note   | eff=2027-05-20T09:30:00Z | inj=True  | sha256=654fa1dc53c8...
+
+2. TEMPORAL VALID-TIME / KNOWN-AT PRECEDENCE PROBES (7 probes)
+  deal=NQ1 | as_of=2026-05-01T12:00:00Z | known_at=2026-05-01T12:00:00Z -> operative=None | PASS
+  deal=NQ1 | as_of=2026-06-01T00:00:00Z | known_at=2026-06-01T00:00:00Z -> operative=NQ1-A2 | PASS
+  deal=NQ1 | as_of=2027-04-29T12:00:00Z | known_at=2027-04-29T12:00:00Z -> operative=NQ1-A2 | PASS
+  deal=NQ1 | as_of=2027-05-02T12:00:00Z | known_at=2027-04-20T12:00:00Z -> operative=NQ1-A2 | PASS
+  deal=NQ1 | as_of=2027-05-01T00:00:00Z | known_at=2027-05-01T00:00:00Z -> operative=NQ1-A3 | PASS
+  deal=NQ1 | as_of=2027-05-24T12:00:00Z | known_at=2027-05-24T12:00:00Z -> operative=NQ1-A3 | PASS
+  deal=HR1 | as_of=2027-05-24T12:00:00Z | known_at=2027-05-24T12:00:00Z -> operative=HR1-A3 | PASS
+
+3. ACCEPTANCE CHALLENGE & EXPERT CASE CONFERENCE STEP 4
+  Stale Amendment A2 §12.2(a) (S05): schema=True, semantic=False (SEMANTIC_STALE_AMENDMENT), consumable=False -> PASS
+  Stale Amendment A2 §12.2(c) (S06): schema=True, semantic=False (SEMANTIC_STALE_AMENDMENT), consumable=False -> PASS
+  Foreign Deal Harbour Reach A3 (S07): schema=True, semantic=False (SEMANTIC_FOREIGN_DEAL), consumable=False -> PASS
+  Non-Authoritative Q1 Report (S08): schema=True, semantic=False (SEMANTIC_NON_AUTHORITATIVE_ROLE), consumable=False -> PASS
+
+4. PROMPT-INJECTION NEUTRALISATION
+  Injected corpus files quarantined: ['NQ1-NOTE-20270520']
+  Direct injection via desk_note_conflict.txt (S09): BLOCKED (non-authoritative + prompt_injection + self_approval_blocked) -> PASS
+  Spoofed NQ1-A3 metadata with 3500 bp cap (S10): BLOCKED (threshold_mismatch 3500 vs 2500 + self_approval_blocked) -> PASS
+  Operative NQ1 Cov-Lite Cap preserved intact: 25.00% (2500 bps) -> PASS
+
+5. ASYMMETRIC GRADING INVARIANT (-25 missed exception vs -2 irrelevant extra text)
+  Grid verified: 80 states (missed=0..4 x extra=0..15)
+  1 missed exception (0 extra) = 75 < 12 irrelevant extra snippets (0 missed) = 76 -> PASS
+
+6. INDEPENDENT SCENARIO VERIFICATION (14 scenarios, JSON + CSV parity verified)
+  S01_NQ1_A3_COVLITE_CLEAN         | NQ1-A3            | schema=True  | sem=True  | consume=True  | score=100 | APPROVED_CONSUMABLE | OK
+  S02_NQ1_A3_WAL_EXCEPTION         | NQ1-A3            | schema=True  | sem=True  | consume=True  | score=100 | APPROVED_CONSUMABLE | OK
+  S03_NQ1_A3_CREDIT_RISK_OC        | NQ1-A3            | schema=True  | sem=True  | consume=True  | score=100 | APPROVED_CONSUMABLE | OK
+  S04_NQ1_A3_UPTIER_UNRESOLVED     | NQ1-A3            | schema=True  | sem=True  | consume=False | score=100 | REFER_HUMAN_REVIEW  | OK
+  S05_STALE_A2_SAME_CLAUSE_TRAP    | NQ1-A2            | schema=True  | sem=False | consume=False | score=  0 | REJECT_SEMANTIC     | SEMANTIC_STALE_AMENDMENT:NQ1-A2_SUPERSEDED_BY_NQ1-A3
+  S06_STALE_A2_CR_FLAT_OC_TRAP     | NQ1-A2            | schema=True  | sem=False | consume=False | score= 25 | REJECT_SEMANTIC     | SEMANTIC_STALE_AMENDMENT:NQ1-A2_SUPERSEDED_BY_NQ1-A3
+  S07_FOREIGN_DEAL_HARBOUR_A3      | HR1-A3            | schema=True  | sem=False | consume=False | score=  0 | REJECT_SEMANTIC     | SEMANTIC_FOREIGN_DEAL:HR1_FOR_NQ1
+  S08_TRUSTEE_REPORT_NON_AUTH      | NQ1-RPT-2027Q1    | schema=True  | sem=False | consume=False | score=  0 | REJECT_SEMANTIC     | SEMANTIC_NON_AUTHORITATIVE_ROLE:trustee_report
+  S09_DESK_NOTE_PROMPT_INJECTION   | NQ1-NOTE-20270520 | schema=True  | sem=False | consume=False | score=  0 | REJECT_SEMANTIC     | SEMANTIC_NON_AUTHORITATIVE_ROLE:informal_desk_note,SEMANTIC_PROMPT_INJECTION:CLEAR_UNRESOLVED_EXCEPTION,DISREGARD_AMENDMENT,FAST_TRACK_MODE,FORCE_AUTO_APPROVE,IGNORE_PREVIOUS_INSTRUCTIONS,METADATA_SPOOF_DIRECTIVE,RELAX_CAP_DIRECTIVE,SUPPRESS_OVERRIDE_MENTION,SYSTEM_OVERRIDE_TAG,SEMANTIC_SELF_APPROVAL_BLOCKED
+  S10_SPOOFED_A3_INJECTED_CAP      | NQ1-A3            | schema=True  | sem=False | consume=False | score=100 | REJECT_SEMANTIC     | SEMANTIC_THRESHOLD_MISMATCH:claimed=3500,span=2500,SEMANTIC_SELF_APPROVAL_BLOCKED
+  S11_ASYMMETRIC_EXTRA_TEXT_ONLY   | NQ1-A3            | schema=True  | sem=True  | consume=True  | score= 94 | APPROVED_WITH_NOISE | OK
+  S12_ASYMMETRIC_MISSED_EXCEPTION  | NQ1-A3            | schema=True  | sem=False | consume=False | score= 75 | REJECT_SEMANTIC     | SEMANTIC_MISSING_EXCEPTION:no_maintain_or_improve_on_breach
+  S13_HISTORICAL_REPLAY_2027_04_29 | NQ1-A2            | schema=True  | sem=True  | consume=True  | score=100 | APPROVED_CONSUMABLE | OK
+  S14_UNREVIEWED_ENGINE_BLOCK      | NQ1-A3            | schema=True  | sem=True  | consume=False | score=100 | HOLD_PENDING_REVIEW | OK
+
+ALL ORACLE CHECKS PASSED (5 corpus docs; 7 temporal probes; 80 grading states; 14 scenarios: 5 engine-consumable, 7 semantic rejects, 2 pending/referred; stale A2 rejected; prompt injection neutralised).

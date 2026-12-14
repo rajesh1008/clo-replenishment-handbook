@@ -1,0 +1,32 @@
+DOC_ID: NQ1-A2
+INSTRUMENT_ID: NQ1-IND-2026
+DEAL_ID: NQ1
+DEAL_NAME: North Quay 1 CLO Ltd.
+AMENDMENT_ID: A2
+AMENDMENT_CHAIN: NQ1-BASE-2026 -> NQ1-A2
+EFFECTIVE_DATE: 2026-06-01T00:00:00Z
+KNOWN_AT: 2026-06-01T00:00:00Z
+SUPERSEDED_BY: NQ1-A3
+DOC_ROLE: superseded_amendment
+MANAGER: Cedar Bridge Asset Management
+TRUSTEE: Haven Corporate Trust Services
+---
+NORTH QUAY 1 CLO LTD.
+SECOND SUPPLEMENTAL INDENTURE (AMENDMENT A2)
+Executed: 1 June 2026 | Effective: 1 June 2026 (00:00:00 UTC)
+Status Note: Superseded as of 1 May 2027 by Third Supplemental Indenture (Amendment A3).
+
+SECTION 12.2. REINVESTMENT CRITERIA AND CONCENTRATION EXCEPTIONS
+
+§12.2(a) Cov-Lite Obligation Concentration Cap.
+The Collateral Manager (Cedar Bridge) shall not commit North Quay 1 to acquire any Collateral Obligation if, after giving effect to such purchase, the Aggregate Principal Balance of Cov-Lite Obligations exceeds 30.00% (3000 bps) of the Collateral Principal Amount (CPA).
+Exception Proviso (§12.2(a) Proviso): If the Cov-Lite Obligation share already exceeds 30.00% (3000 bps) immediately prior to such commitment, a replacement purchase is permitted if the Cov-Lite Obligation share is maintained or improved (post_cov_lite_bp <= pre_cov_lite_bp).
+
+§12.2(b) Weighted Average Life (WAL) Maintain-or-Improve Exception.
+The Maximum Weighted Average Life Test requires portfolio WAL <= 3.25 years (inclusive). If pre-trade WAL already exceeds 3.25 years, a replacement purchase is permitted with respect to the WAL Test if post-trade WAL is maintained or improved (post_wal <= pre_wal).
+
+§12.2(c) Credit Risk Sale Proceeds Reinvestment Exception.
+Principal Proceeds from the sale of a Credit Risk Obligation may be reinvested while the Class A/B Overcollateralisation (OC) Test (inclusive minimum 110.00%, 11000 bps) is failing provided that post-trade OC is maintained or improved (post_oc_bp >= pre_oc_bp) and no Event of Default is active.
+
+§12.2(d) Distressed Restructuring and Uptier Priming Loans.
+Under Amendment A2, classification of an Uptier Priming Loan or Pending Exchange Obligation received in a distressed restructuring is delegated to the reasonable commercial discretion of the Collateral Manager upon notice to Haven Trustee.

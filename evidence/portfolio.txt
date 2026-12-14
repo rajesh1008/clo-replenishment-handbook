@@ -1,0 +1,9 @@
+[(2700, 0, False), (2760, 2500000, False), (2880, 2500000, False), (2940, 4000000, True), (2970, 4000000, False)]
+[(2700, 0, False), (2760, 2500000, False), (2880, 2500000, False), (2940, 2500000, False), (2970, 4000000, False)]
+[(2700, 0, False), (2760, 2500000, False), (2880, 2500000, False), (2940, 2500000, False), (2970, 2500000, False)]
+{'unit': 'USD', 'principal_outstanding': 4500000, 'gross_coupon': 23250.0, 'principal_receipt': 900000.0, 'interest_receipt': 13950.0, 'unexplained_claim': 0.0, 'free': 660000.0, 'gap': 15000.0, 'state': 'SHORT'}
+(80, 6, 0)
+{'one_each': {'draws': 4, 'default_counts': {1: 4}, 'mean_loss_millions_S_M_E': ['0', '0', '10'], 'senior_hit_count': 0, 'pool_mean': '10'}, 'cluster': {'draws': 4, 'default_counts': {0: 3, 4: 1}, 'mean_loss_millions_S_M_E': ['5', '5/2', '5/2'], 'senior_hit_count': 1, 'pool_mean': '10'}, 'independent': {'draws': 256, 'default_counts': {0: 81, 1: 108, 2: 54, 3: 12, 4: 1}, 'mean_loss_millions_S_M_E': ['35/64', '335/128', '875/128'], 'senior_hit_count': 13, 'pool_mean': '10'}}
+[] (36, 80, 'INSUFFICIENT')
+['Elmbridge'] (36, 68, 'CONSENT')
+['Ash'] (20, 64, 'INSUFFICIENT')

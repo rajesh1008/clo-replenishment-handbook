@@ -1,0 +1,6 @@
+id,kind,face,margin,floor,grade,recovery,status
+A,float,50,300,250,Flint,60,live
+B,float,30,450,0,Clay,40,live
+C,fixed,10,,,Flint,50,live
+H,float,10,700,0,Silt,30,live
+L,float,10,400,0,Clay,50,live

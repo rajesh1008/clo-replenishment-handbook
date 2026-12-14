@@ -1,0 +1,73 @@
+[
+  {
+    "cut": 202612181200,
+    "refs": [
+      "mix",
+      "other",
+      "pool"
+    ],
+    "gross": 1740000,
+    "principal": 30000,
+    "net": 1640000,
+    "due": [
+      1200000,
+      300000
+    ],
+    "margin_cents": [
+      20000000,
+      -1000000
+    ],
+    "paid": {
+      "admin": 60000,
+      "manager": 40000,
+      "S": 1200000,
+      "M": 300000
+    },
+    "unpaid": {
+      "admin": 0,
+      "manager": 0,
+      "S": 0,
+      "M": 0
+    },
+    "state": "divert",
+    "retired": 140000,
+    "equity": 0,
+    "held": 0,
+    "closing": 79860000
+  },
+  {
+    "cut": 202703181200,
+    "refs": [
+      "fresh",
+      "late"
+    ],
+    "gross": 1748000,
+    "principal": 0,
+    "net": 1648000,
+    "due": [
+      1197900,
+      300000
+    ],
+    "margin_cents": [
+      21052000,
+      31000
+    ],
+    "paid": {
+      "admin": 60000,
+      "manager": 40000,
+      "S": 1197900,
+      "M": 300000
+    },
+    "unpaid": {
+      "admin": 0,
+      "manager": 0,
+      "S": 0,
+      "M": 0
+    },
+    "state": "release",
+    "retired": 0,
+    "equity": 150100,
+    "held": 0,
+    "closing": 79860000
+  }
+]

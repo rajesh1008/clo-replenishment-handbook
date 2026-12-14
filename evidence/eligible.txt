@@ -1,0 +1,26 @@
+BD2 pass [] True
+FC6 fail ['currency', 'grade'] False
+HC8 pass [] False
+RM5 refer ['grade'] False
+TP4 refer ['rank'] False
+Excluded ['RM5G', 'RM5N', 'TP3R', 'TP4N']
+FIRST pass 6000000 20000000
+SECOND fail 6000000 20000000
+All evidence absent Counter({'refer': 5})
+Hold offer inventory
+No grade refer
+B 09:59 10:07 {'state': 'pass', 'reason': 'B', 'refs': ['BD2G']}
+B 10:00 10:00 {'state': 'refer', 'reason': 'missing', 'refs': []}
+B 10:00 10:07 {'state': 'pass', 'reason': 'B', 'refs': ['G2']}
+B 10:07 10:07 {'state': 'pass', 'reason': 'B', 'refs': ['G2']}
+C 09:59 10:07 {'state': 'pass', 'reason': 'B', 'refs': ['BD2G']}
+C 10:00 10:00 {'state': 'refer', 'reason': 'missing', 'refs': []}
+C 10:00 10:07 {'state': 'fail', 'reason': 'C', 'refs': ['G2']}
+C 10:07 10:07 {'state': 'fail', 'reason': 'C', 'refs': ['G2']}
+Counter({'fail': 211, 'refer': 31, 'pass': 1})
+False passes under favourable default 31
+Unsupported rejections under adverse default 31
+W8 ['refer', 'refer', 'fail', 'pass']
+Salt ['refer', 'pass', 'fail', 'pass']
+missed 0 break-even 7/200 at 3.3% 4000
+missed 210000 break-even 7/221 at 3.3% -2930

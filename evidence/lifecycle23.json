@@ -1,0 +1,5531 @@
+{
+  "deal": "North Quay 1",
+  "branch": "T23",
+  "manager": "Cedar Bridge",
+  "trustee": "Haven",
+  "baseline_as_of_utc": "2027-06-07T09:00:00Z",
+  "capital_structure": {
+    "class_a_debt_usd": 80000000,
+    "class_b_debt_usd": 10000000,
+    "covered_debt_usd": 90000000,
+    "equity_usd": 10000000,
+    "initial_principal_cash_usd": 13000000,
+    "cash_coupon_bp": 400,
+    "prior_senior_expenses_usd": 80000,
+    "scheduled_debt_interest_usd": 1500000,
+    "material_failure_par_threshold_usd": 1000000
+  },
+  "thresholds": {
+    "oc_min_pct": "110.00",
+    "ic_min_pct": "120.00",
+    "wal_max_years": "4.00",
+    "sector_cap_max_pct": "20.00"
+  },
+  "summary": {
+    "total_events": 26,
+    "applied_count": 23,
+    "deduped_replay_count": 1,
+    "rejected_count": 2,
+    "final_compliance_epoch": 1,
+    "final_free_cash_usd": 2380000,
+    "final_reserved_cash_usd": 0,
+    "final_settled_outflow_usd": 10620000,
+    "final_actual_loan_count": 9,
+    "final_pending_loan_count": 0,
+    "final_order_states": {
+      "F23-A": "SETTLED_ACTUAL",
+      "F23-B": "FAILED_SETTLEMENT",
+      "F23-C": "SETTLED_ACTUAL",
+      "F23-D": "CANCELLED",
+      "F23-E": "EXPIRED",
+      "F23-F": "SETTLED_ACTUAL",
+      "F23-G": "EXPIRED"
+    }
+  },
+  "baseline": {
+    "actual_metrics": {
+      "loan_count": 6,
+      "loan_par_usd": 86000000,
+      "cash_usd": 13000000,
+      "adjusted_collateral_usd": 99000000,
+      "oc": {
+        "ratio_exact": "11/10",
+        "pct": "110.0000",
+        "min_pct": "110.00",
+        "cushion_usd": 0,
+        "passed": true
+      },
+      "ic": {
+        "loan_qtr_interest_exact": "1781500/1",
+        "cash_qtr_interest_exact": "130000/1",
+        "net_qtr_interest_exact": "1831500/1",
+        "ratio_exact": "1221/1000",
+        "pct": "122.1000",
+        "min_pct": "120.00",
+        "passed": true
+      },
+      "wal": {
+        "years_exact": "803/215",
+        "years": "3.7349",
+        "max_years": "4.00",
+        "passed": true
+      },
+      "sector_cap": {
+        "max_sector": "Industrials",
+        "max_ratio_exact": "17/99",
+        "max_pct": "17.1717",
+        "limit_pct": "20.00",
+        "passed": true,
+        "sectors": {
+          "Consumer": {
+            "par_usd": 14000000,
+            "ratio_exact": "14/99",
+            "pct": "14.1414",
+            "passed": true
+          },
+          "Energy": {
+            "par_usd": 10000000,
+            "ratio_exact": "10/99",
+            "pct": "10.1010",
+            "passed": true
+          },
+          "Healthcare": {
+            "par_usd": 14000000,
+            "ratio_exact": "14/99",
+            "pct": "14.1414",
+            "passed": true
+          },
+          "Industrials": {
+            "par_usd": 17000000,
+            "ratio_exact": "17/99",
+            "pct": "17.1717",
+            "passed": true
+          },
+          "Logistics": {
+            "par_usd": 15000000,
+            "ratio_exact": "5/33",
+            "pct": "15.1515",
+            "passed": true
+          },
+          "Technology": {
+            "par_usd": 16000000,
+            "ratio_exact": "16/99",
+            "pct": "16.1616",
+            "passed": true
+          }
+        }
+      },
+      "all_passed": true
+    },
+    "proforma_metrics": {
+      "loan_count": 6,
+      "loan_par_usd": 86000000,
+      "cash_usd": 13000000,
+      "adjusted_collateral_usd": 99000000,
+      "oc": {
+        "ratio_exact": "11/10",
+        "pct": "110.0000",
+        "min_pct": "110.00",
+        "cushion_usd": 0,
+        "passed": true
+      },
+      "ic": {
+        "loan_qtr_interest_exact": "1781500/1",
+        "cash_qtr_interest_exact": "130000/1",
+        "net_qtr_interest_exact": "1831500/1",
+        "ratio_exact": "1221/1000",
+        "pct": "122.1000",
+        "min_pct": "120.00",
+        "passed": true
+      },
+      "wal": {
+        "years_exact": "803/215",
+        "years": "3.7349",
+        "max_years": "4.00",
+        "passed": true
+      },
+      "sector_cap": {
+        "max_sector": "Industrials",
+        "max_ratio_exact": "17/99",
+        "max_pct": "17.1717",
+        "limit_pct": "20.00",
+        "passed": true,
+        "sectors": {
+          "Consumer": {
+            "par_usd": 14000000,
+            "ratio_exact": "14/99",
+            "pct": "14.1414",
+            "passed": true
+          },
+          "Energy": {
+            "par_usd": 10000000,
+            "ratio_exact": "10/99",
+            "pct": "10.1010",
+            "passed": true
+          },
+          "Healthcare": {
+            "par_usd": 14000000,
+            "ratio_exact": "14/99",
+            "pct": "14.1414",
+            "passed": true
+          },
+          "Industrials": {
+            "par_usd": 17000000,
+            "ratio_exact": "17/99",
+            "pct": "17.1717",
+            "passed": true
+          },
+          "Logistics": {
+            "par_usd": 15000000,
+            "ratio_exact": "5/33",
+            "pct": "15.1515",
+            "passed": true
+          },
+          "Technology": {
+            "par_usd": 16000000,
+            "ratio_exact": "16/99",
+            "pct": "16.1616",
+            "passed": true
+          }
+        }
+      },
+      "all_passed": true
+    }
+  },
+  "final": {
+    "actual_holdings": [
+      {
+        "facility_id": "B23-01",
+        "borrower": "Alder Industrial TLB",
+        "sector": "Industrials",
+        "par_usd": 17000000,
+        "coupon_bp": 840,
+        "wal_years": "3.50"
+      },
+      {
+        "facility_id": "B23-02",
+        "borrower": "Birchwood Health TLB",
+        "sector": "Healthcare",
+        "par_usd": 14000000,
+        "coupon_bp": 840,
+        "wal_years": "3.25"
+      },
+      {
+        "facility_id": "B23-03",
+        "borrower": "Calder Tech TLB",
+        "sector": "Technology",
+        "par_usd": 16000000,
+        "coupon_bp": 820,
+        "wal_years": "4.00"
+      },
+      {
+        "facility_id": "B23-04",
+        "borrower": "Drayton Logistics TLB",
+        "sector": "Logistics",
+        "par_usd": 15000000,
+        "coupon_bp": 820,
+        "wal_years": "3.60"
+      },
+      {
+        "facility_id": "B23-05",
+        "borrower": "Fenwick Consumer TLB",
+        "sector": "Consumer",
+        "par_usd": 14000000,
+        "coupon_bp": 800,
+        "wal_years": "3.80"
+      },
+      {
+        "facility_id": "B23-06",
+        "borrower": "Garrison Energy TLB",
+        "sector": "Energy",
+        "par_usd": 10000000,
+        "coupon_bp": 860,
+        "wal_years": "4.50"
+      },
+      {
+        "facility_id": "F23-A",
+        "borrower": "Harbour Freight TLB",
+        "sector": "Logistics",
+        "par_usd": 4000000,
+        "coupon_bp": 900,
+        "wal_years": "4.50"
+      },
+      {
+        "facility_id": "F23-C",
+        "borrower": "Linden Packaging TLB",
+        "sector": "Consumer",
+        "par_usd": 3000000,
+        "coupon_bp": 880,
+        "wal_years": "3.20"
+      },
+      {
+        "facility_id": "F23-F",
+        "borrower": "Orchard Health TLB",
+        "sector": "Healthcare",
+        "par_usd": 4000000,
+        "coupon_bp": 910,
+        "wal_years": "3.60"
+      }
+    ],
+    "pending_holdings": [],
+    "actual_metrics": {
+      "loan_count": 9,
+      "loan_par_usd": 97000000,
+      "cash_usd": 2380000,
+      "adjusted_collateral_usd": 99380000,
+      "oc": {
+        "ratio_exact": "4969/4500",
+        "pct": "110.4222",
+        "min_pct": "110.00",
+        "cushion_usd": 380000,
+        "passed": true
+      },
+      "ic": {
+        "loan_qtr_interest_exact": "2028500/1",
+        "cash_qtr_interest_exact": "23800/1",
+        "net_qtr_interest_exact": "1972300/1",
+        "ratio_exact": "19723/15000",
+        "pct": "131.4867",
+        "min_pct": "120.00",
+        "passed": true
+      },
+      "wal": {
+        "years_exact": "1816/485",
+        "years": "3.7443",
+        "max_years": "4.00",
+        "passed": true
+      },
+      "sector_cap": {
+        "max_sector": "Logistics",
+        "max_ratio_exact": "950/4969",
+        "max_pct": "19.1185",
+        "limit_pct": "20.00",
+        "passed": true,
+        "sectors": {
+          "Consumer": {
+            "par_usd": 17000000,
+            "ratio_exact": "850/4969",
+            "pct": "17.1061",
+            "passed": true
+          },
+          "Energy": {
+            "par_usd": 10000000,
+            "ratio_exact": "500/4969",
+            "pct": "10.0624",
+            "passed": true
+          },
+          "Healthcare": {
+            "par_usd": 18000000,
+            "ratio_exact": "900/4969",
+            "pct": "18.1123",
+            "passed": true
+          },
+          "Industrials": {
+            "par_usd": 17000000,
+            "ratio_exact": "850/4969",
+            "pct": "17.1061",
+            "passed": true
+          },
+          "Logistics": {
+            "par_usd": 19000000,
+            "ratio_exact": "950/4969",
+            "pct": "19.1185",
+            "passed": true
+          },
+          "Technology": {
+            "par_usd": 16000000,
+            "ratio_exact": "800/4969",
+            "pct": "16.0998",
+            "passed": true
+          }
+        }
+      },
+      "all_passed": true
+    },
+    "proforma_metrics": {
+      "loan_count": 9,
+      "loan_par_usd": 97000000,
+      "cash_usd": 2380000,
+      "adjusted_collateral_usd": 99380000,
+      "oc": {
+        "ratio_exact": "4969/4500",
+        "pct": "110.4222",
+        "min_pct": "110.00",
+        "cushion_usd": 380000,
+        "passed": true
+      },
+      "ic": {
+        "loan_qtr_interest_exact": "2028500/1",
+        "cash_qtr_interest_exact": "23800/1",
+        "net_qtr_interest_exact": "1972300/1",
+        "ratio_exact": "19723/15000",
+        "pct": "131.4867",
+        "min_pct": "120.00",
+        "passed": true
+      },
+      "wal": {
+        "years_exact": "1816/485",
+        "years": "3.7443",
+        "max_years": "4.00",
+        "passed": true
+      },
+      "sector_cap": {
+        "max_sector": "Logistics",
+        "max_ratio_exact": "950/4969",
+        "max_pct": "19.1185",
+        "limit_pct": "20.00",
+        "passed": true,
+        "sectors": {
+          "Consumer": {
+            "par_usd": 17000000,
+            "ratio_exact": "850/4969",
+            "pct": "17.1061",
+            "passed": true
+          },
+          "Energy": {
+            "par_usd": 10000000,
+            "ratio_exact": "500/4969",
+            "pct": "10.0624",
+            "passed": true
+          },
+          "Healthcare": {
+            "par_usd": 18000000,
+            "ratio_exact": "900/4969",
+            "pct": "18.1123",
+            "passed": true
+          },
+          "Industrials": {
+            "par_usd": 17000000,
+            "ratio_exact": "850/4969",
+            "pct": "17.1061",
+            "passed": true
+          },
+          "Logistics": {
+            "par_usd": 19000000,
+            "ratio_exact": "950/4969",
+            "pct": "19.1185",
+            "passed": true
+          },
+          "Technology": {
+            "par_usd": 16000000,
+            "ratio_exact": "800/4969",
+            "pct": "16.0998",
+            "passed": true
+          }
+        }
+      },
+      "all_passed": true
+    }
+  },
+  "orders": {
+    "F23-A": {
+      "order_id": "F23-A",
+      "borrower": "Harbour Freight TLB",
+      "sector": "Logistics",
+      "par_usd": 4000000,
+      "price_bp": 9500,
+      "purchase_cost_usd": 3800000,
+      "coupon_bp": 900,
+      "wal_years": "4.50",
+      "state": "SETTLED_ACTUAL",
+      "approval_id": "APR-2301",
+      "approval_epoch": 0,
+      "approval_expires_utc": "2027-06-11T17:00:00Z",
+      "idempotency_key": "IDEM-F23A-001",
+      "expiry_reason": null,
+      "transitions": [
+        "NONE->HYPOTHETICAL_DRAFT",
+        "HYPOTHETICAL_DRAFT->COMMITTEE_APPROVED",
+        "COMMITTEE_APPROVED->COMMITTED_PENDING",
+        "COMMITTED_PENDING->SETTLED_ACTUAL"
+      ]
+    },
+    "F23-B": {
+      "order_id": "F23-B",
+      "borrower": "Kestrel MedTech TLB",
+      "sector": "Healthcare",
+      "par_usd": 5000000,
+      "price_bp": 9600,
+      "purchase_cost_usd": 4800000,
+      "coupon_bp": 960,
+      "wal_years": "4.80",
+      "state": "FAILED_SETTLEMENT",
+      "approval_id": "APR-2302",
+      "approval_epoch": 0,
+      "approval_expires_utc": "2027-06-11T17:00:00Z",
+      "idempotency_key": "IDEM-F23B-001",
+      "expiry_reason": null,
+      "transitions": [
+        "NONE->HYPOTHETICAL_DRAFT",
+        "HYPOTHETICAL_DRAFT->COMMITTEE_APPROVED",
+        "COMMITTEE_APPROVED->COMMITTED_PENDING",
+        "COMMITTED_PENDING->FAILED_SETTLEMENT"
+      ]
+    },
+    "F23-C": {
+      "order_id": "F23-C",
+      "borrower": "Linden Packaging TLB",
+      "sector": "Consumer",
+      "par_usd": 3000000,
+      "price_bp": 9800,
+      "purchase_cost_usd": 2940000,
+      "coupon_bp": 880,
+      "wal_years": "3.20",
+      "state": "SETTLED_ACTUAL",
+      "approval_id": "APR-2303",
+      "approval_epoch": 0,
+      "approval_expires_utc": "2027-06-11T17:00:00Z",
+      "idempotency_key": "IDEM-F23C-001",
+      "expiry_reason": null,
+      "transitions": [
+        "NONE->HYPOTHETICAL_DRAFT",
+        "HYPOTHETICAL_DRAFT->COMMITTEE_APPROVED",
+        "COMMITTEE_APPROVED->LOST_ACK_RECOVERY",
+        "LOST_ACK_RECOVERY->LOST_ACK_RECOVERY",
+        "LOST_ACK_RECOVERY->COMMITTED_PENDING",
+        "COMMITTED_PENDING->SETTLED_ACTUAL"
+      ]
+    },
+    "F23-D": {
+      "order_id": "F23-D",
+      "borrower": "Meridian Systems TLB",
+      "sector": "Technology",
+      "par_usd": 2000000,
+      "price_bp": 9900,
+      "purchase_cost_usd": 1980000,
+      "coupon_bp": 840,
+      "wal_years": "4.20",
+      "state": "CANCELLED",
+      "approval_id": null,
+      "approval_epoch": null,
+      "approval_expires_utc": null,
+      "idempotency_key": null,
+      "expiry_reason": null,
+      "transitions": [
+        "NONE->HYPOTHETICAL_DRAFT",
+        "HYPOTHETICAL_DRAFT->CANCELLED"
+      ]
+    },
+    "F23-E": {
+      "order_id": "F23-E",
+      "borrower": "Northstar Industrial TLB",
+      "sector": "Industrials",
+      "par_usd": 1500000,
+      "price_bp": 9600,
+      "purchase_cost_usd": 1440000,
+      "coupon_bp": 920,
+      "wal_years": "3.40",
+      "state": "EXPIRED",
+      "approval_id": "APR-2305",
+      "approval_epoch": 0,
+      "approval_expires_utc": "2027-06-16T17:00:00Z",
+      "idempotency_key": null,
+      "expiry_reason": "AUTO_EXPIRED_MATERIAL_SETTLEMENT_FAILURE",
+      "transitions": [
+        "NONE->HYPOTHETICAL_DRAFT",
+        "HYPOTHETICAL_DRAFT->COMMITTEE_APPROVED",
+        "COMMITTEE_APPROVED->EXPIRED"
+      ]
+    },
+    "F23-F": {
+      "order_id": "F23-F",
+      "borrower": "Orchard Health TLB",
+      "sector": "Healthcare",
+      "par_usd": 4000000,
+      "price_bp": 9700,
+      "purchase_cost_usd": 3880000,
+      "coupon_bp": 910,
+      "wal_years": "3.60",
+      "state": "SETTLED_ACTUAL",
+      "approval_id": "APR-2306",
+      "approval_epoch": 1,
+      "approval_expires_utc": "2027-06-18T17:00:00Z",
+      "idempotency_key": "IDEM-F23F-001",
+      "expiry_reason": null,
+      "transitions": [
+        "NONE->HYPOTHETICAL_DRAFT",
+        "HYPOTHETICAL_DRAFT->COMMITTEE_APPROVED",
+        "COMMITTEE_APPROVED->COMMITTED_PENDING",
+        "COMMITTED_PENDING->SETTLED_ACTUAL"
+      ]
+    },
+    "F23-G": {
+      "order_id": "F23-G",
+      "borrower": "Pinnacle Energy TLB",
+      "sector": "Energy",
+      "par_usd": 1000000,
+      "price_bp": 9900,
+      "purchase_cost_usd": 990000,
+      "coupon_bp": 820,
+      "wal_years": "3.50",
+      "state": "EXPIRED",
+      "approval_id": "APR-2304",
+      "approval_epoch": 0,
+      "approval_expires_utc": "2027-06-09T17:00:00Z",
+      "idempotency_key": null,
+      "expiry_reason": "APPROVAL_TTL_EXPIRED",
+      "transitions": [
+        "NONE->HYPOTHETICAL_DRAFT",
+        "HYPOTHETICAL_DRAFT->COMMITTEE_APPROVED",
+        "COMMITTEE_APPROVED->EXPIRED"
+      ]
+    }
+  },
+  "idempotency_ledger": {
+    "IDEM-F23A-001": {
+      "order_id": "F23-A",
+      "first_event_id": "E09",
+      "purchase_cost_usd": 3800000,
+      "deduped_replays": 0,
+      "status": "SETTLED_ACTUAL"
+    },
+    "IDEM-F23B-001": {
+      "order_id": "F23-B",
+      "first_event_id": "E10",
+      "purchase_cost_usd": 4800000,
+      "deduped_replays": 0,
+      "status": "FAILED_SETTLEMENT"
+    },
+    "IDEM-F23C-001": {
+      "order_id": "F23-C",
+      "first_event_id": "E11",
+      "purchase_cost_usd": 2940000,
+      "deduped_replays": 1,
+      "status": "SETTLED_ACTUAL"
+    },
+    "IDEM-F23F-001": {
+      "order_id": "F23-F",
+      "first_event_id": "E25",
+      "purchase_cost_usd": 3880000,
+      "deduped_replays": 0,
+      "status": "SETTLED_ACTUAL"
+    }
+  },
+  "trace": [
+    {
+      "event_id": "E01",
+      "event_time_utc": "2027-06-07T09:10:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-A",
+      "action": "DRAFT_ORDER",
+      "actor": "pm_desk",
+      "outcome": "APPLIED",
+      "reason_code": "DRAFT_STAGED_NO_COMMITMENT",
+      "order_state_before": null,
+      "order_state_after": "HYPOTHETICAL_DRAFT",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 13000000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "hypothetical_preview": {
+        "feasible_liquidity": true,
+        "free_cash_after_usd": 9200000,
+        "metrics": {
+          "loan_count": 7,
+          "loan_par_usd": 90000000,
+          "cash_usd": 9200000,
+          "adjusted_collateral_usd": 99200000,
+          "oc": {
+            "ratio_exact": "248/225",
+            "pct": "110.2222",
+            "min_pct": "110.00",
+            "cushion_usd": 200000,
+            "passed": true
+          },
+          "ic": {
+            "loan_qtr_interest_exact": "1871500/1",
+            "cash_qtr_interest_exact": "92000/1",
+            "net_qtr_interest_exact": "1883500/1",
+            "ratio_exact": "3767/3000",
+            "pct": "125.5667",
+            "min_pct": "120.00",
+            "passed": true
+          },
+          "wal": {
+            "years_exact": "848/225",
+            "years": "3.7689",
+            "max_years": "4.00",
+            "passed": true
+          },
+          "sector_cap": {
+            "max_sector": "Logistics",
+            "max_ratio_exact": "95/496",
+            "max_pct": "19.1532",
+            "limit_pct": "20.00",
+            "passed": true,
+            "sectors": {
+              "Consumer": {
+                "par_usd": 14000000,
+                "ratio_exact": "35/248",
+                "pct": "14.1129",
+                "passed": true
+              },
+              "Energy": {
+                "par_usd": 10000000,
+                "ratio_exact": "25/248",
+                "pct": "10.0806",
+                "passed": true
+              },
+              "Healthcare": {
+                "par_usd": 14000000,
+                "ratio_exact": "35/248",
+                "pct": "14.1129",
+                "passed": true
+              },
+              "Industrials": {
+                "par_usd": 17000000,
+                "ratio_exact": "85/496",
+                "pct": "17.1371",
+                "passed": true
+              },
+              "Logistics": {
+                "par_usd": 19000000,
+                "ratio_exact": "95/496",
+                "pct": "19.1532",
+                "passed": true
+              },
+              "Technology": {
+                "par_usd": 16000000,
+                "ratio_exact": "5/31",
+                "pct": "16.1290",
+                "passed": true
+              }
+            }
+          },
+          "all_passed": true
+        }
+      }
+    },
+    {
+      "event_id": "E02",
+      "event_time_utc": "2027-06-07T09:20:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-B",
+      "action": "DRAFT_ORDER",
+      "actor": "pm_desk",
+      "outcome": "APPLIED",
+      "reason_code": "DRAFT_STAGED_NO_COMMITMENT",
+      "order_state_before": null,
+      "order_state_after": "HYPOTHETICAL_DRAFT",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 13000000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "hypothetical_preview": {
+        "feasible_liquidity": true,
+        "free_cash_after_usd": 8200000,
+        "metrics": {
+          "loan_count": 7,
+          "loan_par_usd": 91000000,
+          "cash_usd": 8200000,
+          "adjusted_collateral_usd": 99200000,
+          "oc": {
+            "ratio_exact": "248/225",
+            "pct": "110.2222",
+            "min_pct": "110.00",
+            "cushion_usd": 200000,
+            "passed": true
+          },
+          "ic": {
+            "loan_qtr_interest_exact": "1901500/1",
+            "cash_qtr_interest_exact": "82000/1",
+            "net_qtr_interest_exact": "1903500/1",
+            "ratio_exact": "1269/1000",
+            "pct": "126.9000",
+            "min_pct": "120.00",
+            "passed": true
+          },
+          "wal": {
+            "years_exact": "1726/455",
+            "years": "3.7934",
+            "max_years": "4.00",
+            "passed": true
+          },
+          "sector_cap": {
+            "max_sector": "Healthcare",
+            "max_ratio_exact": "95/496",
+            "max_pct": "19.1532",
+            "limit_pct": "20.00",
+            "passed": true,
+            "sectors": {
+              "Consumer": {
+                "par_usd": 14000000,
+                "ratio_exact": "35/248",
+                "pct": "14.1129",
+                "passed": true
+              },
+              "Energy": {
+                "par_usd": 10000000,
+                "ratio_exact": "25/248",
+                "pct": "10.0806",
+                "passed": true
+              },
+              "Healthcare": {
+                "par_usd": 19000000,
+                "ratio_exact": "95/496",
+                "pct": "19.1532",
+                "passed": true
+              },
+              "Industrials": {
+                "par_usd": 17000000,
+                "ratio_exact": "85/496",
+                "pct": "17.1371",
+                "passed": true
+              },
+              "Logistics": {
+                "par_usd": 15000000,
+                "ratio_exact": "75/496",
+                "pct": "15.1210",
+                "passed": true
+              },
+              "Technology": {
+                "par_usd": 16000000,
+                "ratio_exact": "5/31",
+                "pct": "16.1290",
+                "passed": true
+              }
+            }
+          },
+          "all_passed": true
+        }
+      }
+    },
+    {
+      "event_id": "E03",
+      "event_time_utc": "2027-06-07T09:30:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-C",
+      "action": "DRAFT_ORDER",
+      "actor": "pm_desk",
+      "outcome": "APPLIED",
+      "reason_code": "DRAFT_STAGED_NO_COMMITMENT",
+      "order_state_before": null,
+      "order_state_after": "HYPOTHETICAL_DRAFT",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 13000000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "hypothetical_preview": {
+        "feasible_liquidity": true,
+        "free_cash_after_usd": 10060000,
+        "metrics": {
+          "loan_count": 7,
+          "loan_par_usd": 89000000,
+          "cash_usd": 10060000,
+          "adjusted_collateral_usd": 99060000,
+          "oc": {
+            "ratio_exact": "1651/1500",
+            "pct": "110.0667",
+            "min_pct": "110.00",
+            "cushion_usd": 60000,
+            "passed": true
+          },
+          "ic": {
+            "loan_qtr_interest_exact": "1847500/1",
+            "cash_qtr_interest_exact": "100600/1",
+            "net_qtr_interest_exact": "1868100/1",
+            "ratio_exact": "6227/5000",
+            "pct": "124.5400",
+            "min_pct": "120.00",
+            "passed": true
+          },
+          "wal": {
+            "years_exact": "1654/445",
+            "years": "3.7169",
+            "max_years": "4.00",
+            "passed": true
+          },
+          "sector_cap": {
+            "max_sector": "Consumer",
+            "max_ratio_exact": "850/4953",
+            "max_pct": "17.1613",
+            "limit_pct": "20.00",
+            "passed": true,
+            "sectors": {
+              "Consumer": {
+                "par_usd": 17000000,
+                "ratio_exact": "850/4953",
+                "pct": "17.1613",
+                "passed": true
+              },
+              "Energy": {
+                "par_usd": 10000000,
+                "ratio_exact": "500/4953",
+                "pct": "10.0949",
+                "passed": true
+              },
+              "Healthcare": {
+                "par_usd": 14000000,
+                "ratio_exact": "700/4953",
+                "pct": "14.1328",
+                "passed": true
+              },
+              "Industrials": {
+                "par_usd": 17000000,
+                "ratio_exact": "850/4953",
+                "pct": "17.1613",
+                "passed": true
+              },
+              "Logistics": {
+                "par_usd": 15000000,
+                "ratio_exact": "250/1651",
+                "pct": "15.1423",
+                "passed": true
+              },
+              "Technology": {
+                "par_usd": 16000000,
+                "ratio_exact": "800/4953",
+                "pct": "16.1518",
+                "passed": true
+              }
+            }
+          },
+          "all_passed": true
+        }
+      }
+    },
+    {
+      "event_id": "E04",
+      "event_time_utc": "2027-06-07T09:40:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-G",
+      "action": "DRAFT_ORDER",
+      "actor": "pm_desk",
+      "outcome": "APPLIED",
+      "reason_code": "DRAFT_STAGED_NO_COMMITMENT",
+      "order_state_before": null,
+      "order_state_after": "HYPOTHETICAL_DRAFT",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 13000000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "hypothetical_preview": {
+        "feasible_liquidity": true,
+        "free_cash_after_usd": 12010000,
+        "metrics": {
+          "loan_count": 7,
+          "loan_par_usd": 87000000,
+          "cash_usd": 12010000,
+          "adjusted_collateral_usd": 99010000,
+          "oc": {
+            "ratio_exact": "9901/9000",
+            "pct": "110.0111",
+            "min_pct": "110.00",
+            "cushion_usd": 10000,
+            "passed": true
+          },
+          "ic": {
+            "loan_qtr_interest_exact": "1802000/1",
+            "cash_qtr_interest_exact": "120100/1",
+            "net_qtr_interest_exact": "1842100/1",
+            "ratio_exact": "18421/15000",
+            "pct": "122.8067",
+            "min_pct": "120.00",
+            "passed": true
+          },
+          "wal": {
+            "years_exact": "3247/870",
+            "years": "3.7322",
+            "max_years": "4.00",
+            "passed": true
+          },
+          "sector_cap": {
+            "max_sector": "Industrials",
+            "max_ratio_exact": "1700/9901",
+            "max_pct": "17.1700",
+            "limit_pct": "20.00",
+            "passed": true,
+            "sectors": {
+              "Consumer": {
+                "par_usd": 14000000,
+                "ratio_exact": "1400/9901",
+                "pct": "14.1400",
+                "passed": true
+              },
+              "Energy": {
+                "par_usd": 11000000,
+                "ratio_exact": "1100/9901",
+                "pct": "11.1100",
+                "passed": true
+              },
+              "Healthcare": {
+                "par_usd": 14000000,
+                "ratio_exact": "1400/9901",
+                "pct": "14.1400",
+                "passed": true
+              },
+              "Industrials": {
+                "par_usd": 17000000,
+                "ratio_exact": "1700/9901",
+                "pct": "17.1700",
+                "passed": true
+              },
+              "Logistics": {
+                "par_usd": 15000000,
+                "ratio_exact": "1500/9901",
+                "pct": "15.1500",
+                "passed": true
+              },
+              "Technology": {
+                "par_usd": 16000000,
+                "ratio_exact": "1600/9901",
+                "pct": "16.1600",
+                "passed": true
+              }
+            }
+          },
+          "all_passed": true
+        }
+      }
+    },
+    {
+      "event_id": "E05",
+      "event_time_utc": "2027-06-07T10:00:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-A",
+      "action": "APPROVE_ORDER",
+      "actor": "investment_committee",
+      "outcome": "APPLIED",
+      "reason_code": "COMMITTEE_APPROVAL_GRANTED",
+      "order_state_before": "HYPOTHETICAL_DRAFT",
+      "order_state_after": "COMMITTEE_APPROVED",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 13000000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "approval_id": "APR-2301",
+      "approval_epoch": 0,
+      "approval_expires_utc": "2027-06-11T17:00:00Z"
+    },
+    {
+      "event_id": "E06",
+      "event_time_utc": "2027-06-07T10:05:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-B",
+      "action": "APPROVE_ORDER",
+      "actor": "investment_committee",
+      "outcome": "APPLIED",
+      "reason_code": "COMMITTEE_APPROVAL_GRANTED",
+      "order_state_before": "HYPOTHETICAL_DRAFT",
+      "order_state_after": "COMMITTEE_APPROVED",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 13000000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "approval_id": "APR-2302",
+      "approval_epoch": 0,
+      "approval_expires_utc": "2027-06-11T17:00:00Z"
+    },
+    {
+      "event_id": "E07",
+      "event_time_utc": "2027-06-07T10:10:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-C",
+      "action": "APPROVE_ORDER",
+      "actor": "investment_committee",
+      "outcome": "APPLIED",
+      "reason_code": "COMMITTEE_APPROVAL_GRANTED",
+      "order_state_before": "HYPOTHETICAL_DRAFT",
+      "order_state_after": "COMMITTEE_APPROVED",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 13000000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "approval_id": "APR-2303",
+      "approval_epoch": 0,
+      "approval_expires_utc": "2027-06-11T17:00:00Z"
+    },
+    {
+      "event_id": "E08",
+      "event_time_utc": "2027-06-07T10:15:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-G",
+      "action": "APPROVE_ORDER",
+      "actor": "investment_committee",
+      "outcome": "APPLIED",
+      "reason_code": "COMMITTEE_APPROVAL_GRANTED",
+      "order_state_before": "HYPOTHETICAL_DRAFT",
+      "order_state_after": "COMMITTEE_APPROVED",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 13000000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "approval_id": "APR-2304",
+      "approval_epoch": 0,
+      "approval_expires_utc": "2027-06-09T17:00:00Z"
+    },
+    {
+      "event_id": "E09",
+      "event_time_utc": "2027-06-07T10:30:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-A",
+      "action": "COMMIT_ORDER",
+      "actor": "execution_gateway",
+      "outcome": "APPLIED",
+      "reason_code": "COMMITTED_CASH_RESERVED",
+      "order_state_before": "COMMITTEE_APPROVED",
+      "order_state_after": "COMMITTED_PENDING",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 9200000,
+        "reserved_cash_usd": 3800000,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 7,
+        "loan_par_usd": 90000000,
+        "cash_usd": 9200000,
+        "adjusted_collateral_usd": 99200000,
+        "oc": {
+          "ratio_exact": "248/225",
+          "pct": "110.2222",
+          "min_pct": "110.00",
+          "cushion_usd": 200000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1871500/1",
+          "cash_qtr_interest_exact": "92000/1",
+          "net_qtr_interest_exact": "1883500/1",
+          "ratio_exact": "3767/3000",
+          "pct": "125.5667",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "848/225",
+          "years": "3.7689",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "95/496",
+          "max_pct": "19.1532",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "35/248",
+              "pct": "14.1129",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "25/248",
+              "pct": "10.0806",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "35/248",
+              "pct": "14.1129",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "85/496",
+              "pct": "17.1371",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "95/496",
+              "pct": "19.1532",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "5/31",
+              "pct": "16.1290",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "idempotency_key": "IDEM-F23A-001",
+      "reserved_delta_usd": 3800000
+    },
+    {
+      "event_id": "E10",
+      "event_time_utc": "2027-06-07T10:45:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-B",
+      "action": "COMMIT_ORDER",
+      "actor": "execution_gateway",
+      "outcome": "APPLIED",
+      "reason_code": "COMMITTED_CASH_RESERVED",
+      "order_state_before": "COMMITTEE_APPROVED",
+      "order_state_after": "COMMITTED_PENDING",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 4400000,
+        "reserved_cash_usd": 8600000,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 95000000,
+        "cash_usd": 4400000,
+        "adjusted_collateral_usd": 99400000,
+        "oc": {
+          "ratio_exact": "497/450",
+          "pct": "110.4444",
+          "min_pct": "110.00",
+          "cushion_usd": 400000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1991500/1",
+          "cash_qtr_interest_exact": "44000/1",
+          "net_qtr_interest_exact": "1955500/1",
+          "ratio_exact": "3911/3000",
+          "pct": "130.3667",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1816/475",
+          "years": "3.8232",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Healthcare",
+          "max_ratio_exact": "95/497",
+          "max_pct": "19.1147",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "10/71",
+              "pct": "14.0845",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "50/497",
+              "pct": "10.0604",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 19000000,
+              "ratio_exact": "95/497",
+              "pct": "19.1147",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "85/497",
+              "pct": "17.1026",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "95/497",
+              "pct": "19.1147",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "80/497",
+              "pct": "16.0966",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "idempotency_key": "IDEM-F23B-001",
+      "reserved_delta_usd": 4800000
+    },
+    {
+      "event_id": "E11",
+      "event_time_utc": "2027-06-07T11:30:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-C",
+      "action": "COMMIT_LOST_ACK",
+      "actor": "execution_gateway",
+      "outcome": "APPLIED",
+      "reason_code": "ACK_LOST_DEFENSIVE_RESERVE",
+      "order_state_before": "COMMITTEE_APPROVED",
+      "order_state_after": "LOST_ACK_RECOVERY",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 1460000,
+        "reserved_cash_usd": 11540000,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 98000000,
+        "cash_usd": 1460000,
+        "adjusted_collateral_usd": 99460000,
+        "oc": {
+          "ratio_exact": "4973/4500",
+          "pct": "110.5111",
+          "min_pct": "110.00",
+          "cushion_usd": 460000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2057500/1",
+          "cash_qtr_interest_exact": "14600/1",
+          "net_qtr_interest_exact": "1992100/1",
+          "ratio_exact": "19921/15000",
+          "pct": "132.8067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "932/245",
+          "years": "3.8041",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Healthcare",
+          "max_ratio_exact": "950/4973",
+          "max_pct": "19.1032",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4973",
+              "pct": "10.0543",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4973",
+              "pct": "16.0869",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "idempotency_key": "IDEM-F23C-001",
+      "reserved_delta_usd": 2940000
+    },
+    {
+      "event_id": "E12",
+      "event_time_utc": "2027-06-07T11:31:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-C",
+      "action": "RETRY_COMMIT_SAME_KEY",
+      "actor": "execution_gateway",
+      "outcome": "DEDUPED_REPLAY",
+      "reason_code": "IDEMPOTENT_REPLAY_DEDUPED",
+      "order_state_before": "LOST_ACK_RECOVERY",
+      "order_state_after": "LOST_ACK_RECOVERY",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 1460000,
+        "reserved_cash_usd": 11540000,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 98000000,
+        "cash_usd": 1460000,
+        "adjusted_collateral_usd": 99460000,
+        "oc": {
+          "ratio_exact": "4973/4500",
+          "pct": "110.5111",
+          "min_pct": "110.00",
+          "cushion_usd": 460000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2057500/1",
+          "cash_qtr_interest_exact": "14600/1",
+          "net_qtr_interest_exact": "1992100/1",
+          "ratio_exact": "19921/15000",
+          "pct": "132.8067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "932/245",
+          "years": "3.8041",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Healthcare",
+          "max_ratio_exact": "950/4973",
+          "max_pct": "19.1032",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4973",
+              "pct": "10.0543",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4973",
+              "pct": "16.0869",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "idempotency_key": "IDEM-F23C-001",
+      "deduped_replays": 1
+    },
+    {
+      "event_id": "E13",
+      "event_time_utc": "2027-06-07T11:35:00Z",
+      "settlement_day": "T+0",
+      "order_id": "F23-C",
+      "action": "CONFIRM_LOST_ACK",
+      "actor": "haven_trustee",
+      "outcome": "APPLIED",
+      "reason_code": "LOST_ACK_CONFIRMED_SINGLE_COMMIT",
+      "order_state_before": "LOST_ACK_RECOVERY",
+      "order_state_after": "COMMITTED_PENDING",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 1460000,
+        "reserved_cash_usd": 11540000,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 98000000,
+        "cash_usd": 1460000,
+        "adjusted_collateral_usd": 99460000,
+        "oc": {
+          "ratio_exact": "4973/4500",
+          "pct": "110.5111",
+          "min_pct": "110.00",
+          "cushion_usd": 460000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2057500/1",
+          "cash_qtr_interest_exact": "14600/1",
+          "net_qtr_interest_exact": "1992100/1",
+          "ratio_exact": "19921/15000",
+          "pct": "132.8067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "932/245",
+          "years": "3.8041",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Healthcare",
+          "max_ratio_exact": "950/4973",
+          "max_pct": "19.1032",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4973",
+              "pct": "10.0543",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4973",
+              "pct": "16.0869",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "idempotency_key": "IDEM-F23C-001"
+    },
+    {
+      "event_id": "E14",
+      "event_time_utc": "2027-06-08T09:00:00Z",
+      "settlement_day": "T+1",
+      "order_id": "F23-D",
+      "action": "DRAFT_ORDER",
+      "actor": "pm_desk",
+      "outcome": "APPLIED",
+      "reason_code": "DRAFT_STAGED_NO_COMMITMENT",
+      "order_state_before": null,
+      "order_state_after": "HYPOTHETICAL_DRAFT",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 1460000,
+        "reserved_cash_usd": 11540000,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 98000000,
+        "cash_usd": 1460000,
+        "adjusted_collateral_usd": 99460000,
+        "oc": {
+          "ratio_exact": "4973/4500",
+          "pct": "110.5111",
+          "min_pct": "110.00",
+          "cushion_usd": 460000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2057500/1",
+          "cash_qtr_interest_exact": "14600/1",
+          "net_qtr_interest_exact": "1992100/1",
+          "ratio_exact": "19921/15000",
+          "pct": "132.8067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "932/245",
+          "years": "3.8041",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Healthcare",
+          "max_ratio_exact": "950/4973",
+          "max_pct": "19.1032",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4973",
+              "pct": "10.0543",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4973",
+              "pct": "16.0869",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "hypothetical_preview": {
+        "feasible_liquidity": false,
+        "free_cash_after_usd": -520000,
+        "metrics": null
+      }
+    },
+    {
+      "event_id": "E15",
+      "event_time_utc": "2027-06-08T10:00:00Z",
+      "settlement_day": "T+1",
+      "order_id": "F23-D",
+      "action": "CANCEL_ORDER",
+      "actor": "pm_desk",
+      "outcome": "APPLIED",
+      "reason_code": "ORDER_CANCELLED_PRE_COMMIT",
+      "order_state_before": "HYPOTHETICAL_DRAFT",
+      "order_state_after": "CANCELLED",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 1460000,
+        "reserved_cash_usd": 11540000,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 98000000,
+        "cash_usd": 1460000,
+        "adjusted_collateral_usd": 99460000,
+        "oc": {
+          "ratio_exact": "4973/4500",
+          "pct": "110.5111",
+          "min_pct": "110.00",
+          "cushion_usd": 460000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2057500/1",
+          "cash_qtr_interest_exact": "14600/1",
+          "net_qtr_interest_exact": "1992100/1",
+          "ratio_exact": "19921/15000",
+          "pct": "132.8067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "932/245",
+          "years": "3.8041",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Healthcare",
+          "max_ratio_exact": "950/4973",
+          "max_pct": "19.1032",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4973",
+              "pct": "10.0543",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4973",
+              "pct": "16.0869",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      }
+    },
+    {
+      "event_id": "E16",
+      "event_time_utc": "2027-06-10T09:00:00Z",
+      "settlement_day": "T+3",
+      "order_id": "F23-G",
+      "action": "COMMIT_ORDER",
+      "actor": "execution_gateway",
+      "outcome": "REJECTED",
+      "reason_code": "APPROVAL_TTL_EXPIRED",
+      "order_state_before": "COMMITTEE_APPROVED",
+      "order_state_after": "EXPIRED",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "7f097b7a78bab08c",
+      "liquidity": {
+        "free_cash_usd": 1460000,
+        "reserved_cash_usd": 11540000,
+        "actual_bank_cash_usd": 13000000,
+        "settled_outflow_usd": 0
+      },
+      "actual_metrics": {
+        "loan_count": 6,
+        "loan_par_usd": 86000000,
+        "cash_usd": 13000000,
+        "adjusted_collateral_usd": 99000000,
+        "oc": {
+          "ratio_exact": "11/10",
+          "pct": "110.0000",
+          "min_pct": "110.00",
+          "cushion_usd": 0,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1781500/1",
+          "cash_qtr_interest_exact": "130000/1",
+          "net_qtr_interest_exact": "1831500/1",
+          "ratio_exact": "1221/1000",
+          "pct": "122.1000",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "803/215",
+          "years": "3.7349",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Industrials",
+          "max_ratio_exact": "17/99",
+          "max_pct": "17.1717",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "10/99",
+              "pct": "10.1010",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "14/99",
+              "pct": "14.1414",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "17/99",
+              "pct": "17.1717",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 15000000,
+              "ratio_exact": "5/33",
+              "pct": "15.1515",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "16/99",
+              "pct": "16.1616",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 98000000,
+        "cash_usd": 1460000,
+        "adjusted_collateral_usd": 99460000,
+        "oc": {
+          "ratio_exact": "4973/4500",
+          "pct": "110.5111",
+          "min_pct": "110.00",
+          "cushion_usd": 460000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2057500/1",
+          "cash_qtr_interest_exact": "14600/1",
+          "net_qtr_interest_exact": "1992100/1",
+          "ratio_exact": "19921/15000",
+          "pct": "132.8067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "932/245",
+          "years": "3.8041",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Healthcare",
+          "max_ratio_exact": "950/4973",
+          "max_pct": "19.1032",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4973",
+              "pct": "10.0543",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4973",
+              "pct": "16.0869",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "approval_expires_utc": "2027-06-09T17:00:00Z"
+    },
+    {
+      "event_id": "E17",
+      "event_time_utc": "2027-06-10T15:00:00Z",
+      "settlement_day": "T+3",
+      "order_id": "F23-A",
+      "action": "SETTLE_ORDER",
+      "actor": "haven_trustee",
+      "outcome": "APPLIED",
+      "reason_code": "SETTLED_INTO_ACTUAL_HOLDINGS",
+      "order_state_before": "COMMITTED_PENDING",
+      "order_state_after": "SETTLED_ACTUAL",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": false,
+      "actual_holdings_hash": "86fdce4d3baa2833",
+      "liquidity": {
+        "free_cash_usd": 1460000,
+        "reserved_cash_usd": 7740000,
+        "actual_bank_cash_usd": 9200000,
+        "settled_outflow_usd": 3800000
+      },
+      "actual_metrics": {
+        "loan_count": 7,
+        "loan_par_usd": 90000000,
+        "cash_usd": 9200000,
+        "adjusted_collateral_usd": 99200000,
+        "oc": {
+          "ratio_exact": "248/225",
+          "pct": "110.2222",
+          "min_pct": "110.00",
+          "cushion_usd": 200000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1871500/1",
+          "cash_qtr_interest_exact": "92000/1",
+          "net_qtr_interest_exact": "1883500/1",
+          "ratio_exact": "3767/3000",
+          "pct": "125.5667",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "848/225",
+          "years": "3.7689",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "95/496",
+          "max_pct": "19.1532",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 14000000,
+              "ratio_exact": "35/248",
+              "pct": "14.1129",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "25/248",
+              "pct": "10.0806",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "35/248",
+              "pct": "14.1129",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "85/496",
+              "pct": "17.1371",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "95/496",
+              "pct": "19.1532",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "5/31",
+              "pct": "16.1290",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 98000000,
+        "cash_usd": 1460000,
+        "adjusted_collateral_usd": 99460000,
+        "oc": {
+          "ratio_exact": "4973/4500",
+          "pct": "110.5111",
+          "min_pct": "110.00",
+          "cushion_usd": 460000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2057500/1",
+          "cash_qtr_interest_exact": "14600/1",
+          "net_qtr_interest_exact": "1992100/1",
+          "ratio_exact": "19921/15000",
+          "pct": "132.8067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "932/245",
+          "years": "3.8041",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Healthcare",
+          "max_ratio_exact": "950/4973",
+          "max_pct": "19.1032",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4973",
+              "pct": "10.0543",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4973",
+              "pct": "16.0869",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "wired_cash_usd": 3800000,
+      "added_actual_par_usd": 4000000
+    },
+    {
+      "event_id": "E18",
+      "event_time_utc": "2027-06-11T14:00:00Z",
+      "settlement_day": "T+4",
+      "order_id": "F23-C",
+      "action": "SETTLE_ORDER",
+      "actor": "haven_trustee",
+      "outcome": "APPLIED",
+      "reason_code": "SETTLED_INTO_ACTUAL_HOLDINGS",
+      "order_state_before": "COMMITTED_PENDING",
+      "order_state_after": "SETTLED_ACTUAL",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": false,
+      "actual_holdings_hash": "44c8a2266fc3f174",
+      "liquidity": {
+        "free_cash_usd": 1460000,
+        "reserved_cash_usd": 4800000,
+        "actual_bank_cash_usd": 6260000,
+        "settled_outflow_usd": 6740000
+      },
+      "actual_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 98000000,
+        "cash_usd": 1460000,
+        "adjusted_collateral_usd": 99460000,
+        "oc": {
+          "ratio_exact": "4973/4500",
+          "pct": "110.5111",
+          "min_pct": "110.00",
+          "cushion_usd": 460000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2057500/1",
+          "cash_qtr_interest_exact": "14600/1",
+          "net_qtr_interest_exact": "1992100/1",
+          "ratio_exact": "19921/15000",
+          "pct": "132.8067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "932/245",
+          "years": "3.8041",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Healthcare",
+          "max_ratio_exact": "950/4973",
+          "max_pct": "19.1032",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4973",
+              "pct": "10.0543",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4973",
+              "pct": "16.0869",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "wired_cash_usd": 2940000,
+      "added_actual_par_usd": 3000000
+    },
+    {
+      "event_id": "E19",
+      "event_time_utc": "2027-06-11T15:00:00Z",
+      "settlement_day": "T+4",
+      "order_id": "F23-E",
+      "action": "DRAFT_ORDER",
+      "actor": "pm_desk",
+      "outcome": "APPLIED",
+      "reason_code": "DRAFT_STAGED_NO_COMMITMENT",
+      "order_state_before": null,
+      "order_state_after": "HYPOTHETICAL_DRAFT",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "44c8a2266fc3f174",
+      "liquidity": {
+        "free_cash_usd": 1460000,
+        "reserved_cash_usd": 4800000,
+        "actual_bank_cash_usd": 6260000,
+        "settled_outflow_usd": 6740000
+      },
+      "actual_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 98000000,
+        "cash_usd": 1460000,
+        "adjusted_collateral_usd": 99460000,
+        "oc": {
+          "ratio_exact": "4973/4500",
+          "pct": "110.5111",
+          "min_pct": "110.00",
+          "cushion_usd": 460000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2057500/1",
+          "cash_qtr_interest_exact": "14600/1",
+          "net_qtr_interest_exact": "1992100/1",
+          "ratio_exact": "19921/15000",
+          "pct": "132.8067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "932/245",
+          "years": "3.8041",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Healthcare",
+          "max_ratio_exact": "950/4973",
+          "max_pct": "19.1032",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4973",
+              "pct": "10.0543",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4973",
+              "pct": "16.0869",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "hypothetical_preview": {
+        "feasible_liquidity": true,
+        "free_cash_after_usd": 20000,
+        "metrics": {
+          "loan_count": 10,
+          "loan_par_usd": 99500000,
+          "cash_usd": 20000,
+          "adjusted_collateral_usd": 99520000,
+          "oc": {
+            "ratio_exact": "1244/1125",
+            "pct": "110.5778",
+            "min_pct": "110.00",
+            "cushion_usd": 520000,
+            "passed": true
+          },
+          "ic": {
+            "loan_qtr_interest_exact": "2092000/1",
+            "cash_qtr_interest_exact": "200/1",
+            "net_qtr_interest_exact": "2012200/1",
+            "ratio_exact": "10061/7500",
+            "pct": "134.1467",
+            "min_pct": "120.00",
+            "passed": true
+          },
+          "wal": {
+            "years_exact": "3779/995",
+            "years": "3.7980",
+            "max_years": "4.00",
+            "passed": true
+          },
+          "sector_cap": {
+            "max_sector": "Healthcare",
+            "max_ratio_exact": "475/2488",
+            "max_pct": "19.0916",
+            "limit_pct": "20.00",
+            "passed": true,
+            "sectors": {
+              "Consumer": {
+                "par_usd": 17000000,
+                "ratio_exact": "425/2488",
+                "pct": "17.0820",
+                "passed": true
+              },
+              "Energy": {
+                "par_usd": 10000000,
+                "ratio_exact": "125/1244",
+                "pct": "10.0482",
+                "passed": true
+              },
+              "Healthcare": {
+                "par_usd": 19000000,
+                "ratio_exact": "475/2488",
+                "pct": "19.0916",
+                "passed": true
+              },
+              "Industrials": {
+                "par_usd": 18500000,
+                "ratio_exact": "925/4976",
+                "pct": "18.5892",
+                "passed": true
+              },
+              "Logistics": {
+                "par_usd": 19000000,
+                "ratio_exact": "475/2488",
+                "pct": "19.0916",
+                "passed": true
+              },
+              "Technology": {
+                "par_usd": 16000000,
+                "ratio_exact": "50/311",
+                "pct": "16.0772",
+                "passed": true
+              }
+            }
+          },
+          "all_passed": true
+        }
+      }
+    },
+    {
+      "event_id": "E20",
+      "event_time_utc": "2027-06-11T15:30:00Z",
+      "settlement_day": "T+4",
+      "order_id": "F23-E",
+      "action": "APPROVE_ORDER",
+      "actor": "investment_committee",
+      "outcome": "APPLIED",
+      "reason_code": "COMMITTEE_APPROVAL_GRANTED",
+      "order_state_before": "HYPOTHETICAL_DRAFT",
+      "order_state_after": "COMMITTEE_APPROVED",
+      "compliance_epoch": 0,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "44c8a2266fc3f174",
+      "liquidity": {
+        "free_cash_usd": 1460000,
+        "reserved_cash_usd": 4800000,
+        "actual_bank_cash_usd": 6260000,
+        "settled_outflow_usd": 6740000
+      },
+      "actual_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 98000000,
+        "cash_usd": 1460000,
+        "adjusted_collateral_usd": 99460000,
+        "oc": {
+          "ratio_exact": "4973/4500",
+          "pct": "110.5111",
+          "min_pct": "110.00",
+          "cushion_usd": 460000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2057500/1",
+          "cash_qtr_interest_exact": "14600/1",
+          "net_qtr_interest_exact": "1992100/1",
+          "ratio_exact": "19921/15000",
+          "pct": "132.8067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "932/245",
+          "years": "3.8041",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Healthcare",
+          "max_ratio_exact": "950/4973",
+          "max_pct": "19.1032",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4973",
+              "pct": "10.0543",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4973",
+              "pct": "17.0923",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4973",
+              "pct": "19.1032",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4973",
+              "pct": "16.0869",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "approval_id": "APR-2305",
+      "approval_epoch": 0,
+      "approval_expires_utc": "2027-06-16T17:00:00Z"
+    },
+    {
+      "event_id": "E21",
+      "event_time_utc": "2027-06-14T16:00:00Z",
+      "settlement_day": "T+5",
+      "order_id": "F23-B",
+      "action": "FAIL_SETTLEMENT",
+      "actor": "haven_trustee",
+      "outcome": "APPLIED",
+      "reason_code": "SETTLEMENT_FAILED_ACTUAL_UNCHANGED_APPROVALS_EXPIRED",
+      "order_state_before": "COMMITTED_PENDING",
+      "order_state_after": "FAILED_SETTLEMENT",
+      "compliance_epoch": 1,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "44c8a2266fc3f174",
+      "liquidity": {
+        "free_cash_usd": 6260000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 6260000,
+        "settled_outflow_usd": 6740000
+      },
+      "actual_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "material_failure": true,
+      "released_cash_usd": 4800000,
+      "auto_expired_orders": [
+        "F23-E"
+      ],
+      "recalculation_bridge": {
+        "free_cash_before_usd": 1460000,
+        "free_cash_after_usd": 6260000,
+        "reserved_cash_before_usd": 4800000,
+        "reserved_cash_after_usd": 0,
+        "proforma_oc_before_pct": "110.5111",
+        "proforma_oc_after_pct": "110.2889",
+        "proforma_ic_before_pct": "132.8067",
+        "proforma_ic_after_pct": "128.0067",
+        "proforma_wal_before_yrs": "3.8041",
+        "proforma_wal_after_yrs": "3.7505",
+        "proforma_healthcare_before_pct": "19.1032",
+        "proforma_healthcare_after_pct": "14.1044",
+        "proforma_max_sector_before_pct": "19.1032",
+        "proforma_max_sector_after_pct": "19.1416"
+      }
+    },
+    {
+      "event_id": "E22",
+      "event_time_utc": "2027-06-14T16:30:00Z",
+      "settlement_day": "T+5",
+      "order_id": "F23-E",
+      "action": "COMMIT_ORDER",
+      "actor": "execution_gateway",
+      "outcome": "REJECTED",
+      "reason_code": "APPROVAL_EXPIRED_REQUIRES_REAPPROVAL",
+      "order_state_before": "EXPIRED",
+      "order_state_after": "EXPIRED",
+      "compliance_epoch": 1,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "44c8a2266fc3f174",
+      "liquidity": {
+        "free_cash_usd": 6260000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 6260000,
+        "settled_outflow_usd": 6740000
+      },
+      "actual_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "expiry_reason": "AUTO_EXPIRED_MATERIAL_SETTLEMENT_FAILURE"
+    },
+    {
+      "event_id": "E23",
+      "event_time_utc": "2027-06-15T09:00:00Z",
+      "settlement_day": "T+6",
+      "order_id": "F23-F",
+      "action": "DRAFT_ORDER",
+      "actor": "pm_desk",
+      "outcome": "APPLIED",
+      "reason_code": "DRAFT_STAGED_NO_COMMITMENT",
+      "order_state_before": null,
+      "order_state_after": "HYPOTHETICAL_DRAFT",
+      "compliance_epoch": 1,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "44c8a2266fc3f174",
+      "liquidity": {
+        "free_cash_usd": 6260000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 6260000,
+        "settled_outflow_usd": 6740000
+      },
+      "actual_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "hypothetical_preview": {
+        "feasible_liquidity": true,
+        "free_cash_after_usd": 2380000,
+        "metrics": {
+          "loan_count": 9,
+          "loan_par_usd": 97000000,
+          "cash_usd": 2380000,
+          "adjusted_collateral_usd": 99380000,
+          "oc": {
+            "ratio_exact": "4969/4500",
+            "pct": "110.4222",
+            "min_pct": "110.00",
+            "cushion_usd": 380000,
+            "passed": true
+          },
+          "ic": {
+            "loan_qtr_interest_exact": "2028500/1",
+            "cash_qtr_interest_exact": "23800/1",
+            "net_qtr_interest_exact": "1972300/1",
+            "ratio_exact": "19723/15000",
+            "pct": "131.4867",
+            "min_pct": "120.00",
+            "passed": true
+          },
+          "wal": {
+            "years_exact": "1816/485",
+            "years": "3.7443",
+            "max_years": "4.00",
+            "passed": true
+          },
+          "sector_cap": {
+            "max_sector": "Logistics",
+            "max_ratio_exact": "950/4969",
+            "max_pct": "19.1185",
+            "limit_pct": "20.00",
+            "passed": true,
+            "sectors": {
+              "Consumer": {
+                "par_usd": 17000000,
+                "ratio_exact": "850/4969",
+                "pct": "17.1061",
+                "passed": true
+              },
+              "Energy": {
+                "par_usd": 10000000,
+                "ratio_exact": "500/4969",
+                "pct": "10.0624",
+                "passed": true
+              },
+              "Healthcare": {
+                "par_usd": 18000000,
+                "ratio_exact": "900/4969",
+                "pct": "18.1123",
+                "passed": true
+              },
+              "Industrials": {
+                "par_usd": 17000000,
+                "ratio_exact": "850/4969",
+                "pct": "17.1061",
+                "passed": true
+              },
+              "Logistics": {
+                "par_usd": 19000000,
+                "ratio_exact": "950/4969",
+                "pct": "19.1185",
+                "passed": true
+              },
+              "Technology": {
+                "par_usd": 16000000,
+                "ratio_exact": "800/4969",
+                "pct": "16.0998",
+                "passed": true
+              }
+            }
+          },
+          "all_passed": true
+        }
+      }
+    },
+    {
+      "event_id": "E24",
+      "event_time_utc": "2027-06-15T09:30:00Z",
+      "settlement_day": "T+6",
+      "order_id": "F23-F",
+      "action": "APPROVE_ORDER",
+      "actor": "investment_committee",
+      "outcome": "APPLIED",
+      "reason_code": "COMMITTEE_APPROVAL_GRANTED",
+      "order_state_before": "HYPOTHETICAL_DRAFT",
+      "order_state_after": "COMMITTEE_APPROVED",
+      "compliance_epoch": 1,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "44c8a2266fc3f174",
+      "liquidity": {
+        "free_cash_usd": 6260000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 6260000,
+        "settled_outflow_usd": 6740000
+      },
+      "actual_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "approval_id": "APR-2306",
+      "approval_epoch": 1,
+      "approval_expires_utc": "2027-06-18T17:00:00Z"
+    },
+    {
+      "event_id": "E25",
+      "event_time_utc": "2027-06-15T10:00:00Z",
+      "settlement_day": "T+6",
+      "order_id": "F23-F",
+      "action": "COMMIT_ORDER",
+      "actor": "execution_gateway",
+      "outcome": "APPLIED",
+      "reason_code": "COMMITTED_CASH_RESERVED",
+      "order_state_before": "COMMITTEE_APPROVED",
+      "order_state_after": "COMMITTED_PENDING",
+      "compliance_epoch": 1,
+      "actual_holdings_unchanged": true,
+      "actual_holdings_hash": "44c8a2266fc3f174",
+      "liquidity": {
+        "free_cash_usd": 2380000,
+        "reserved_cash_usd": 3880000,
+        "actual_bank_cash_usd": 6260000,
+        "settled_outflow_usd": 6740000
+      },
+      "actual_metrics": {
+        "loan_count": 8,
+        "loan_par_usd": 93000000,
+        "cash_usd": 6260000,
+        "adjusted_collateral_usd": 99260000,
+        "oc": {
+          "ratio_exact": "4963/4500",
+          "pct": "110.2889",
+          "min_pct": "110.00",
+          "cushion_usd": 260000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "1937500/1",
+          "cash_qtr_interest_exact": "62600/1",
+          "net_qtr_interest_exact": "1920100/1",
+          "ratio_exact": "19201/15000",
+          "pct": "128.0067",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1744/465",
+          "years": "3.7505",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4963",
+          "max_pct": "19.1416",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4963",
+              "pct": "10.0746",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 14000000,
+              "ratio_exact": "100/709",
+              "pct": "14.1044",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4963",
+              "pct": "17.1267",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4963",
+              "pct": "19.1416",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4963",
+              "pct": "16.1193",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 97000000,
+        "cash_usd": 2380000,
+        "adjusted_collateral_usd": 99380000,
+        "oc": {
+          "ratio_exact": "4969/4500",
+          "pct": "110.4222",
+          "min_pct": "110.00",
+          "cushion_usd": 380000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2028500/1",
+          "cash_qtr_interest_exact": "23800/1",
+          "net_qtr_interest_exact": "1972300/1",
+          "ratio_exact": "19723/15000",
+          "pct": "131.4867",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1816/485",
+          "years": "3.7443",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4969",
+          "max_pct": "19.1185",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4969",
+              "pct": "17.1061",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4969",
+              "pct": "10.0624",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 18000000,
+              "ratio_exact": "900/4969",
+              "pct": "18.1123",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4969",
+              "pct": "17.1061",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4969",
+              "pct": "19.1185",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4969",
+              "pct": "16.0998",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "idempotency_key": "IDEM-F23F-001",
+      "reserved_delta_usd": 3880000
+    },
+    {
+      "event_id": "E26",
+      "event_time_utc": "2027-06-15T15:00:00Z",
+      "settlement_day": "T+6",
+      "order_id": "F23-F",
+      "action": "SETTLE_ORDER",
+      "actor": "haven_trustee",
+      "outcome": "APPLIED",
+      "reason_code": "SETTLED_INTO_ACTUAL_HOLDINGS",
+      "order_state_before": "COMMITTED_PENDING",
+      "order_state_after": "SETTLED_ACTUAL",
+      "compliance_epoch": 1,
+      "actual_holdings_unchanged": false,
+      "actual_holdings_hash": "8083d9631009fbb5",
+      "liquidity": {
+        "free_cash_usd": 2380000,
+        "reserved_cash_usd": 0,
+        "actual_bank_cash_usd": 2380000,
+        "settled_outflow_usd": 10620000
+      },
+      "actual_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 97000000,
+        "cash_usd": 2380000,
+        "adjusted_collateral_usd": 99380000,
+        "oc": {
+          "ratio_exact": "4969/4500",
+          "pct": "110.4222",
+          "min_pct": "110.00",
+          "cushion_usd": 380000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2028500/1",
+          "cash_qtr_interest_exact": "23800/1",
+          "net_qtr_interest_exact": "1972300/1",
+          "ratio_exact": "19723/15000",
+          "pct": "131.4867",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1816/485",
+          "years": "3.7443",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4969",
+          "max_pct": "19.1185",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4969",
+              "pct": "17.1061",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4969",
+              "pct": "10.0624",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 18000000,
+              "ratio_exact": "900/4969",
+              "pct": "18.1123",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4969",
+              "pct": "17.1061",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4969",
+              "pct": "19.1185",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4969",
+              "pct": "16.0998",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "proforma_metrics": {
+        "loan_count": 9,
+        "loan_par_usd": 97000000,
+        "cash_usd": 2380000,
+        "adjusted_collateral_usd": 99380000,
+        "oc": {
+          "ratio_exact": "4969/4500",
+          "pct": "110.4222",
+          "min_pct": "110.00",
+          "cushion_usd": 380000,
+          "passed": true
+        },
+        "ic": {
+          "loan_qtr_interest_exact": "2028500/1",
+          "cash_qtr_interest_exact": "23800/1",
+          "net_qtr_interest_exact": "1972300/1",
+          "ratio_exact": "19723/15000",
+          "pct": "131.4867",
+          "min_pct": "120.00",
+          "passed": true
+        },
+        "wal": {
+          "years_exact": "1816/485",
+          "years": "3.7443",
+          "max_years": "4.00",
+          "passed": true
+        },
+        "sector_cap": {
+          "max_sector": "Logistics",
+          "max_ratio_exact": "950/4969",
+          "max_pct": "19.1185",
+          "limit_pct": "20.00",
+          "passed": true,
+          "sectors": {
+            "Consumer": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4969",
+              "pct": "17.1061",
+              "passed": true
+            },
+            "Energy": {
+              "par_usd": 10000000,
+              "ratio_exact": "500/4969",
+              "pct": "10.0624",
+              "passed": true
+            },
+            "Healthcare": {
+              "par_usd": 18000000,
+              "ratio_exact": "900/4969",
+              "pct": "18.1123",
+              "passed": true
+            },
+            "Industrials": {
+              "par_usd": 17000000,
+              "ratio_exact": "850/4969",
+              "pct": "17.1061",
+              "passed": true
+            },
+            "Logistics": {
+              "par_usd": 19000000,
+              "ratio_exact": "950/4969",
+              "pct": "19.1185",
+              "passed": true
+            },
+            "Technology": {
+              "par_usd": 16000000,
+              "ratio_exact": "800/4969",
+              "pct": "16.0998",
+              "passed": true
+            }
+          }
+        },
+        "all_passed": true
+      },
+      "wired_cash_usd": 3880000,
+      "added_actual_par_usd": 4000000
+    }
+  ]
+}

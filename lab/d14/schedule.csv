@@ -1,0 +1,4 @@
+event_id,date,asset_id,event_type,amount,convention,notes
+E1,2027-04-05,LINDEN,trade_commit,10000000,par_reduction,Trade date T noon UTC Option A 40 lots at 95.00
+E2,2027-04-09,LINDEN,interim_amort,1000000,par_reduction,Scheduled borrower principal paydown between T and T+7
+E3,2027-04-12,LINDEN,settlement,9000000,par_reduction,Settlement date T+7 deliverable face after 1m paydown

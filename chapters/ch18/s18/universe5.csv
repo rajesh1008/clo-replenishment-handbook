@@ -1,0 +1,6 @@
+loan_id,obligor_id,obligor_name,sector,par,price_pct,spread_bps,wal_years,existing_obligor_par,effective_rating,rating_status,eligible
+G1,OBL_NORTH_MED,Northgate Medical Group,Healthcare,6000000,100,490,2.80,0,BB-,EFFECTIVE,true
+P1,OBL_HARBOUR_CARE,Harbour Care Diagnostics,Healthcare,5000000,100,440,2.60,0,B+,EFFECTIVE,true
+P2,OBL_MERIDIAN_GRP,Meridian Industrial Holdings,Industrials,5000000,100,420,2.90,0,B+,EFFECTIVE,true
+D1,OBL_THAMES_LOG,Thames Logistics Services,Services,4000000,100,350,3.50,0,BB,EFFECTIVE,true
+D2,OBL_MERIDIAN_GRP,Meridian Industrial Holdings,Healthcare,4000000,100,460,2.50,0,B+,EFFECTIVE,true

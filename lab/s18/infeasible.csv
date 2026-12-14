@@ -1,0 +1,6 @@
+loan_id,obligor_id,obligor_name,sector,par,price_pct,spread_bps,wal_years,existing_obligor_par,effective_rating,rating_status,eligible
+I1,OBL_IRON_MED,Ironbridge Diagnostics,Healthcare,5000000,100,460,2.60,0,B+,EFFECTIVE,true
+I2,OBL_SEVERN_IND,Severn Industrial Components,Industrials,5000000,100,390,2.50,0,BB-,EFFECTIVE,true
+I3,OBL_PENNINE_TECH,Pennine Cloud Systems,Technology,5000000,100,440,3.60,0,B+,EFFECTIVE,true
+I4,OBL_CAM_SERV,Camden Fleet Services,Services,4000000,100,450,2.70,2500000,B+,EFFECTIVE,true
+I5,OBL_WYE_CARE,Wye Valley Health,Healthcare,3000000,100,435,2.90,0,B+,EFFECTIVE,true

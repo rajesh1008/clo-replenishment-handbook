@@ -1,0 +1,24 @@
+F ordinary pass conditional
+P40 carry pass conditional
+Late carry fail intake
+Gap carry refer ?intake
+Short carry fail amount
+Close calendar fail session or order
+Last carry pass conditional
+Beyond carry fail date
+Other trade pass conditional
+R44 fresh pass conditional
+Due fresh fail cause
+Same fresh fail consent
+Limit fresh pass conditional
+Miss fresh fail window
+111601 ['carry', 'refer', '?intake,?match']
+111604 ['carry', 'pass', 'conditional']
+{'trade': 161401} ['fresh', 'fail', 'window']
+{'due': 171601} ['calendar', 'fail', 'session or order']
+{'credit': None} ['fresh', 'refer', '?credit,?credit order']
+([863, 1465, 685], 421, 421)
+([(16, 17), (14, 17), (14, 16)], ['fail', 'carry', 'fail'], 932, 955, 24, [945])
+settled {'pay': 6000000, 'free_after': 0, 'cash_after': 0, 'senior_after': 74000000}
+held {'pay': 6000000, 'free_after': 0, 'cash_after': 4000000, 'senior_after': 74000000}
+released {'pay': 10000000, 'free_after': 0, 'cash_after': 0, 'senior_after': 70000000}

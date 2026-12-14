@@ -1,0 +1,21 @@
+=== CHAPTER 15 TRANSFER CASE: Severn Bridge CLO (GBP 100m) ===
+Structure: Senior GBP 78m / Mezz 10m / Equity 12m | Opening OC 113.64% | Trigger 110.00% | Lag 6q
+
+1. TIMING COMPARISON — 2 DEFAULTS (GBP 20m par, 6q lag)
+  clean          | breaches=[] | div=      0.00 | eq_int=6,200,000.00 | eq_term=12,000,000.00 | eq_tot=18,200,000.00 | B_loss=0.00
+  early_q1       | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=3,496,833.04 | eq_int=      0.00 | eq_term=4,496,833.04 | eq_tot=4,496,833.04 | B_loss=0.00
+  mid_q4         | breaches=[4, 5, 6, 7, 8] | div=1,922,464.61 | eq_int=2,325,000.00 | eq_term=2,922,464.61 | eq_tot=5,247,464.61 | B_loss=0.00
+  late_q7        | breaches=[7, 8] | div=754,687.50 | eq_int=4,650,000.00 | eq_term=1,754,687.50 | eq_tot=6,404,687.50 | B_loss=0.00
+
+2. TIMING COMPARISON — 3 DEFAULTS (GBP 30m par, 16.5m loss > 12m Equity, 6q lag)
+  early_q1_3def  | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=2,006,180.42 | eq_int=      0.00 | eq_term=      0.00 | eq_tot=      0.00 | B_loss=2,493,819.58
+  late_q7_3def   | breaches=[7, 8] | div=352,187.50 | eq_int=4,650,000.00 | eq_term=      0.00 | eq_tot=4,650,000.00 | B_loss=4,147,812.50
+
+3. RECOVERY LAG COMPARISON — 2 DEFAULTS AT Q1 (0q vs 6q contractual vs 8q)
+  lag_0          | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=4,639,182.89 | eq_tot=5,639,182.89 | A_pre=73,360,817.11
+  lag_6          | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=3,496,833.04 | eq_tot=4,496,833.04 | A_pre=74,503,166.96
+  lag_8          | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=3,134,583.04 | eq_tot=4,134,583.04 | A_pre=74,865,416.96
+
+4. CORRELATION IMPACT ON 78/10/12 TRANCHING (p=10%, 45% recovery)
+  independent       | E[Loss]=5,500,000.00 | P(OC<110%, k>=1)=65.1322% | P(Mezz loss, k>=3)= 7.0191% | P(Senior loss, k>=5)= 0.1635% | EL_Eq=5,103,915.30 | EL_B=386,232.31 | EL_A=  9,852.39
+  clustered_2sector | E[Loss]=5,500,000.00 | P(OC<110%, k>=1)=42.7992% | P(Mezz loss, k>=3)=12.2921% | P(Senior loss, k>=5)=11.6426% | EL_Eq=3,432,588.08 | EL_B=1,196,063.86 | EL_A=871,348.06

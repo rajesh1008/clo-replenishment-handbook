@@ -1,0 +1,78 @@
+{
+  "single": {
+    "lots": 102,
+    "face": 10200000,
+    "clean": 9894000,
+    "accrued": 76500,
+    "cents": 997050000
+  },
+  "combinations": [
+    [
+      102,
+      8500,
+      60,
+      42
+    ],
+    [
+      102,
+      4500,
+      52,
+      50
+    ],
+    [
+      101,
+      97250,
+      41,
+      60
+    ]
+  ],
+  "08:59/12:00": {
+    "acquired": 10200000,
+    "clean": 9915000,
+    "accrued": 76500,
+    "reduction": 0,
+    "outstanding": 10200000,
+    "matched": 0,
+    "unresolved": 0,
+    "marks": 0,
+    "approved_price": null,
+    "estimate": null
+  },
+  "09:00/09:04": "await advice",
+  "10:00/10:00": {
+    "acquired": 10200000,
+    "clean": 9915000,
+    "accrued": 76500,
+    "reduction": 816000,
+    "outstanding": 9384000,
+    "matched": 0,
+    "unresolved": 1,
+    "marks": 1,
+    "approved_price": 9400,
+    "estimate": "8820960"
+  },
+  "10:00/11:15": {
+    "acquired": 10200000,
+    "clean": 9915000,
+    "accrued": 76500,
+    "reduction": 1020000,
+    "outstanding": 9180000,
+    "matched": 0,
+    "unresolved": 1,
+    "marks": 1,
+    "approved_price": 9400,
+    "estimate": "8629200"
+  },
+  "12:00/12:00": {
+    "acquired": 10200000,
+    "clean": 9915000,
+    "accrued": 76500,
+    "reduction": 1020000,
+    "outstanding": 9180000,
+    "matched": 1020000,
+    "unresolved": 0,
+    "marks": 1,
+    "approved_price": 9400,
+    "estimate": "8629200"
+  }
+}

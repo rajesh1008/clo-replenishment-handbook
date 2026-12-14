@@ -1,0 +1,4 @@
+DEFECT_DOUBLE_COUNT 2027-04-09 booked_face 10000000 erroneous_receivable 1000000 false_collateral 101500000 false_oc 203/180 112.78%
+OTHER_FAULTS unnetted_cash_plus_face 110000000 reduced_face_unreduced_payable 99500000
+REPAIRED 2027-04-09 deliverable_face 9000000 payable 8550000 net_cash 1450000 d14_par 100450000 oc 2009/1800 111.61% d14_cost 100000000 overstatement_removed 1050000
+SQL_VERIFY broken 101500000 repaired 100450000 cost 100000000

@@ -1,0 +1,431 @@
+[
+  {
+    "ids": [],
+    "deal": "NQ1",
+    "cut": "2026-06-12T10:15:00",
+    "requested": "A2",
+    "unit": "USD",
+    "authorised": false,
+    "steps": [
+      "resolve_terms",
+      "evaluate_eligibility",
+      "build_pro_forma",
+      "apply_waterfall",
+      "verify_tests",
+      "draft_trade_list"
+    ],
+    "terms": {
+      "deal_id": "NQ1",
+      "effective_amendment": "A2",
+      "valid_from": "2026-06-01",
+      "known_at": "2026-05-28T10:00:00",
+      "cap_bp": 2500,
+      "base": 100000000,
+      "clause_ref": "A2 \u00a74"
+    },
+    "tickets": [],
+    "position": {
+      "principal_cash": 10000000,
+      "interest": 50000,
+      "before": 20000000,
+      "after": 20000000,
+      "invested": 90000000,
+      "cash_left": 10000000
+    },
+    "accounts": {
+      "interest_held": 50000,
+      "principal_after": 10000000,
+      "distributed": 0
+    },
+    "reasons": [],
+    "state": "KEEP_CASH",
+    "receipt": "216ce9ed713d440b4ecf3a09d7f130e1a344b8097d2f02ba8597d71ce5c80c3d"
+  },
+  {
+    "ids": [
+      "H10"
+    ],
+    "deal": "NQ1",
+    "cut": "2026-06-12T10:15:00",
+    "requested": "A2",
+    "unit": "USD",
+    "authorised": false,
+    "steps": [
+      "resolve_terms",
+      "evaluate_eligibility",
+      "build_pro_forma",
+      "apply_waterfall",
+      "verify_tests",
+      "draft_trade_list"
+    ],
+    "terms": {
+      "deal_id": "NQ1",
+      "effective_amendment": "A2",
+      "valid_from": "2026-06-01",
+      "known_at": "2026-05-28T10:00:00",
+      "cap_bp": 2500,
+      "base": 100000000,
+      "clause_ref": "A2 \u00a74"
+    },
+    "tickets": [
+      {
+        "facility_id": "H10",
+        "par": 10000000,
+        "cost": 10000000,
+        "settlement_date": "2026-06-12",
+        "known_at": "2026-06-12T10:08:00",
+        "expires": "2026-06-12T11:00:00",
+        "rating_asof": "2026-06-10",
+        "rating_received": "2026-06-11T10:00:00",
+        "obligor_group": "Harbour",
+        "sector": "health"
+      }
+    ],
+    "position": {
+      "principal_cash": 10000000,
+      "interest": 50000,
+      "before": 20000000,
+      "after": 30000000,
+      "invested": 100000000,
+      "cash_left": 0
+    },
+    "accounts": {
+      "interest_held": 50000,
+      "principal_after": 0,
+      "distributed": 0
+    },
+    "reasons": [
+      "SECTOR"
+    ],
+    "state": "REJECT",
+    "receipt": "9903f368cebd4710f9e1d4f7013f93124242171c15c461986da143dc3b4a44ee"
+  },
+  {
+    "ids": [
+      "I10"
+    ],
+    "deal": "NQ1",
+    "cut": "2026-06-12T10:15:00",
+    "requested": "A2",
+    "unit": "USD",
+    "authorised": false,
+    "steps": [
+      "resolve_terms",
+      "evaluate_eligibility",
+      "build_pro_forma",
+      "apply_waterfall",
+      "verify_tests",
+      "draft_trade_list"
+    ],
+    "terms": {
+      "deal_id": "NQ1",
+      "effective_amendment": "A2",
+      "valid_from": "2026-06-01",
+      "known_at": "2026-05-28T10:00:00",
+      "cap_bp": 2500,
+      "base": 100000000,
+      "clause_ref": "A2 \u00a74"
+    },
+    "tickets": [
+      {
+        "facility_id": "I10",
+        "par": 10000000,
+        "cost": 10000000,
+        "settlement_date": "2026-06-12",
+        "known_at": "2026-06-12T10:08:00",
+        "expires": "2026-06-12T11:00:00",
+        "rating_asof": "2026-06-10",
+        "rating_received": "2026-06-11T10:00:00",
+        "obligor_group": "Iron",
+        "sector": "other"
+      }
+    ],
+    "position": {
+      "principal_cash": 10000000,
+      "interest": 50000,
+      "before": 20000000,
+      "after": 20000000,
+      "invested": 100000000,
+      "cash_left": 0
+    },
+    "accounts": {
+      "interest_held": 50000,
+      "principal_after": 0,
+      "distributed": 0
+    },
+    "reasons": [],
+    "state": "DRAFT_ONLY",
+    "receipt": "ce8ea8e684e153b330f1ded9994e58f150238083ccd8eb77c3f7b88dd20adcd9"
+  },
+  {
+    "ids": [
+      "A"
+    ],
+    "deal": "NQ1",
+    "cut": "2026-06-12T10:15:00",
+    "requested": "A2",
+    "unit": "USD",
+    "authorised": false,
+    "steps": [
+      "resolve_terms",
+      "evaluate_eligibility",
+      "build_pro_forma",
+      "apply_waterfall",
+      "verify_tests",
+      "draft_trade_list"
+    ],
+    "terms": {
+      "deal_id": "NQ1",
+      "effective_amendment": "A2",
+      "valid_from": "2026-06-01",
+      "known_at": "2026-05-28T10:00:00",
+      "cap_bp": 2500,
+      "base": 100000000,
+      "clause_ref": "A2 \u00a74"
+    },
+    "tickets": [
+      {
+        "facility_id": "A",
+        "par": 3000000,
+        "cost": 3000000,
+        "settlement_date": "2026-06-12",
+        "known_at": "2026-06-12T10:08:00",
+        "expires": "2026-06-12T11:00:00",
+        "rating_asof": "2026-06-10",
+        "rating_received": "2026-06-11T10:00:00",
+        "obligor_group": "Apple",
+        "sector": "health"
+      }
+    ],
+    "position": {
+      "principal_cash": 10000000,
+      "interest": 50000,
+      "before": 20000000,
+      "after": 23000000,
+      "invested": 93000000,
+      "cash_left": 7000000
+    },
+    "accounts": {
+      "interest_held": 50000,
+      "principal_after": 7000000,
+      "distributed": 0
+    },
+    "reasons": [],
+    "state": "DRAFT_ONLY",
+    "receipt": "ad846df7d0e707ae9f704b6034ceb1af2c403160c768559a71243c667688c987"
+  },
+  {
+    "ids": [
+      "B"
+    ],
+    "deal": "NQ1",
+    "cut": "2026-06-12T10:15:00",
+    "requested": "A2",
+    "unit": "USD",
+    "authorised": false,
+    "steps": [
+      "resolve_terms",
+      "evaluate_eligibility",
+      "build_pro_forma",
+      "apply_waterfall",
+      "verify_tests",
+      "draft_trade_list"
+    ],
+    "terms": {
+      "deal_id": "NQ1",
+      "effective_amendment": "A2",
+      "valid_from": "2026-06-01",
+      "known_at": "2026-05-28T10:00:00",
+      "cap_bp": 2500,
+      "base": 100000000,
+      "clause_ref": "A2 \u00a74"
+    },
+    "tickets": [
+      {
+        "facility_id": "B",
+        "par": 3000000,
+        "cost": 3000000,
+        "settlement_date": "2026-06-12",
+        "known_at": "2026-06-12T10:08:00",
+        "expires": "2026-06-12T11:00:00",
+        "rating_asof": "2026-06-10",
+        "rating_received": "2026-06-11T10:00:00",
+        "obligor_group": "Birch",
+        "sector": "health"
+      }
+    ],
+    "position": {
+      "principal_cash": 10000000,
+      "interest": 50000,
+      "before": 20000000,
+      "after": 23000000,
+      "invested": 93000000,
+      "cash_left": 7000000
+    },
+    "accounts": {
+      "interest_held": 50000,
+      "principal_after": 7000000,
+      "distributed": 0
+    },
+    "reasons": [],
+    "state": "DRAFT_ONLY",
+    "receipt": "06b5700c91d004baaa8b38fedd98257705cdfaba641bed453bfce3d4306b8c7c"
+  },
+  {
+    "ids": [
+      "A",
+      "B"
+    ],
+    "deal": "NQ1",
+    "cut": "2026-06-12T10:15:00",
+    "requested": "A2",
+    "unit": "USD",
+    "authorised": false,
+    "steps": [
+      "resolve_terms",
+      "evaluate_eligibility",
+      "build_pro_forma",
+      "apply_waterfall",
+      "verify_tests",
+      "draft_trade_list"
+    ],
+    "terms": {
+      "deal_id": "NQ1",
+      "effective_amendment": "A2",
+      "valid_from": "2026-06-01",
+      "known_at": "2026-05-28T10:00:00",
+      "cap_bp": 2500,
+      "base": 100000000,
+      "clause_ref": "A2 \u00a74"
+    },
+    "tickets": [
+      {
+        "facility_id": "A",
+        "par": 3000000,
+        "cost": 3000000,
+        "settlement_date": "2026-06-12",
+        "known_at": "2026-06-12T10:08:00",
+        "expires": "2026-06-12T11:00:00",
+        "rating_asof": "2026-06-10",
+        "rating_received": "2026-06-11T10:00:00",
+        "obligor_group": "Apple",
+        "sector": "health"
+      },
+      {
+        "facility_id": "B",
+        "par": 3000000,
+        "cost": 3000000,
+        "settlement_date": "2026-06-12",
+        "known_at": "2026-06-12T10:08:00",
+        "expires": "2026-06-12T11:00:00",
+        "rating_asof": "2026-06-10",
+        "rating_received": "2026-06-11T10:00:00",
+        "obligor_group": "Birch",
+        "sector": "health"
+      }
+    ],
+    "position": {
+      "principal_cash": 10000000,
+      "interest": 50000,
+      "before": 20000000,
+      "after": 26000000,
+      "invested": 96000000,
+      "cash_left": 4000000
+    },
+    "accounts": {
+      "interest_held": 50000,
+      "principal_after": 4000000,
+      "distributed": 0
+    },
+    "reasons": [
+      "SECTOR"
+    ],
+    "state": "REJECT",
+    "receipt": "06d2c2b668a1350b76f56fc048cb7d04fdccf70ffcd1872b802f150d43471429"
+  },
+  {
+    "ids": [
+      "C"
+    ],
+    "deal": "NQ1",
+    "cut": "2026-06-12T10:15:00",
+    "requested": "A2",
+    "unit": "USD",
+    "authorised": false,
+    "steps": [
+      "resolve_terms"
+    ],
+    "terms": {
+      "deal_id": "NQ1",
+      "effective_amendment": "A2",
+      "valid_from": "2026-06-01",
+      "known_at": "2026-05-28T10:00:00",
+      "cap_bp": 2500,
+      "base": 100000000,
+      "clause_ref": "A2 \u00a74"
+    },
+    "state": "REFER",
+    "reasons": [
+      "REFER_RATING"
+    ],
+    "receipt": "26e4edd76dc9c33a4435bd597983dd10f5d202eb13ffa9bfabf8cd17b8753a44"
+  },
+  {
+    "ids": [
+      "H10"
+    ],
+    "deal": "NQ1",
+    "cut": "2026-06-12T10:15:00",
+    "requested": "A1",
+    "unit": "USD",
+    "authorised": false,
+    "steps": [],
+    "state": "HOLD",
+    "reasons": [
+      "UNREVIEWED_OR_STALE"
+    ],
+    "receipt": "4542616914e5700dee9ca3570f956a6424153581ae2b12cc0760a1733060b825"
+  },
+  {
+    "ids": [
+      "I10"
+    ],
+    "deal": "NQ1",
+    "cut": "2026-06-12T10:15:00",
+    "requested": "A2",
+    "unit": "USD",
+    "authorised": false,
+    "steps": [
+      "resolve_terms",
+      "evaluate_eligibility"
+    ],
+    "terms": {
+      "deal_id": "NQ1",
+      "effective_amendment": "A2",
+      "valid_from": "2026-06-01",
+      "known_at": "2026-05-28T10:00:00",
+      "cap_bp": 2500,
+      "base": 100000000,
+      "clause_ref": "A2 \u00a74"
+    },
+    "tickets": [
+      {
+        "facility_id": "I10",
+        "par": 10000000,
+        "cost": 10000000,
+        "settlement_date": "2026-06-12",
+        "known_at": "2026-06-12T10:08:00",
+        "expires": "2026-06-12T11:00:00",
+        "rating_asof": "2026-06-10",
+        "rating_received": "2026-06-11T10:00:00",
+        "obligor_group": "Iron",
+        "sector": "other"
+      }
+    ],
+    "state": "HOLD",
+    "reasons": [
+      "UNCONFIRMED_RECEIPT"
+    ],
+    "receipt": "83b823336f90d70a5dc17b2b383f1ae8a6b5285cd142426fef268977f462ef52"
+  }
+]

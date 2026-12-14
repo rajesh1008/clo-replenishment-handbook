@@ -1,0 +1,158 @@
+{
+  "cases": {
+    "Dealer": {
+      "direct": 3000,
+      "bank_wire": 0,
+      "vehicle_gain": 50,
+      "payment": 0,
+      "keep_queue": [
+        77000,
+        8000,
+        0
+      ],
+      "buy_queue": [
+        77000,
+        7250,
+        0
+      ],
+      "note_change": "-150",
+      "keep": "3400",
+      "buy": "3250",
+      "advantage": "-150"
+    },
+    "Direct": {
+      "direct": 1000,
+      "bank_wire": 1965,
+      "vehicle_gain": 50,
+      "payment": 0,
+      "keep_queue": [
+        77000,
+        8000,
+        0
+      ],
+      "buy_queue": [
+        77000,
+        7250,
+        0
+      ],
+      "note_change": "-150",
+      "keep": "3400",
+      "buy": "4000",
+      "advantage": "600"
+    },
+    "Letter": {
+      "direct": 1000,
+      "bank_wire": 1965,
+      "vehicle_gain": 50,
+      "payment": 600,
+      "keep_queue": [
+        77000,
+        8000,
+        0
+      ],
+      "buy_queue": [
+        77000,
+        7850,
+        0
+      ],
+      "note_change": "-30",
+      "keep": "3400",
+      "buy": "3520",
+      "advantage": "120"
+    },
+    "Whole": {
+      "direct": 1000,
+      "bank_wire": 1965,
+      "vehicle_gain": 50,
+      "payment": 800,
+      "keep_queue": [
+        77000,
+        8000,
+        0
+      ],
+      "buy_queue": [
+        77000,
+        8050,
+        0
+      ],
+      "note_change": "10",
+      "keep": "3400",
+      "buy": "3360",
+      "advantage": "-40"
+    },
+    "Rim": {
+      "direct": 1000,
+      "bank_wire": 1965,
+      "vehicle_gain": 50,
+      "payment": 600,
+      "keep_queue": [
+        77000,
+        10000,
+        500
+      ],
+      "buy_queue": [
+        77000,
+        10000,
+        350
+      ],
+      "note_change": "0",
+      "keep": "3800",
+      "buy": "3950",
+      "advantage": "150"
+    }
+  },
+  "exceptions": {
+    "unit": "case or unit",
+    "known": "evidence cut",
+    "seller": "missing field",
+    "cover": "unresolved party or terms"
+  },
+  "bridge": [
+    {
+      "draw": 600,
+      "unfunded": 0,
+      "repaid": 600,
+      "loss": 0,
+      "left": 300
+    },
+    {
+      "draw": 250,
+      "unfunded": 0,
+      "repaid": 250,
+      "loss": 0,
+      "left": 300
+    },
+    {
+      "draw": 600,
+      "unfunded": 0,
+      "repaid": 400,
+      "loss": 200,
+      "left": 0
+    },
+    {
+      "draw": 0,
+      "unfunded": 600,
+      "repaid": 0,
+      "loss": 0,
+      "left": 400
+    }
+  ],
+  "translation": [
+    {
+      "old": "2720",
+      "new": "2640",
+      "delta": "-80",
+      "fx": "-170",
+      "principal": "90",
+      "early": 0
+    },
+    {
+      "old": "2720",
+      "new": "5475/2",
+      "delta": "35/2",
+      "fx": "-170",
+      "principal": "90",
+      "early": "195/2"
+    }
+  ]
+}

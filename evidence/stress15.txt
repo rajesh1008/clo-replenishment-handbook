@@ -1,0 +1,27 @@
+=== CHAPTER 15 STRESS LAB: NORTH QUAY 1 (S15) ===
+
+1. DEFAULT TIMING COMPARISON (2 defaults = 20m par, 4q lag, 45% recovery)
+  clean     | breaches=[] | div=      0.00 | eq_int=6,000,000.00 | eq_term=10,000,000.00 | eq_tot=16,000,000.00 | A_pre=80,000,000.00 | B_loss=0.00
+  early_q1  | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=3,659,223.68 | eq_int=      0.00 | eq_term=2,659,223.68 | eq_tot=2,659,223.68 | A_pre=76,340,776.32 | B_loss=0.00
+  mid_q4    | breaches=[4, 5, 6, 7, 8] | div=1,974,300.30 | eq_int=2,250,000.00 | eq_term=974,300.30 | eq_tot=3,224,300.30 | A_pre=78,025,699.70 | B_loss=0.00
+  late_q7   | breaches=[7, 8] | div=704,375.00 | eq_int=4,500,000.00 | eq_term=      0.00 | eq_tot=4,500,000.00 | A_pre=79,295,625.00 | B_loss=295,625.00
+
+2. RECOVERY LAG COMPARISON (2 defaults in Q1)
+  lag_0     | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=4,430,210.69 | eq_tot=3,430,210.69 | A_pre=75,569,789.31
+  lag_4     | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=3,659,223.68 | eq_tot=2,659,223.68 | A_pre=76,340,776.32
+  lag_8     | breaches=[1, 2, 3, 4, 5, 6, 7, 8] | div=2,925,610.83 | eq_tot=1,925,610.83 | A_pre=77,074,389.17
+
+3. RECOVERY LAG COMPARISON (1 default in Q1 - breach duration & cure quarter)
+  lag_0     | breaches=[1, 2, 3, 4] | div=2,608,401.25 | eq_int=2,690,420.06 | eq_tot=9,798,821.31
+  lag_4     | breaches=[1, 2, 3, 4, 5] | div=2,909,614.76 | eq_int=2,029,110.55 | eq_tot=9,438,725.31
+  lag_8     | breaches=[1, 2, 3, 4, 5, 6] | div=3,404,859.94 | eq_int=1,185,121.50 | eq_tot=9,089,981.44
+
+4. EXACT DISCRETE STATE-SPACE CORRELATION (10 loans, p=10%, 45% recovery)
+  independent       | E[Loss]=5,500,000.00 | P(0)=34.8678% | P(OC breach)=65.1322% | P(B loss)=26.3901% | P(A loss)= 1.2795% | EL_Eq=4,769,823.40 | EL_B=694,733.81 | EL_A= 35,442.79
+  clustered_2sector | E[Loss]=5,500,000.00 | P(0)=57.2008% | P(OC breach)=42.7992% | P(B loss)=17.3766% | P(A loss)=11.6895% | EL_Eq=3,135,901.43 | EL_B=1,258,961.22 | EL_A=1,105,137.35
+
+5. TWO-PAYMENT-DATE STOCHASTIC ALLOCATION PREVIEW (PD1 -> {Good 75%, Stress 25%} -> PD2)
+  Naive Fixed (Spread, Buy_Spread)      : E[Eq] = 9,475,000.00
+  Best Fixed (Cash, Buy_Defensive)       : E[Eq] = 11,171,875.00
+  State-Contingent (Cash -> G:Buy_Spread / S:Buy_Defensive): E[Eq] = 11,284,375.00 (+112,500.00 vs best fixed)
+  Perfect Foresight (Impossible Upper)  : E[Eq] = 11,415,625.00 (+131,250.00 EVPI gap)

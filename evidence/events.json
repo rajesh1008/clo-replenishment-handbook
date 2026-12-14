@@ -1,0 +1,667 @@
+{
+  "receipts": {
+    "36900": {
+      "economic_time": 36900,
+      "knowledge_time": 36900,
+      "wrong_join_principal": 0,
+      "by_account": {},
+      "unmatched_messages": [
+        "M1",
+        "M2"
+      ],
+      "credits": []
+    },
+    "38520": {
+      "economic_time": 38520,
+      "knowledge_time": 38520,
+      "wrong_join_principal": 0,
+      "by_account": {},
+      "unmatched_messages": [
+        "M1",
+        "M2"
+      ],
+      "credits": []
+    },
+    "38760": {
+      "economic_time": 38760,
+      "knowledge_time": 38760,
+      "wrong_join_principal": 800000000,
+      "by_account": {
+        "NQ": {
+          "principal": 400000000,
+          "interest": 2000000,
+          "held_gross": 0,
+          "gross": 402000000
+        }
+      },
+      "unmatched_messages": [],
+      "credits": [
+        {
+          "account": "NQ",
+          "ref": "D41",
+          "gross": 402000000,
+          "p": 400000000,
+          "i": 2000000,
+          "copies": 2,
+          "disposition": "SUPPORTED"
+        }
+      ]
+    },
+    "restated": {
+      "economic_time": 38520,
+      "knowledge_time": 38760,
+      "wrong_join_principal": 800000000,
+      "by_account": {
+        "NQ": {
+          "principal": 400000000,
+          "interest": 2000000,
+          "held_gross": 0,
+          "gross": 402000000
+        }
+      },
+      "unmatched_messages": [],
+      "credits": [
+        {
+          "account": "NQ",
+          "ref": "D41",
+          "gross": 402000000,
+          "p": 400000000,
+          "i": 2000000,
+          "copies": 2,
+          "disposition": "SUPPORTED"
+        }
+      ]
+    },
+    "injected_fault": "credit population changed"
+  },
+  "cure": {
+    "no_cent": {
+      "as_of": "2026-06-17T12:00:01+00:00",
+      "allocation": "interest",
+      "default_occurred": true,
+      "open_claim": {
+        "principal": 1,
+        "interest": 0
+      },
+      "cash": {
+        "principal": 999999999,
+        "interest": 5000000,
+        "recovery": 0,
+        "unresolved": 0
+      },
+      "events": [
+        {
+          "id": "K1",
+          "utc": "2026-06-15T09:00:00+00:00",
+          "cash": {
+            "principal": 200000000,
+            "interest": 5000000,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 800000000,
+            "interest": 0
+          }
+        },
+        {
+          "id": "K2",
+          "utc": "2026-06-17T12:00:00+00:00",
+          "cash": {
+            "principal": 999999999,
+            "interest": 5000000,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 1,
+            "interest": 0
+          }
+        }
+      ]
+    },
+    "timely": {
+      "as_of": "2026-06-17T12:00:01+00:00",
+      "allocation": "interest",
+      "default_occurred": false,
+      "open_claim": {
+        "principal": 0,
+        "interest": 0
+      },
+      "cash": {
+        "principal": 1000000000,
+        "interest": 5000000,
+        "recovery": 0,
+        "unresolved": 0
+      },
+      "events": [
+        {
+          "id": "K1",
+          "utc": "2026-06-15T09:00:00+00:00",
+          "cash": {
+            "principal": 200000000,
+            "interest": 5000000,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 800000000,
+            "interest": 0
+          }
+        },
+        {
+          "id": "K2",
+          "utc": "2026-06-17T12:00:00+00:00",
+          "cash": {
+            "principal": 999999999,
+            "interest": 5000000,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 1,
+            "interest": 0
+          }
+        },
+        {
+          "id": "K3",
+          "utc": "2026-06-17T12:00:00+00:00",
+          "cash": {
+            "principal": 1000000000,
+            "interest": 5000000,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 0,
+            "interest": 0
+          }
+        }
+      ]
+    },
+    "late": {
+      "as_of": "2026-06-17T12:00:01+00:00",
+      "allocation": "interest",
+      "default_occurred": true,
+      "open_claim": {
+        "principal": 0,
+        "interest": 0
+      },
+      "cash": {
+        "principal": 999999999,
+        "interest": 5000000,
+        "recovery": 1,
+        "unresolved": 0
+      },
+      "events": [
+        {
+          "id": "K1",
+          "utc": "2026-06-15T09:00:00+00:00",
+          "cash": {
+            "principal": 200000000,
+            "interest": 5000000,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 800000000,
+            "interest": 0
+          }
+        },
+        {
+          "id": "K2",
+          "utc": "2026-06-17T12:00:00+00:00",
+          "cash": {
+            "principal": 999999999,
+            "interest": 5000000,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 1,
+            "interest": 0
+          }
+        },
+        {
+          "id": "K3",
+          "utc": "2026-06-17T12:00:01+00:00",
+          "cash": {
+            "principal": 999999999,
+            "interest": 5000000,
+            "recovery": 1,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 0,
+            "interest": 0
+          }
+        }
+      ]
+    }
+  },
+  "repair": {
+    "D41": {
+      "economic_time": 38820,
+      "knowledge_time": 38820,
+      "wrong_join_principal": 800000000,
+      "by_account": {
+        "NQ": {
+          "principal": 400000000,
+          "interest": 2000000,
+          "held_gross": 0,
+          "gross": 402000000
+        }
+      },
+      "unmatched_messages": [],
+      "credits": [
+        {
+          "account": "NQ",
+          "ref": "D41",
+          "gross": 402000000,
+          "p": 400000000,
+          "i": 2000000,
+          "copies": 2,
+          "disposition": "SUPPORTED"
+        }
+      ]
+    },
+    "Missing": {
+      "economic_time": 38820,
+      "knowledge_time": 38820,
+      "wrong_join_principal": 800000000,
+      "by_account": {
+        "NQ": {
+          "principal": 400000000,
+          "interest": 2000000,
+          "held_gross": 402000000,
+          "gross": 804000000
+        }
+      },
+      "unmatched_messages": [],
+      "credits": [
+        {
+          "account": "NQ",
+          "ref": "D41",
+          "gross": 402000000,
+          "p": 400000000,
+          "i": 2000000,
+          "copies": 2,
+          "disposition": "SUPPORTED"
+        },
+        {
+          "account": "NQ",
+          "ref": "D42",
+          "gross": 402000000,
+          "p": 400000000,
+          "i": 2000000,
+          "copies": 0,
+          "disposition": "MISSING"
+        }
+      ]
+    },
+    "Matched": {
+      "economic_time": 38880,
+      "knowledge_time": 38880,
+      "wrong_join_principal": 1200000000,
+      "by_account": {
+        "NQ": {
+          "principal": 800000000,
+          "interest": 4000000,
+          "held_gross": 0,
+          "gross": 804000000
+        }
+      },
+      "unmatched_messages": [],
+      "credits": [
+        {
+          "account": "NQ",
+          "ref": "D41",
+          "gross": 402000000,
+          "p": 400000000,
+          "i": 2000000,
+          "copies": 2,
+          "disposition": "SUPPORTED"
+        },
+        {
+          "account": "NQ",
+          "ref": "D42",
+          "gross": 402000000,
+          "p": 400000000,
+          "i": 2000000,
+          "copies": 1,
+          "disposition": "SUPPORTED"
+        }
+      ]
+    },
+    "Conflict": {
+      "economic_time": 38940,
+      "knowledge_time": 38940,
+      "wrong_join_principal": 1600000000,
+      "by_account": {
+        "NQ": {
+          "principal": 400000000,
+          "interest": 2000000,
+          "held_gross": 402000000,
+          "gross": 804000000
+        }
+      },
+      "unmatched_messages": [],
+      "credits": [
+        {
+          "account": "NQ",
+          "ref": "D41",
+          "gross": 402000000,
+          "p": 400000000,
+          "i": 2000000,
+          "copies": 3,
+          "disposition": "CONFLICT"
+        },
+        {
+          "account": "NQ",
+          "ref": "D42",
+          "gross": 402000000,
+          "p": 400000000,
+          "i": 2000000,
+          "copies": 1,
+          "disposition": "SUPPORTED"
+        }
+      ]
+    }
+  },
+  "transfer": [
+    {
+      "economic_time": 36900,
+      "knowledge_time": 36900,
+      "wrong_join_principal": 320000000,
+      "by_account": {
+        "East": {
+          "principal": 120000000,
+          "interest": 600000,
+          "held_gross": 0,
+          "gross": 120600000
+        },
+        "West": {
+          "principal": 80000000,
+          "interest": 400000,
+          "held_gross": 0,
+          "gross": 80400000
+        }
+      },
+      "unmatched_messages": [
+        "E-3"
+      ],
+      "credits": [
+        {
+          "account": "East",
+          "ref": "D9",
+          "gross": 120600000,
+          "p": 120000000,
+          "i": 600000,
+          "copies": 2,
+          "disposition": "SUPPORTED"
+        },
+        {
+          "account": "West",
+          "ref": "D9",
+          "gross": 80400000,
+          "p": 80000000,
+          "i": 400000,
+          "copies": 1,
+          "disposition": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "economic_time": 36900,
+      "knowledge_time": 37140,
+      "wrong_join_principal": 350000000,
+      "by_account": {
+        "East": {
+          "principal": 150000000,
+          "interest": 750000,
+          "held_gross": 0,
+          "gross": 150750000
+        },
+        "West": {
+          "principal": 80000000,
+          "interest": 400000,
+          "held_gross": 0,
+          "gross": 80400000
+        }
+      },
+      "unmatched_messages": [],
+      "credits": [
+        {
+          "account": "East",
+          "ref": "D10",
+          "gross": 30150000,
+          "p": 30000000,
+          "i": 150000,
+          "copies": 1,
+          "disposition": "SUPPORTED"
+        },
+        {
+          "account": "East",
+          "ref": "D9",
+          "gross": 120600000,
+          "p": 120000000,
+          "i": 600000,
+          "copies": 2,
+          "disposition": "SUPPORTED"
+        },
+        {
+          "account": "West",
+          "ref": "D9",
+          "gross": 80400000,
+          "p": 80000000,
+          "i": 400000,
+          "copies": 1,
+          "disposition": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "economic_time": 37140,
+      "knowledge_time": 37140,
+      "wrong_join_principal": 350000000,
+      "by_account": {
+        "East": {
+          "principal": 150000000,
+          "interest": 750000,
+          "held_gross": 0,
+          "gross": 150750000
+        },
+        "West": {
+          "principal": 80000000,
+          "interest": 400000,
+          "held_gross": 0,
+          "gross": 80400000
+        }
+      },
+      "unmatched_messages": [],
+      "credits": [
+        {
+          "account": "East",
+          "ref": "D10",
+          "gross": 30150000,
+          "p": 30000000,
+          "i": 150000,
+          "copies": 1,
+          "disposition": "SUPPORTED"
+        },
+        {
+          "account": "East",
+          "ref": "D9",
+          "gross": 120600000,
+          "p": 120000000,
+          "i": 600000,
+          "copies": 2,
+          "disposition": "SUPPORTED"
+        },
+        {
+          "account": "West",
+          "ref": "D9",
+          "gross": 80400000,
+          "p": 80000000,
+          "i": 400000,
+          "copies": 1,
+          "disposition": "SUPPORTED"
+        }
+      ]
+    }
+  ],
+  "allocations": [
+    {
+      "as_of": "2026-06-15T09:00:00+00:00",
+      "allocation": "principal",
+      "default_occurred": false,
+      "open_claim": {
+        "principal": 795000000,
+        "interest": 5000000
+      },
+      "cash": {
+        "principal": 205000000,
+        "interest": 0,
+        "recovery": 0,
+        "unresolved": 0
+      },
+      "events": [
+        {
+          "id": "K1",
+          "utc": "2026-06-15T09:00:00+00:00",
+          "cash": {
+            "principal": 205000000,
+            "interest": 0,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 795000000,
+            "interest": 5000000
+          }
+        }
+      ]
+    },
+    {
+      "as_of": "2026-06-15T09:00:00+00:00",
+      "allocation": "interest",
+      "default_occurred": false,
+      "open_claim": {
+        "principal": 800000000,
+        "interest": 0
+      },
+      "cash": {
+        "principal": 200000000,
+        "interest": 5000000,
+        "recovery": 0,
+        "unresolved": 0
+      },
+      "events": [
+        {
+          "id": "K1",
+          "utc": "2026-06-15T09:00:00+00:00",
+          "cash": {
+            "principal": 200000000,
+            "interest": 5000000,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 800000000,
+            "interest": 0
+          }
+        }
+      ]
+    },
+    {
+      "as_of": "2026-06-17T12:00:00+00:00",
+      "allocation": "principal",
+      "default_occurred": false,
+      "open_claim": {
+        "principal": 0,
+        "interest": 1
+      },
+      "cash": {
+        "principal": 1000000000,
+        "interest": 4999999,
+        "recovery": 0,
+        "unresolved": 0
+      },
+      "events": [
+        {
+          "id": "K1",
+          "utc": "2026-06-15T09:00:00+00:00",
+          "cash": {
+            "principal": 205000000,
+            "interest": 0,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 795000000,
+            "interest": 5000000
+          }
+        },
+        {
+          "id": "K2",
+          "utc": "2026-06-17T12:00:00+00:00",
+          "cash": {
+            "principal": 1000000000,
+            "interest": 4999999,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 0,
+            "interest": 1
+          }
+        }
+      ]
+    },
+    {
+      "as_of": "2026-06-17T12:00:00+00:00",
+      "allocation": "interest",
+      "default_occurred": false,
+      "open_claim": {
+        "principal": 1,
+        "interest": 0
+      },
+      "cash": {
+        "principal": 999999999,
+        "interest": 5000000,
+        "recovery": 0,
+        "unresolved": 0
+      },
+      "events": [
+        {
+          "id": "K1",
+          "utc": "2026-06-15T09:00:00+00:00",
+          "cash": {
+            "principal": 200000000,
+            "interest": 5000000,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 800000000,
+            "interest": 0
+          }
+        },
+        {
+          "id": "K2",
+          "utc": "2026-06-17T12:00:00+00:00",
+          "cash": {
+            "principal": 999999999,
+            "interest": 5000000,
+            "recovery": 0,
+            "unresolved": 0
+          },
+          "outstanding": {
+            "principal": 1,
+            "interest": 0
+          }
+        }
+      ]
+    }
+  ]
+}

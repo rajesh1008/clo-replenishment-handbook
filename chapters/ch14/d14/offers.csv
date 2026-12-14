@@ -1,0 +1,7 @@
+id,role,currency,face,clean_price_bp,lot_size,accrued_bp,assignment_fee,coupon_bp,discount_cliff_bp,status
+EXISTING,portfolio,USD,90000000,10000,250000,0,0,700,8500,performing
+CASH,principal_cash,USD,10000000,10000,1,0,0,0,8500,cleared
+LINDEN,candidate,USD,10000000,9500,250000,125,3500,750,8500,quoted
+CLASS_A,debt,USD,80000000,10000,1,0,0,0,0,senior
+CLASS_B,debt,USD,10000000,10000,1,0,0,0,0,mezzanine
+EQUITY,equity,USD,10000000,10000,1,0,0,0,0,subordinated

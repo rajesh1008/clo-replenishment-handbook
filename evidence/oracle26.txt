@@ -1,0 +1,24 @@
+=== CHAPTER 26 INDEPENDENT BITEMPORAL DOWNGRADE ORACLE (oracle26.py) ===
+Deal: North Quay 1 | Branch: D26 | Window: June 2027 (UTC)
+
+1. VINTAGE INTEGRITY & CAUSAL MONOTONICITY
+  Rows Verified        : 15 (14 CORE_D26 + 1 BACKDATE_STRESS) -> PASS
+  Causal Invariant     : rating_effective_time <= agency_receipt_time <= trustee_ingestion_time -> PASS
+  Focal Event V26-011  : Kestrel Packaging TLB (NQ1-TRADE-09, USD 5,000,000) S&P B- -> CCC+ (MV 70.00%)
+  Event Timeline       : Trade 1 Jun 10:00Z < Eff 3 Jun 18:00Z < Rec 4 Jun 09:00Z < Ingest 7 Jun 09:00Z < Settle 7 Jun 16:00Z
+  Verified Lags        : Effective->Receipt = 15h | Trustee Feed Lag = 72h (exact 3 days)
+
+2. INDEPENDENT CCC EXCESS HAIRCUT & COMBINED A+B OC RECONCILIATION
+  Pre-Downgrade / Halt : CCC Par USD 6,500,000 (6.50% <= 7.50% cap) | Haircut USD 0 | ACPA USD 100,000,000 | OC 10/9 (111.11% PASS, +USD 1,000,000)
+  Post-Downgrade       : CCC Par USD 11,500,000 (11.50%) | Excess USD 4,000,000 -> Cinder (3.5m @ 50%: USD 1,750,000) + Kestrel (0.5m @ 70%: USD 150,000)
+  Haircut & Externality: True Lowest-MV Haircut USD 1,900,000 vs Naive Single-Loan USD 1,200,000 (Externality +USD 700,000)
+  Revised OC Ratio     : ACPA USD 98,100,000 / Debt USD 90,000,000 = 109/100 (109.00% < 110.00% FAIL, -USD 900,000 shortfall)
+  OC Cure Minimality   : Exact USD 1 unit paydown = USD 818,182 (818,181 fails) | USD 100k unit paydown = USD 900,000 (800,000 fails)
+
+3. EXHAUSTIVE BITEMPORAL AXIS CENSUS & BACKDATE RESTATEMENT PROOF
+  Chronological Census : 11 checkpoints x 3 axes = 33 evaluations -> 3 trustee-lag divergences (4-6 Jun), 1 look-ahead hit (3 Jun 20:00Z) -> PASS
+  Backdate Stress BD1  : 10-Jun restatement backdated to 31-May -> Clean PIT 1 Jun = 10/9 PASS (0 leak) | UNSAFE effective-only = 109/100 BIAS (217h leak) -> PASS
+
+4. EVIDENCE PACK TIE-OUT: 12/12 scenarios in downgrade26.json and d26-key.csv matched 100% -> PASS
+
+ALL CHAPTER 26 ORACLE CHECKS PASSED (15 vintage rows; 33 bitemporal census evals; exact OC cure minimality; zero residual).

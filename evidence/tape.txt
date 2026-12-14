@@ -1,0 +1,16 @@
+Refer amount basis
+face {'lots': 100, 'face': 10000000, 'clean': 9700000, 'accrued': 0, 'cents': 970000000}
+cash {'lots': 103, 'face': 10300000, 'clean': 9991000, 'accrued': 0, 'cents': 999100000}
+{'lots': 102, 'face': 10200000, 'clean': 9894000, 'accrued': 76500, 'cents': 997050000}
+West minimum 1 (102, 8500, 60, 42)
+West minimum 50 (102, 4500, 52, 50)
+West minimum 60 (101, 97250, 41, 60)
+10:00 9384000 8820960 0 1
+11:14 9384000 8820960 0 1
+11:15 9180000 8629200 0 1
+11:19 9180000 8629200 0 1
+11:20 9180000 8629200 1020000 0
+Repeated credit 2 8160000
+Distinct amounts only 510000
+Conflicting marks 9180000 None
+Hold revision gap

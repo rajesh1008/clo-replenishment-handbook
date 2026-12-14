@@ -1,0 +1,17 @@
+case,line,kind,face,restricted,flags,default,discount
+paid,Loans,loan,94000000,0,plain,,
+paid,Principal,cash,6000000,0,plain,,
+held,Loans,loan,90000000,0,plain,,
+held,Principal,cash,10000000,4000000,plain,,
+before,Other,loan,89000000,0,plain,,
+before,Tile,loan,12000000,0,plain,,
+before,Principal,cash,4000000,0,plain,,
+after,Other,loan,89000000,0,plain,,
+after,Tile,loan,12000000,0,default,4000000,
+after,Principal,cash,4000000,0,plain,,
+loom,Other,loan,89000000,0,plain,,
+loom,Loom,loan,10000000,0,default+discount,6000000,7000000
+loom,Principal,cash,4000000,0,plain,,
+second,Other,loan,80000000,0,plain,,
+second,Twelve,loan,12000000,0,default+discount,8000000,5000000
+second,Principal,cash,4000000,0,plain,,

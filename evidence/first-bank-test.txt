@@ -1,0 +1,109 @@
+test_bridge (test_bank.Bank.test_bridge) ... ok
+test_coupon (test_bank.Bank.test_coupon) ... ok
+test_cover (test_bank.Bank.test_cover) ... ok
+test_evidence (test_bank.Bank.test_evidence) ... ok
+test_grid (test_bank.Bank.test_grid) ... ok
+test_matrix (test_bank.Bank.test_matrix) ... FAIL
+test_sterling (test_bank.Bank.test_sterling) ... ok
+test_tickets (test_bank.Bank.test_tickets) ... ok
+test_all_envelopes (test_batch.Batch.test_all_envelopes) ... ok
+test_boundary_dollars (test_batch.Batch.test_boundary_dollars) ... ok
+test_clock (test_batch.Batch.test_clock) ... ok
+test_g4 (test_batch.Batch.test_g4) ... ok
+test_gaps (test_batch.Batch.test_gaps) ... ok
+test_independent (test_batch.Batch.test_independent) ... ok
+test_loss_comparison (test_batch.Batch.test_loss_comparison) ... ok
+test_marsh_calendar (test_batch.Batch.test_marsh_calendar) ... ok
+test_matching_marginals (test_batch.Batch.test_matching_marginals) ... ok
+test_payment (test_batch.Batch.test_payment) ... ok
+test_repeat_and_version (test_batch.Batch.test_repeat_and_version) ... ok
+test_river (test_batch.Batch.test_river) ... ok
+test_cure (test_distribution.DistributionTests.test_cure) ... ok
+test_inverse (test_distribution.DistributionTests.test_inverse) ... ok
+test_invoice (test_distribution.DistributionTests.test_invoice) ... ok
+test_refer (test_distribution.DistributionTests.test_refer) ... ok
+test_sources (test_distribution.DistributionTests.test_sources) ... ok
+test_time (test_distribution.DistributionTests.test_time) ... ok
+test_two_dates (test_distribution.DistributionTests.test_two_dates) ... ok
+test_zero_is_evidence (test_distribution.DistributionTests.test_zero_is_evidence) ... ok
+test_bad_split (test_events.Events.test_bad_split) ... ok
+test_boundary (test_events.Events.test_boundary) ... ok
+test_copied_advice (test_events.Events.test_copied_advice) ... ok
+test_four_cases (test_events.Events.test_four_cases) ... ok
+test_interest_first (test_events.Events.test_interest_first) ... ok
+test_missing_left (test_events.Events.test_missing_left) ... ok
+test_order (test_events.Events.test_order) ... ok
+test_transfer (test_events.Events.test_transfer) ... ok
+test_unique (test_events.Events.test_unique) ... ok
+test_unmatched (test_events.Events.test_unmatched) ... ok
+test_unsupported (test_events.Events.test_unsupported) ... ok
+test_visibility (test_events.Events.test_visibility) ... ok
+test_invalid (test_holders.Holders.test_invalid) ... ok
+test_match (test_holders.Holders.test_match) ... ok
+test_protection (test_holders.Holders.test_protection) ... ok
+test_split (test_holders.Holders.test_split) ... ok
+test_bell (test_issuer.Issuer.test_bell) ... ok
+test_break_even (test_issuer.Issuer.test_break_even) ... ok
+test_different_histories (test_issuer.Issuer.test_different_histories) ... ok
+test_harbour (test_issuer.Issuer.test_harbour) ... ok
+test_perimeter (test_issuer.Issuer.test_perimeter) ... ok
+test_quotes (test_issuer.Issuer.test_quotes) ... ok
+test_register (test_issuer.Issuer.test_register) ... ok
+test_servicing (test_issuer.Issuer.test_servicing) ... ok
+test_terminal_crosscheck (test_issuer.Issuer.test_terminal_crosscheck) ... ok
+test_changed_price (test_review.Review.test_changed_price) ... ok
+test_combination (test_review.Review.test_combination) ... ok
+test_coupon (test_review.Review.test_coupon) ... ok
+test_coverage_two_inputs (test_review.Review.test_coverage_two_inputs) ... ok
+test_denominator (test_review.Review.test_denominator) ... ok
+test_duplicate (test_review.Review.test_duplicate) ... ok
+test_expiry (test_review.Review.test_expiry) ... ok
+test_forward_rating (test_review.Review.test_forward_rating) ... ok
+test_headroom_property (test_review.Review.test_headroom_property) ... ok
+test_late (test_review.Review.test_late) ... ok
+test_missing_child (test_review.Review.test_missing_child) ... ok
+test_original (test_review.Review.test_original) ... ok
+test_replay (test_review.Review.test_replay) ... ok
+test_slices (test_review.Review.test_slices) ... ok
+test_stale (test_review.Review.test_stale) ... ok
+test_wrong_split_balances (test_review.Review.test_wrong_split_balances) ... ok
+test_clock (test_settlement.Settlement.test_clock) ... ok
+test_conflict (test_settlement.Settlement.test_conflict) ... ok
+test_cut (test_settlement.Settlement.test_cut) ... ok
+test_paydown (test_settlement.Settlement.test_paydown) ... ok
+test_receive (test_settlement.Settlement.test_receive) ... ok
+test_replay (test_settlement.Settlement.test_replay) ... ok
+test_split_cash (test_settlement.Settlement.test_split_cash) ... ok
+test_three_days (test_settlement.Settlement.test_three_days) ... ok
+test_timing_contradictions (test_settlement.Settlement.test_timing_contradictions) ... ok
+test_wire (test_settlement.Settlement.test_wire) ... ok
+test_balanced_wrong_recipient (test_waterfall.TestPayment.test_balanced_wrong_recipient) ... ok
+test_grid (test_waterfall.TestPayment.test_grid) ... ok
+test_limit (test_waterfall.TestPayment.test_limit) ... ok
+test_register_error (test_waterfall.TestPayment.test_register_error) ... ok
+test_schedules (test_waterfall.TestPayment.test_schedules) ... ok
+test_unresolved (test_waterfall.TestPayment.test_unresolved) ... ok
+
+======================================================================
+FAIL: test_matrix (test_bank.Bank.test_matrix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4b4ce1127c0b/C007/lab/test_bank.py", line 27, in test_matrix
+    self.assertEqual([x['advantage'] for x in a.values()],[-150,600,120,-40,200])
+AssertionError: Lists differ: [Fraction(-150, 1), Fraction(600, 1), Frac[44 chars], 1)] != [-150, 600, 120, -40, 200]
+
+First differing element 4:
+Fraction(150, 1)
+200
+
++ [-150, 600, 120, -40, 200]
+- [Fraction(-150, 1),
+-  Fraction(600, 1),
+-  Fraction(120, 1),
+-  Fraction(-40, 1),
+-  Fraction(150, 1)]
+
+----------------------------------------------------------------------
+Ran 85 tests in 0.863s
+
+FAILED (failures=1)

@@ -1,0 +1,2 @@
+[(6, Fraction(11, 10), True), (3, Fraction(16, 15), False)]
+[(5, Fraction(89, 80), True), (1, Fraction(17, 16), False)]

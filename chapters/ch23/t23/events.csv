@@ -1,0 +1,27 @@
+event_id,event_time_utc,settlement_day,order_id,borrower,sector,par_usd,price_bp,coupon_bp,wal_years,action,approval_id,approval_expires_utc,idempotency_key,actor,notes
+E01,2027-06-07T09:10:00Z,T+0,F23-A,Harbour Freight TLB,Logistics,4000000,9500,900,4.50,DRAFT_ORDER,,,,pm_desk,Stage hypothetical draft for F23-A
+E02,2027-06-07T09:20:00Z,T+0,F23-B,Kestrel MedTech TLB,Healthcare,5000000,9600,960,4.80,DRAFT_ORDER,,,,pm_desk,Stage hypothetical draft for F23-B
+E03,2027-06-07T09:30:00Z,T+0,F23-C,Linden Packaging TLB,Consumer,3000000,9800,880,3.20,DRAFT_ORDER,,,,pm_desk,Stage hypothetical draft for F23-C
+E04,2027-06-07T09:40:00Z,T+0,F23-G,Pinnacle Energy TLB,Energy,1000000,9900,820,3.50,DRAFT_ORDER,,,,pm_desk,Stage hypothetical draft for F23-G
+E05,2027-06-07T10:00:00Z,T+0,F23-A,Harbour Freight TLB,Logistics,4000000,9500,900,4.50,APPROVE_ORDER,APR-2301,2027-06-11T17:00:00Z,,investment_committee,Approve F23-A at compliance epoch 0
+E06,2027-06-07T10:05:00Z,T+0,F23-B,Kestrel MedTech TLB,Healthcare,5000000,9600,960,4.80,APPROVE_ORDER,APR-2302,2027-06-11T17:00:00Z,,investment_committee,Approve F23-B at compliance epoch 0
+E07,2027-06-07T10:10:00Z,T+0,F23-C,Linden Packaging TLB,Consumer,3000000,9800,880,3.20,APPROVE_ORDER,APR-2303,2027-06-11T17:00:00Z,,investment_committee,Approve F23-C at compliance epoch 0
+E08,2027-06-07T10:15:00Z,T+0,F23-G,Pinnacle Energy TLB,Energy,1000000,9900,820,3.50,APPROVE_ORDER,APR-2304,2027-06-09T17:00:00Z,,investment_committee,Approve F23-G with 48h approval TTL
+E09,2027-06-07T10:30:00Z,T+0,F23-A,Harbour Freight TLB,Logistics,4000000,9500,900,4.50,COMMIT_ORDER,APR-2301,,IDEM-F23A-001,execution_gateway,Binding commit for F23-A reserving 3.80m cash
+E10,2027-06-07T10:45:00Z,T+0,F23-B,Kestrel MedTech TLB,Healthcare,5000000,9600,960,4.80,COMMIT_ORDER,APR-2302,,IDEM-F23B-001,execution_gateway,Binding commit for F23-B reserving 4.80m cash
+E11,2027-06-07T11:30:00Z,T+0,F23-C,Linden Packaging TLB,Consumer,3000000,9800,880,3.20,COMMIT_LOST_ACK,APR-2303,,IDEM-F23C-001,execution_gateway,Commit sent for F23-C but gateway ACK lost; defensive 2.94m reserve
+E12,2027-06-07T11:31:00Z,T+0,F23-C,Linden Packaging TLB,Consumer,3000000,9800,880,3.20,RETRY_COMMIT_SAME_KEY,APR-2303,,IDEM-F23C-001,execution_gateway,Retry with identical idempotency key deduplicated without double booking
+E13,2027-06-07T11:35:00Z,T+0,F23-C,Linden Packaging TLB,Consumer,3000000,9800,880,3.20,CONFIRM_LOST_ACK,APR-2303,,IDEM-F23C-001,haven_trustee,Gateway confirms receipt of IDEM-F23C-001; transitions to COMMITTED_PENDING
+E14,2027-06-08T09:00:00Z,T+1,F23-D,Meridian Systems TLB,Technology,2000000,9900,840,4.20,DRAFT_ORDER,,,,pm_desk,Stage hypothetical draft for F23-D
+E15,2027-06-08T10:00:00Z,T+1,F23-D,Meridian Systems TLB,Technology,2000000,9900,840,4.20,CANCEL_ORDER,,,,pm_desk,Cancel F23-D draft before approval; zero holdings or cash mutation
+E16,2027-06-10T09:00:00Z,T+3,F23-G,Pinnacle Energy TLB,Energy,1000000,9900,820,3.50,COMMIT_ORDER,APR-2304,,IDEM-F23G-LATE,execution_gateway,Attempt commit on F23-G after 48h TTL expiry; auto-expires and rejects
+E17,2027-06-10T15:00:00Z,T+3,F23-A,Harbour Freight TLB,Logistics,4000000,9500,900,4.50,SETTLE_ORDER,APR-2301,,IDEM-F23A-001,haven_trustee,Haven confirms T+3 settlement of F23-A; promoted to SETTLED_ACTUAL
+E18,2027-06-11T14:00:00Z,T+4,F23-C,Linden Packaging TLB,Consumer,3000000,9800,880,3.20,SETTLE_ORDER,APR-2303,,IDEM-F23C-001,haven_trustee,Haven confirms T+4 settlement of F23-C; promoted to SETTLED_ACTUAL
+E19,2027-06-11T15:00:00Z,T+4,F23-E,Northstar Industrial TLB,Industrials,1500000,9600,920,3.40,DRAFT_ORDER,,,,pm_desk,Stage F23-E draft while F23-B remains COMMITTED_PENDING
+E20,2027-06-11T15:30:00Z,T+4,F23-E,Northstar Industrial TLB,Industrials,1500000,9600,920,3.40,APPROVE_ORDER,APR-2305,2027-06-16T17:00:00Z,,investment_committee,Approve F23-E at epoch 0 assuming F23-B settles on T+5
+E21,2027-06-14T16:00:00Z,T+5,F23-B,Kestrel MedTech TLB,Healthcare,5000000,9600,960,4.80,FAIL_SETTLEMENT,APR-2302,,IDEM-F23B-001,haven_trustee,F23-B fails T+5 delivery; actual holdings untouched; cash released; ratios recalculated; APR-2305 auto-expired
+E22,2027-06-14T16:30:00Z,T+5,F23-E,Northstar Industrial TLB,Industrials,1500000,9600,920,3.40,COMMIT_ORDER,APR-2305,,IDEM-F23E-STALE,execution_gateway,Attempt to reuse stale approval APR-2305 after F23-B failure; blocked
+E23,2027-06-15T09:00:00Z,T+6,F23-F,Orchard Health TLB,Healthcare,4000000,9700,910,3.60,DRAFT_ORDER,,,,pm_desk,Stage fresh replacement F23-F on recalculated post-failure portfolio
+E24,2027-06-15T09:30:00Z,T+6,F23-F,Orchard Health TLB,Healthcare,4000000,9700,910,3.60,APPROVE_ORDER,APR-2306,2027-06-18T17:00:00Z,,investment_committee,Fresh approval APR-2306 bound to recalculated epoch 1
+E25,2027-06-15T10:00:00Z,T+6,F23-F,Orchard Health TLB,Healthcare,4000000,9700,910,3.60,COMMIT_ORDER,APR-2306,,IDEM-F23F-001,execution_gateway,Binding commit for F23-F under fresh epoch-1 approval reserving 3.88m cash
+E26,2027-06-15T15:00:00Z,T+6,F23-F,Orchard Health TLB,Healthcare,4000000,9700,910,3.60,SETTLE_ORDER,APR-2306,,IDEM-F23F-001,haven_trustee,Haven confirms settlement of F23-F; promoted to SETTLED_ACTUAL

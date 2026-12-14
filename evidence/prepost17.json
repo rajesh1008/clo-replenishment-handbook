@@ -1,0 +1,2364 @@
+{
+  "deal": "NQ1",
+  "branch": "P17",
+  "as_of_utc": "2027-04-26T12:00Z",
+  "rules": {
+    "trade_date": "2027-04-26",
+    "interim_date": "2027-04-29",
+    "final_date": "2027-05-03",
+    "maturity_limit": "2031-06-30",
+    "target_par_base": 100000000,
+    "covered_debt": 90000000,
+    "oc_trigger": "11/10",
+    "oc_trigger_pct": "110.00%",
+    "health_cap": "1/4",
+    "health_cap_pct": "25.00%",
+    "obligor_cap": "1/10",
+    "obligor_cap_pct": "10.00%",
+    "cleared_cash_floor": 0
+  },
+  "opening": {
+    "loans_par": 97000000,
+    "cleared_cash": 3000000,
+    "collateral_par": 100000000,
+    "covered_debt": 90000000,
+    "health_par": 20000000,
+    "health_pct": "20.00%",
+    "oc_ratio": "10/9",
+    "oc_pct": "111.11%"
+  },
+  "scenarios": {
+    "P17_ATOMIC_MISMATCH": {
+      "proposal_id": "P17_ATOMIC_MISMATCH",
+      "deal": "NQ1",
+      "branch": "P17",
+      "as_of_utc": "2027-04-26T12:00Z",
+      "leg_count": 2,
+      "sell_legs": [
+        "MISMATCH_S1"
+      ],
+      "buy_legs": [
+        "MISMATCH_P1"
+      ],
+      "economics": {
+        "total_sell_par": 8000000,
+        "total_sell_proceeds": 7880000,
+        "total_buy_par": 10000000,
+        "total_buy_cost": 9600000,
+        "net_cash_change": -1720000,
+        "net_par_build": 280000
+      },
+      "eligibility": {
+        "overall_status": "pass",
+        "all_purchases_eligible": true,
+        "legs": [
+          {
+            "leg_id": "MISMATCH_P1",
+            "facility": "NQ_CAND_MEDLINE",
+            "status": "pass",
+            "eligible_to_buy": true,
+            "failed_fields": [],
+            "refer_fields": [],
+            "fields": {
+              "rank": {
+                "state": "pass",
+                "value": "FIRST",
+                "reason": "FIRST"
+              },
+              "country": {
+                "state": "pass",
+                "value": "US",
+                "reason": "US"
+              },
+              "currency": {
+                "state": "pass",
+                "value": "USD_ONLY",
+                "reason": "USD_ONLY"
+              },
+              "grade": {
+                "state": "pass",
+                "value": "B",
+                "reason": "B"
+              },
+              "maturity": {
+                "state": "pass",
+                "value": "2030-12-31",
+                "reason": "within_limit"
+              }
+            }
+          }
+        ]
+      },
+      "checkpoints": [
+        {
+          "checkpoint": "T+0",
+          "as_of_date": "2027-04-26",
+          "settled_legs": [],
+          "pending_legs": [
+            "MISMATCH_S1",
+            "MISMATCH_P1"
+          ],
+          "cleared_cash": 3000000,
+          "pending_sale_proceeds": 7880000,
+          "pending_purchase_cost": 9600000,
+          "projected_net_cash": 1280000,
+          "settled_loans_par": 97000000,
+          "settled_loans_cost": 97000000,
+          "pending_sale_par": 8000000,
+          "pending_purchase_par": 10000000,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        },
+        {
+          "checkpoint": "T+3",
+          "as_of_date": "2027-04-29",
+          "settled_legs": [
+            "MISMATCH_P1"
+          ],
+          "pending_legs": [
+            "MISMATCH_S1"
+          ],
+          "cleared_cash": -6600000,
+          "pending_sale_proceeds": 7880000,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": 1280000,
+          "settled_loans_par": 107000000,
+          "settled_loans_cost": 106600000,
+          "pending_sale_par": 8000000,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100400000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "251/225",
+          "par_oc_pct": "111.56%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 30000000,
+          "health_ratio_base": "3/10",
+          "health_pct_base": "30.00%",
+          "health_ratio_cpa": "75/251",
+          "health_pct_cpa": "29.88%",
+          "max_obligor_borrower": "B_MEDLINE",
+          "max_obligor_par": 10000000,
+          "max_obligor_ratio": "1/10",
+          "max_obligor_pct": "10.00%",
+          "checks": {
+            "cash_ok": false,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": false,
+            "obligor_ok": true
+          },
+          "binding_failures": [
+            "interim_cash_deficit",
+            "healthcare_concentration"
+          ],
+          "binding_refers": [],
+          "status": "fail"
+        },
+        {
+          "checkpoint": "T+7",
+          "as_of_date": "2027-05-03",
+          "settled_legs": [
+            "MISMATCH_S1",
+            "MISMATCH_P1"
+          ],
+          "pending_legs": [],
+          "cleared_cash": 1280000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": 1280000,
+          "settled_loans_par": 99000000,
+          "settled_loans_cost": 98600000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100280000,
+          "settled_collateral_cost": 99880000,
+          "par_oc_ratio": "2507/2250",
+          "par_oc_pct": "111.42%",
+          "cost_oc_ratio": "2497/2250",
+          "cost_oc_pct": "110.98%",
+          "health_par": 22000000,
+          "health_ratio_base": "11/50",
+          "health_pct_base": "22.00%",
+          "health_ratio_cpa": "550/2507",
+          "health_pct_cpa": "21.94%",
+          "max_obligor_borrower": "B_MEDLINE",
+          "max_obligor_par": 10000000,
+          "max_obligor_ratio": "1/10",
+          "max_obligor_pct": "10.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        }
+      ],
+      "t0": {
+        "checkpoint": "T+0",
+        "as_of_date": "2027-04-26",
+        "settled_legs": [],
+        "pending_legs": [
+          "MISMATCH_S1",
+          "MISMATCH_P1"
+        ],
+        "cleared_cash": 3000000,
+        "pending_sale_proceeds": 7880000,
+        "pending_purchase_cost": 9600000,
+        "projected_net_cash": 1280000,
+        "settled_loans_par": 97000000,
+        "settled_loans_cost": 97000000,
+        "pending_sale_par": 8000000,
+        "pending_purchase_par": 10000000,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "t3": {
+        "checkpoint": "T+3",
+        "as_of_date": "2027-04-29",
+        "settled_legs": [
+          "MISMATCH_P1"
+        ],
+        "pending_legs": [
+          "MISMATCH_S1"
+        ],
+        "cleared_cash": -6600000,
+        "pending_sale_proceeds": 7880000,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": 1280000,
+        "settled_loans_par": 107000000,
+        "settled_loans_cost": 106600000,
+        "pending_sale_par": 8000000,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100400000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "251/225",
+        "par_oc_pct": "111.56%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 30000000,
+        "health_ratio_base": "3/10",
+        "health_pct_base": "30.00%",
+        "health_ratio_cpa": "75/251",
+        "health_pct_cpa": "29.88%",
+        "max_obligor_borrower": "B_MEDLINE",
+        "max_obligor_par": 10000000,
+        "max_obligor_ratio": "1/10",
+        "max_obligor_pct": "10.00%",
+        "checks": {
+          "cash_ok": false,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": false,
+          "obligor_ok": true
+        },
+        "binding_failures": [
+          "interim_cash_deficit",
+          "healthcare_concentration"
+        ],
+        "binding_refers": [],
+        "status": "fail"
+      },
+      "t7": {
+        "checkpoint": "T+7",
+        "as_of_date": "2027-05-03",
+        "settled_legs": [
+          "MISMATCH_S1",
+          "MISMATCH_P1"
+        ],
+        "pending_legs": [],
+        "cleared_cash": 1280000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": 1280000,
+        "settled_loans_par": 99000000,
+        "settled_loans_cost": 98600000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100280000,
+        "settled_collateral_cost": 99880000,
+        "par_oc_ratio": "2507/2250",
+        "par_oc_pct": "111.42%",
+        "cost_oc_ratio": "2497/2250",
+        "cost_oc_pct": "110.98%",
+        "health_par": 22000000,
+        "health_ratio_base": "11/50",
+        "health_pct_base": "22.00%",
+        "health_ratio_cpa": "550/2507",
+        "health_pct_cpa": "21.94%",
+        "max_obligor_borrower": "B_MEDLINE",
+        "max_obligor_par": 10000000,
+        "max_obligor_ratio": "1/10",
+        "max_obligor_pct": "10.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "diagnostics": {
+        "final_numeric_only_pass": true,
+        "interim_cash_trap": true,
+        "unchanged_health_ineligible_trap": false,
+        "health_ratio_unchanged": false
+      },
+      "binding_constraints": [
+        "interim_cash_deficit",
+        "healthcare_concentration"
+      ],
+      "overall_decision": "FAIL",
+      "approved": false
+    },
+    "P17_ATOMIC_ALIGNED": {
+      "proposal_id": "P17_ATOMIC_ALIGNED",
+      "deal": "NQ1",
+      "branch": "P17",
+      "as_of_utc": "2027-04-26T12:00Z",
+      "leg_count": 2,
+      "sell_legs": [
+        "ALIGNED_S1"
+      ],
+      "buy_legs": [
+        "ALIGNED_P1"
+      ],
+      "economics": {
+        "total_sell_par": 8000000,
+        "total_sell_proceeds": 7880000,
+        "total_buy_par": 10000000,
+        "total_buy_cost": 9600000,
+        "net_cash_change": -1720000,
+        "net_par_build": 280000
+      },
+      "eligibility": {
+        "overall_status": "pass",
+        "all_purchases_eligible": true,
+        "legs": [
+          {
+            "leg_id": "ALIGNED_P1",
+            "facility": "NQ_CAND_MEDLINE",
+            "status": "pass",
+            "eligible_to_buy": true,
+            "failed_fields": [],
+            "refer_fields": [],
+            "fields": {
+              "rank": {
+                "state": "pass",
+                "value": "FIRST",
+                "reason": "FIRST"
+              },
+              "country": {
+                "state": "pass",
+                "value": "US",
+                "reason": "US"
+              },
+              "currency": {
+                "state": "pass",
+                "value": "USD_ONLY",
+                "reason": "USD_ONLY"
+              },
+              "grade": {
+                "state": "pass",
+                "value": "B",
+                "reason": "B"
+              },
+              "maturity": {
+                "state": "pass",
+                "value": "2030-12-31",
+                "reason": "within_limit"
+              }
+            }
+          }
+        ]
+      },
+      "checkpoints": [
+        {
+          "checkpoint": "T+0",
+          "as_of_date": "2027-04-26",
+          "settled_legs": [],
+          "pending_legs": [
+            "ALIGNED_S1",
+            "ALIGNED_P1"
+          ],
+          "cleared_cash": 3000000,
+          "pending_sale_proceeds": 7880000,
+          "pending_purchase_cost": 9600000,
+          "projected_net_cash": 1280000,
+          "settled_loans_par": 97000000,
+          "settled_loans_cost": 97000000,
+          "pending_sale_par": 8000000,
+          "pending_purchase_par": 10000000,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        },
+        {
+          "checkpoint": "T+3",
+          "as_of_date": "2027-04-29",
+          "settled_legs": [],
+          "pending_legs": [
+            "ALIGNED_S1",
+            "ALIGNED_P1"
+          ],
+          "cleared_cash": 3000000,
+          "pending_sale_proceeds": 7880000,
+          "pending_purchase_cost": 9600000,
+          "projected_net_cash": 1280000,
+          "settled_loans_par": 97000000,
+          "settled_loans_cost": 97000000,
+          "pending_sale_par": 8000000,
+          "pending_purchase_par": 10000000,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        },
+        {
+          "checkpoint": "T+7",
+          "as_of_date": "2027-05-03",
+          "settled_legs": [
+            "ALIGNED_S1",
+            "ALIGNED_P1"
+          ],
+          "pending_legs": [],
+          "cleared_cash": 1280000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": 1280000,
+          "settled_loans_par": 99000000,
+          "settled_loans_cost": 98600000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100280000,
+          "settled_collateral_cost": 99880000,
+          "par_oc_ratio": "2507/2250",
+          "par_oc_pct": "111.42%",
+          "cost_oc_ratio": "2497/2250",
+          "cost_oc_pct": "110.98%",
+          "health_par": 22000000,
+          "health_ratio_base": "11/50",
+          "health_pct_base": "22.00%",
+          "health_ratio_cpa": "550/2507",
+          "health_pct_cpa": "21.94%",
+          "max_obligor_borrower": "B_MEDLINE",
+          "max_obligor_par": 10000000,
+          "max_obligor_ratio": "1/10",
+          "max_obligor_pct": "10.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        }
+      ],
+      "t0": {
+        "checkpoint": "T+0",
+        "as_of_date": "2027-04-26",
+        "settled_legs": [],
+        "pending_legs": [
+          "ALIGNED_S1",
+          "ALIGNED_P1"
+        ],
+        "cleared_cash": 3000000,
+        "pending_sale_proceeds": 7880000,
+        "pending_purchase_cost": 9600000,
+        "projected_net_cash": 1280000,
+        "settled_loans_par": 97000000,
+        "settled_loans_cost": 97000000,
+        "pending_sale_par": 8000000,
+        "pending_purchase_par": 10000000,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "t3": {
+        "checkpoint": "T+3",
+        "as_of_date": "2027-04-29",
+        "settled_legs": [],
+        "pending_legs": [
+          "ALIGNED_S1",
+          "ALIGNED_P1"
+        ],
+        "cleared_cash": 3000000,
+        "pending_sale_proceeds": 7880000,
+        "pending_purchase_cost": 9600000,
+        "projected_net_cash": 1280000,
+        "settled_loans_par": 97000000,
+        "settled_loans_cost": 97000000,
+        "pending_sale_par": 8000000,
+        "pending_purchase_par": 10000000,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "t7": {
+        "checkpoint": "T+7",
+        "as_of_date": "2027-05-03",
+        "settled_legs": [
+          "ALIGNED_S1",
+          "ALIGNED_P1"
+        ],
+        "pending_legs": [],
+        "cleared_cash": 1280000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": 1280000,
+        "settled_loans_par": 99000000,
+        "settled_loans_cost": 98600000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100280000,
+        "settled_collateral_cost": 99880000,
+        "par_oc_ratio": "2507/2250",
+        "par_oc_pct": "111.42%",
+        "cost_oc_ratio": "2497/2250",
+        "cost_oc_pct": "110.98%",
+        "health_par": 22000000,
+        "health_ratio_base": "11/50",
+        "health_pct_base": "22.00%",
+        "health_ratio_cpa": "550/2507",
+        "health_pct_cpa": "21.94%",
+        "max_obligor_borrower": "B_MEDLINE",
+        "max_obligor_par": 10000000,
+        "max_obligor_ratio": "1/10",
+        "max_obligor_pct": "10.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "diagnostics": {
+        "final_numeric_only_pass": true,
+        "interim_cash_trap": false,
+        "unchanged_health_ineligible_trap": false,
+        "health_ratio_unchanged": false
+      },
+      "binding_constraints": [],
+      "overall_decision": "PASS",
+      "approved": true
+    },
+    "P17_SALE_FIRST": {
+      "proposal_id": "P17_SALE_FIRST",
+      "deal": "NQ1",
+      "branch": "P17",
+      "as_of_utc": "2027-04-26T12:00Z",
+      "leg_count": 2,
+      "sell_legs": [
+        "SALEFIRST_S1"
+      ],
+      "buy_legs": [
+        "SALEFIRST_P1"
+      ],
+      "economics": {
+        "total_sell_par": 8000000,
+        "total_sell_proceeds": 7880000,
+        "total_buy_par": 10000000,
+        "total_buy_cost": 9600000,
+        "net_cash_change": -1720000,
+        "net_par_build": 280000
+      },
+      "eligibility": {
+        "overall_status": "pass",
+        "all_purchases_eligible": true,
+        "legs": [
+          {
+            "leg_id": "SALEFIRST_P1",
+            "facility": "NQ_CAND_MEDLINE",
+            "status": "pass",
+            "eligible_to_buy": true,
+            "failed_fields": [],
+            "refer_fields": [],
+            "fields": {
+              "rank": {
+                "state": "pass",
+                "value": "FIRST",
+                "reason": "FIRST"
+              },
+              "country": {
+                "state": "pass",
+                "value": "US",
+                "reason": "US"
+              },
+              "currency": {
+                "state": "pass",
+                "value": "USD_ONLY",
+                "reason": "USD_ONLY"
+              },
+              "grade": {
+                "state": "pass",
+                "value": "B",
+                "reason": "B"
+              },
+              "maturity": {
+                "state": "pass",
+                "value": "2030-12-31",
+                "reason": "within_limit"
+              }
+            }
+          }
+        ]
+      },
+      "checkpoints": [
+        {
+          "checkpoint": "T+0",
+          "as_of_date": "2027-04-26",
+          "settled_legs": [],
+          "pending_legs": [
+            "SALEFIRST_S1",
+            "SALEFIRST_P1"
+          ],
+          "cleared_cash": 3000000,
+          "pending_sale_proceeds": 7880000,
+          "pending_purchase_cost": 9600000,
+          "projected_net_cash": 1280000,
+          "settled_loans_par": 97000000,
+          "settled_loans_cost": 97000000,
+          "pending_sale_par": 8000000,
+          "pending_purchase_par": 10000000,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        },
+        {
+          "checkpoint": "T+3",
+          "as_of_date": "2027-04-29",
+          "settled_legs": [
+            "SALEFIRST_S1"
+          ],
+          "pending_legs": [
+            "SALEFIRST_P1"
+          ],
+          "cleared_cash": 10880000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 9600000,
+          "projected_net_cash": 1280000,
+          "settled_loans_par": 89000000,
+          "settled_loans_cost": 89000000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 10000000,
+          "settled_collateral_par": 99880000,
+          "settled_collateral_cost": 99880000,
+          "par_oc_ratio": "2497/2250",
+          "par_oc_pct": "110.98%",
+          "cost_oc_ratio": "2497/2250",
+          "cost_oc_pct": "110.98%",
+          "health_par": 12000000,
+          "health_ratio_base": "3/25",
+          "health_pct_base": "12.00%",
+          "health_ratio_cpa": "300/2497",
+          "health_pct_cpa": "12.01%",
+          "max_obligor_borrower": "B_KILN_MATERIALS",
+          "max_obligor_par": 7000000,
+          "max_obligor_ratio": "7/100",
+          "max_obligor_pct": "7.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        },
+        {
+          "checkpoint": "T+7",
+          "as_of_date": "2027-05-03",
+          "settled_legs": [
+            "SALEFIRST_S1",
+            "SALEFIRST_P1"
+          ],
+          "pending_legs": [],
+          "cleared_cash": 1280000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": 1280000,
+          "settled_loans_par": 99000000,
+          "settled_loans_cost": 98600000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100280000,
+          "settled_collateral_cost": 99880000,
+          "par_oc_ratio": "2507/2250",
+          "par_oc_pct": "111.42%",
+          "cost_oc_ratio": "2497/2250",
+          "cost_oc_pct": "110.98%",
+          "health_par": 22000000,
+          "health_ratio_base": "11/50",
+          "health_pct_base": "22.00%",
+          "health_ratio_cpa": "550/2507",
+          "health_pct_cpa": "21.94%",
+          "max_obligor_borrower": "B_MEDLINE",
+          "max_obligor_par": 10000000,
+          "max_obligor_ratio": "1/10",
+          "max_obligor_pct": "10.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        }
+      ],
+      "t0": {
+        "checkpoint": "T+0",
+        "as_of_date": "2027-04-26",
+        "settled_legs": [],
+        "pending_legs": [
+          "SALEFIRST_S1",
+          "SALEFIRST_P1"
+        ],
+        "cleared_cash": 3000000,
+        "pending_sale_proceeds": 7880000,
+        "pending_purchase_cost": 9600000,
+        "projected_net_cash": 1280000,
+        "settled_loans_par": 97000000,
+        "settled_loans_cost": 97000000,
+        "pending_sale_par": 8000000,
+        "pending_purchase_par": 10000000,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "t3": {
+        "checkpoint": "T+3",
+        "as_of_date": "2027-04-29",
+        "settled_legs": [
+          "SALEFIRST_S1"
+        ],
+        "pending_legs": [
+          "SALEFIRST_P1"
+        ],
+        "cleared_cash": 10880000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 9600000,
+        "projected_net_cash": 1280000,
+        "settled_loans_par": 89000000,
+        "settled_loans_cost": 89000000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 10000000,
+        "settled_collateral_par": 99880000,
+        "settled_collateral_cost": 99880000,
+        "par_oc_ratio": "2497/2250",
+        "par_oc_pct": "110.98%",
+        "cost_oc_ratio": "2497/2250",
+        "cost_oc_pct": "110.98%",
+        "health_par": 12000000,
+        "health_ratio_base": "3/25",
+        "health_pct_base": "12.00%",
+        "health_ratio_cpa": "300/2497",
+        "health_pct_cpa": "12.01%",
+        "max_obligor_borrower": "B_KILN_MATERIALS",
+        "max_obligor_par": 7000000,
+        "max_obligor_ratio": "7/100",
+        "max_obligor_pct": "7.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "t7": {
+        "checkpoint": "T+7",
+        "as_of_date": "2027-05-03",
+        "settled_legs": [
+          "SALEFIRST_S1",
+          "SALEFIRST_P1"
+        ],
+        "pending_legs": [],
+        "cleared_cash": 1280000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": 1280000,
+        "settled_loans_par": 99000000,
+        "settled_loans_cost": 98600000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100280000,
+        "settled_collateral_cost": 99880000,
+        "par_oc_ratio": "2507/2250",
+        "par_oc_pct": "111.42%",
+        "cost_oc_ratio": "2497/2250",
+        "cost_oc_pct": "110.98%",
+        "health_par": 22000000,
+        "health_ratio_base": "11/50",
+        "health_pct_base": "22.00%",
+        "health_ratio_cpa": "550/2507",
+        "health_pct_cpa": "21.94%",
+        "max_obligor_borrower": "B_MEDLINE",
+        "max_obligor_par": 10000000,
+        "max_obligor_ratio": "1/10",
+        "max_obligor_pct": "10.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "diagnostics": {
+        "final_numeric_only_pass": true,
+        "interim_cash_trap": false,
+        "unchanged_health_ineligible_trap": false,
+        "health_ratio_unchanged": false
+      },
+      "binding_constraints": [],
+      "overall_decision": "PASS",
+      "approved": true
+    },
+    "P17_NO_SALE": {
+      "proposal_id": "P17_NO_SALE",
+      "deal": "NQ1",
+      "branch": "P17",
+      "as_of_utc": "2027-04-26T12:00Z",
+      "leg_count": 1,
+      "sell_legs": [],
+      "buy_legs": [
+        "NOSALE_P1"
+      ],
+      "economics": {
+        "total_sell_par": 0,
+        "total_sell_proceeds": 0,
+        "total_buy_par": 10000000,
+        "total_buy_cost": 9600000,
+        "net_cash_change": -9600000,
+        "net_par_build": 400000
+      },
+      "eligibility": {
+        "overall_status": "pass",
+        "all_purchases_eligible": true,
+        "legs": [
+          {
+            "leg_id": "NOSALE_P1",
+            "facility": "NQ_CAND_MEDLINE",
+            "status": "pass",
+            "eligible_to_buy": true,
+            "failed_fields": [],
+            "refer_fields": [],
+            "fields": {
+              "rank": {
+                "state": "pass",
+                "value": "FIRST",
+                "reason": "FIRST"
+              },
+              "country": {
+                "state": "pass",
+                "value": "US",
+                "reason": "US"
+              },
+              "currency": {
+                "state": "pass",
+                "value": "USD_ONLY",
+                "reason": "USD_ONLY"
+              },
+              "grade": {
+                "state": "pass",
+                "value": "B",
+                "reason": "B"
+              },
+              "maturity": {
+                "state": "pass",
+                "value": "2030-12-31",
+                "reason": "within_limit"
+              }
+            }
+          }
+        ]
+      },
+      "checkpoints": [
+        {
+          "checkpoint": "T+0",
+          "as_of_date": "2027-04-26",
+          "settled_legs": [],
+          "pending_legs": [
+            "NOSALE_P1"
+          ],
+          "cleared_cash": 3000000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 9600000,
+          "projected_net_cash": -6600000,
+          "settled_loans_par": 97000000,
+          "settled_loans_cost": 97000000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 10000000,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        },
+        {
+          "checkpoint": "T+3",
+          "as_of_date": "2027-04-29",
+          "settled_legs": [
+            "NOSALE_P1"
+          ],
+          "pending_legs": [],
+          "cleared_cash": -6600000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": -6600000,
+          "settled_loans_par": 107000000,
+          "settled_loans_cost": 106600000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100400000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "251/225",
+          "par_oc_pct": "111.56%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 30000000,
+          "health_ratio_base": "3/10",
+          "health_pct_base": "30.00%",
+          "health_ratio_cpa": "75/251",
+          "health_pct_cpa": "29.88%",
+          "max_obligor_borrower": "B_MEDLINE",
+          "max_obligor_par": 10000000,
+          "max_obligor_ratio": "1/10",
+          "max_obligor_pct": "10.00%",
+          "checks": {
+            "cash_ok": false,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": false,
+            "obligor_ok": true
+          },
+          "binding_failures": [
+            "interim_cash_deficit",
+            "healthcare_concentration"
+          ],
+          "binding_refers": [],
+          "status": "fail"
+        },
+        {
+          "checkpoint": "T+7",
+          "as_of_date": "2027-05-03",
+          "settled_legs": [
+            "NOSALE_P1"
+          ],
+          "pending_legs": [],
+          "cleared_cash": -6600000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": -6600000,
+          "settled_loans_par": 107000000,
+          "settled_loans_cost": 106600000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100400000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "251/225",
+          "par_oc_pct": "111.56%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 30000000,
+          "health_ratio_base": "3/10",
+          "health_pct_base": "30.00%",
+          "health_ratio_cpa": "75/251",
+          "health_pct_cpa": "29.88%",
+          "max_obligor_borrower": "B_MEDLINE",
+          "max_obligor_par": 10000000,
+          "max_obligor_ratio": "1/10",
+          "max_obligor_pct": "10.00%",
+          "checks": {
+            "cash_ok": false,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": false,
+            "obligor_ok": true
+          },
+          "binding_failures": [
+            "final_cash_deficit",
+            "healthcare_concentration"
+          ],
+          "binding_refers": [],
+          "status": "fail"
+        }
+      ],
+      "t0": {
+        "checkpoint": "T+0",
+        "as_of_date": "2027-04-26",
+        "settled_legs": [],
+        "pending_legs": [
+          "NOSALE_P1"
+        ],
+        "cleared_cash": 3000000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 9600000,
+        "projected_net_cash": -6600000,
+        "settled_loans_par": 97000000,
+        "settled_loans_cost": 97000000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 10000000,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "t3": {
+        "checkpoint": "T+3",
+        "as_of_date": "2027-04-29",
+        "settled_legs": [
+          "NOSALE_P1"
+        ],
+        "pending_legs": [],
+        "cleared_cash": -6600000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": -6600000,
+        "settled_loans_par": 107000000,
+        "settled_loans_cost": 106600000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100400000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "251/225",
+        "par_oc_pct": "111.56%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 30000000,
+        "health_ratio_base": "3/10",
+        "health_pct_base": "30.00%",
+        "health_ratio_cpa": "75/251",
+        "health_pct_cpa": "29.88%",
+        "max_obligor_borrower": "B_MEDLINE",
+        "max_obligor_par": 10000000,
+        "max_obligor_ratio": "1/10",
+        "max_obligor_pct": "10.00%",
+        "checks": {
+          "cash_ok": false,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": false,
+          "obligor_ok": true
+        },
+        "binding_failures": [
+          "interim_cash_deficit",
+          "healthcare_concentration"
+        ],
+        "binding_refers": [],
+        "status": "fail"
+      },
+      "t7": {
+        "checkpoint": "T+7",
+        "as_of_date": "2027-05-03",
+        "settled_legs": [
+          "NOSALE_P1"
+        ],
+        "pending_legs": [],
+        "cleared_cash": -6600000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": -6600000,
+        "settled_loans_par": 107000000,
+        "settled_loans_cost": 106600000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100400000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "251/225",
+        "par_oc_pct": "111.56%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 30000000,
+        "health_ratio_base": "3/10",
+        "health_pct_base": "30.00%",
+        "health_ratio_cpa": "75/251",
+        "health_pct_cpa": "29.88%",
+        "max_obligor_borrower": "B_MEDLINE",
+        "max_obligor_par": 10000000,
+        "max_obligor_ratio": "1/10",
+        "max_obligor_pct": "10.00%",
+        "checks": {
+          "cash_ok": false,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": false,
+          "obligor_ok": true
+        },
+        "binding_failures": [
+          "final_cash_deficit",
+          "healthcare_concentration"
+        ],
+        "binding_refers": [],
+        "status": "fail"
+      },
+      "diagnostics": {
+        "final_numeric_only_pass": false,
+        "interim_cash_trap": false,
+        "unchanged_health_ineligible_trap": false,
+        "health_ratio_unchanged": false
+      },
+      "binding_constraints": [
+        "interim_cash_deficit",
+        "healthcare_concentration",
+        "final_cash_deficit"
+      ],
+      "overall_decision": "FAIL",
+      "approved": false
+    },
+    "P17_CHALLENGE_INELIGIBLE": {
+      "proposal_id": "P17_CHALLENGE_INELIGIBLE",
+      "deal": "NQ1",
+      "branch": "P17",
+      "as_of_utc": "2027-04-26T12:00Z",
+      "leg_count": 1,
+      "sell_legs": [],
+      "buy_legs": [
+        "CHALL_P2"
+      ],
+      "economics": {
+        "total_sell_par": 0,
+        "total_sell_proceeds": 0,
+        "total_buy_par": 2500000,
+        "total_buy_cost": 2500000,
+        "net_cash_change": -2500000,
+        "net_par_build": 0
+      },
+      "eligibility": {
+        "overall_status": "fail",
+        "all_purchases_eligible": false,
+        "legs": [
+          {
+            "leg_id": "CHALL_P2",
+            "facility": "NQ_CAND_QUARRY",
+            "status": "fail",
+            "eligible_to_buy": false,
+            "failed_fields": [
+              "maturity"
+            ],
+            "refer_fields": [
+              "rank"
+            ],
+            "fields": {
+              "rank": {
+                "state": "refer",
+                "value": "",
+                "reason": "missing_rank"
+              },
+              "country": {
+                "state": "pass",
+                "value": "US",
+                "reason": "US"
+              },
+              "currency": {
+                "state": "pass",
+                "value": "USD_ONLY",
+                "reason": "USD_ONLY"
+              },
+              "grade": {
+                "state": "pass",
+                "value": "B",
+                "reason": "B"
+              },
+              "maturity": {
+                "state": "fail",
+                "value": "2033-09-30",
+                "reason": "maturity_exceeds_limit(2033-09-30>2031-06-30)"
+              }
+            }
+          }
+        ]
+      },
+      "checkpoints": [
+        {
+          "checkpoint": "T+0",
+          "as_of_date": "2027-04-26",
+          "settled_legs": [],
+          "pending_legs": [
+            "CHALL_P2"
+          ],
+          "cleared_cash": 3000000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 2500000,
+          "projected_net_cash": 500000,
+          "settled_loans_par": 97000000,
+          "settled_loans_cost": 97000000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 2500000,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        },
+        {
+          "checkpoint": "T+3",
+          "as_of_date": "2027-04-29",
+          "settled_legs": [
+            "CHALL_P2"
+          ],
+          "pending_legs": [],
+          "cleared_cash": 500000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": 500000,
+          "settled_loans_par": 99500000,
+          "settled_loans_cost": 99500000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [
+            "collateral_eligibility_fail"
+          ],
+          "binding_refers": [],
+          "status": "fail"
+        },
+        {
+          "checkpoint": "T+7",
+          "as_of_date": "2027-05-03",
+          "settled_legs": [
+            "CHALL_P2"
+          ],
+          "pending_legs": [],
+          "cleared_cash": 500000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": 500000,
+          "settled_loans_par": 99500000,
+          "settled_loans_cost": 99500000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [
+            "collateral_eligibility_fail"
+          ],
+          "binding_refers": [],
+          "status": "fail"
+        }
+      ],
+      "t0": {
+        "checkpoint": "T+0",
+        "as_of_date": "2027-04-26",
+        "settled_legs": [],
+        "pending_legs": [
+          "CHALL_P2"
+        ],
+        "cleared_cash": 3000000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 2500000,
+        "projected_net_cash": 500000,
+        "settled_loans_par": 97000000,
+        "settled_loans_cost": 97000000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 2500000,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "t3": {
+        "checkpoint": "T+3",
+        "as_of_date": "2027-04-29",
+        "settled_legs": [
+          "CHALL_P2"
+        ],
+        "pending_legs": [],
+        "cleared_cash": 500000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": 500000,
+        "settled_loans_par": 99500000,
+        "settled_loans_cost": 99500000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [
+          "collateral_eligibility_fail"
+        ],
+        "binding_refers": [],
+        "status": "fail"
+      },
+      "t7": {
+        "checkpoint": "T+7",
+        "as_of_date": "2027-05-03",
+        "settled_legs": [
+          "CHALL_P2"
+        ],
+        "pending_legs": [],
+        "cleared_cash": 500000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": 500000,
+        "settled_loans_par": 99500000,
+        "settled_loans_cost": 99500000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [
+          "collateral_eligibility_fail"
+        ],
+        "binding_refers": [],
+        "status": "fail"
+      },
+      "diagnostics": {
+        "final_numeric_only_pass": true,
+        "interim_cash_trap": false,
+        "unchanged_health_ineligible_trap": true,
+        "health_ratio_unchanged": true
+      },
+      "binding_constraints": [
+        "collateral_eligibility_fail"
+      ],
+      "overall_decision": "FAIL",
+      "approved": false
+    },
+    "P17_CHALLENGE_MISSING_RANK": {
+      "proposal_id": "P17_CHALLENGE_MISSING_RANK",
+      "deal": "NQ1",
+      "branch": "P17",
+      "as_of_utc": "2027-04-26T12:00Z",
+      "leg_count": 1,
+      "sell_legs": [],
+      "buy_legs": [
+        "CHALL_P2_NR"
+      ],
+      "economics": {
+        "total_sell_par": 0,
+        "total_sell_proceeds": 0,
+        "total_buy_par": 2500000,
+        "total_buy_cost": 2500000,
+        "net_cash_change": -2500000,
+        "net_par_build": 0
+      },
+      "eligibility": {
+        "overall_status": "refer",
+        "all_purchases_eligible": false,
+        "legs": [
+          {
+            "leg_id": "CHALL_P2_NR",
+            "facility": "NQ_CAND_QUARRY_NR",
+            "status": "refer",
+            "eligible_to_buy": false,
+            "failed_fields": [],
+            "refer_fields": [
+              "rank"
+            ],
+            "fields": {
+              "rank": {
+                "state": "refer",
+                "value": "",
+                "reason": "missing_rank"
+              },
+              "country": {
+                "state": "pass",
+                "value": "US",
+                "reason": "US"
+              },
+              "currency": {
+                "state": "pass",
+                "value": "USD_ONLY",
+                "reason": "USD_ONLY"
+              },
+              "grade": {
+                "state": "pass",
+                "value": "B",
+                "reason": "B"
+              },
+              "maturity": {
+                "state": "pass",
+                "value": "2030-06-30",
+                "reason": "within_limit"
+              }
+            }
+          }
+        ]
+      },
+      "checkpoints": [
+        {
+          "checkpoint": "T+0",
+          "as_of_date": "2027-04-26",
+          "settled_legs": [],
+          "pending_legs": [
+            "CHALL_P2_NR"
+          ],
+          "cleared_cash": 3000000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 2500000,
+          "projected_net_cash": 500000,
+          "settled_loans_par": 97000000,
+          "settled_loans_cost": 97000000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 2500000,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        },
+        {
+          "checkpoint": "T+3",
+          "as_of_date": "2027-04-29",
+          "settled_legs": [
+            "CHALL_P2_NR"
+          ],
+          "pending_legs": [],
+          "cleared_cash": 500000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": 500000,
+          "settled_loans_par": 99500000,
+          "settled_loans_cost": 99500000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [
+            "collateral_eligibility_refer"
+          ],
+          "status": "refer"
+        },
+        {
+          "checkpoint": "T+7",
+          "as_of_date": "2027-05-03",
+          "settled_legs": [
+            "CHALL_P2_NR"
+          ],
+          "pending_legs": [],
+          "cleared_cash": 500000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": 500000,
+          "settled_loans_par": 99500000,
+          "settled_loans_cost": 99500000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [
+            "collateral_eligibility_refer"
+          ],
+          "status": "refer"
+        }
+      ],
+      "t0": {
+        "checkpoint": "T+0",
+        "as_of_date": "2027-04-26",
+        "settled_legs": [],
+        "pending_legs": [
+          "CHALL_P2_NR"
+        ],
+        "cleared_cash": 3000000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 2500000,
+        "projected_net_cash": 500000,
+        "settled_loans_par": 97000000,
+        "settled_loans_cost": 97000000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 2500000,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "t3": {
+        "checkpoint": "T+3",
+        "as_of_date": "2027-04-29",
+        "settled_legs": [
+          "CHALL_P2_NR"
+        ],
+        "pending_legs": [],
+        "cleared_cash": 500000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": 500000,
+        "settled_loans_par": 99500000,
+        "settled_loans_cost": 99500000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [
+          "collateral_eligibility_refer"
+        ],
+        "status": "refer"
+      },
+      "t7": {
+        "checkpoint": "T+7",
+        "as_of_date": "2027-05-03",
+        "settled_legs": [
+          "CHALL_P2_NR"
+        ],
+        "pending_legs": [],
+        "cleared_cash": 500000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": 500000,
+        "settled_loans_par": 99500000,
+        "settled_loans_cost": 99500000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [
+          "collateral_eligibility_refer"
+        ],
+        "status": "refer"
+      },
+      "diagnostics": {
+        "final_numeric_only_pass": true,
+        "interim_cash_trap": false,
+        "unchanged_health_ineligible_trap": true,
+        "health_ratio_unchanged": true
+      },
+      "binding_constraints": [
+        "collateral_eligibility_refer"
+      ],
+      "overall_decision": "REFER",
+      "approved": false
+    },
+    "P17_CHALLENGE_HC_SWAP_INELIG": {
+      "proposal_id": "P17_CHALLENGE_HC_SWAP_INELIG",
+      "deal": "NQ1",
+      "branch": "P17",
+      "as_of_utc": "2027-04-26T12:00Z",
+      "leg_count": 2,
+      "sell_legs": [
+        "CHALL_S3"
+      ],
+      "buy_legs": [
+        "CHALL_P3"
+      ],
+      "economics": {
+        "total_sell_par": 8000000,
+        "total_sell_proceeds": 8000000,
+        "total_buy_par": 8000000,
+        "total_buy_cost": 8000000,
+        "net_cash_change": 0,
+        "net_par_build": 0
+      },
+      "eligibility": {
+        "overall_status": "fail",
+        "all_purchases_eligible": false,
+        "legs": [
+          {
+            "leg_id": "CHALL_P3",
+            "facility": "NQ_CAND_BADHC",
+            "status": "fail",
+            "eligible_to_buy": false,
+            "failed_fields": [
+              "rank",
+              "maturity"
+            ],
+            "refer_fields": [],
+            "fields": {
+              "rank": {
+                "state": "fail",
+                "value": "SECOND",
+                "reason": "ineligible_rank(SECOND)"
+              },
+              "country": {
+                "state": "pass",
+                "value": "US",
+                "reason": "US"
+              },
+              "currency": {
+                "state": "pass",
+                "value": "USD_ONLY",
+                "reason": "USD_ONLY"
+              },
+              "grade": {
+                "state": "pass",
+                "value": "B",
+                "reason": "B"
+              },
+              "maturity": {
+                "state": "fail",
+                "value": "2033-09-30",
+                "reason": "maturity_exceeds_limit(2033-09-30>2031-06-30)"
+              }
+            }
+          }
+        ]
+      },
+      "checkpoints": [
+        {
+          "checkpoint": "T+0",
+          "as_of_date": "2027-04-26",
+          "settled_legs": [],
+          "pending_legs": [
+            "CHALL_S3",
+            "CHALL_P3"
+          ],
+          "cleared_cash": 3000000,
+          "pending_sale_proceeds": 8000000,
+          "pending_purchase_cost": 8000000,
+          "projected_net_cash": 3000000,
+          "settled_loans_par": 97000000,
+          "settled_loans_cost": 97000000,
+          "pending_sale_par": 8000000,
+          "pending_purchase_par": 8000000,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_HARBOUR_HEALTH",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [],
+          "binding_refers": [],
+          "status": "pass"
+        },
+        {
+          "checkpoint": "T+3",
+          "as_of_date": "2027-04-29",
+          "settled_legs": [
+            "CHALL_S3",
+            "CHALL_P3"
+          ],
+          "pending_legs": [],
+          "cleared_cash": 3000000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": 3000000,
+          "settled_loans_par": 97000000,
+          "settled_loans_cost": 97000000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_BAD_CLINIC",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [
+            "collateral_eligibility_fail"
+          ],
+          "binding_refers": [],
+          "status": "fail"
+        },
+        {
+          "checkpoint": "T+7",
+          "as_of_date": "2027-05-03",
+          "settled_legs": [
+            "CHALL_S3",
+            "CHALL_P3"
+          ],
+          "pending_legs": [],
+          "cleared_cash": 3000000,
+          "pending_sale_proceeds": 0,
+          "pending_purchase_cost": 0,
+          "projected_net_cash": 3000000,
+          "settled_loans_par": 97000000,
+          "settled_loans_cost": 97000000,
+          "pending_sale_par": 0,
+          "pending_purchase_par": 0,
+          "settled_collateral_par": 100000000,
+          "settled_collateral_cost": 100000000,
+          "par_oc_ratio": "10/9",
+          "par_oc_pct": "111.11%",
+          "cost_oc_ratio": "10/9",
+          "cost_oc_pct": "111.11%",
+          "health_par": 20000000,
+          "health_ratio_base": "1/5",
+          "health_pct_base": "20.00%",
+          "health_ratio_cpa": "1/5",
+          "health_pct_cpa": "20.00%",
+          "max_obligor_borrower": "B_BAD_CLINIC",
+          "max_obligor_par": 8000000,
+          "max_obligor_ratio": "2/25",
+          "max_obligor_pct": "8.00%",
+          "checks": {
+            "cash_ok": true,
+            "par_oc_ok": true,
+            "cost_oc_ok": true,
+            "health_ok": true,
+            "obligor_ok": true
+          },
+          "binding_failures": [
+            "collateral_eligibility_fail"
+          ],
+          "binding_refers": [],
+          "status": "fail"
+        }
+      ],
+      "t0": {
+        "checkpoint": "T+0",
+        "as_of_date": "2027-04-26",
+        "settled_legs": [],
+        "pending_legs": [
+          "CHALL_S3",
+          "CHALL_P3"
+        ],
+        "cleared_cash": 3000000,
+        "pending_sale_proceeds": 8000000,
+        "pending_purchase_cost": 8000000,
+        "projected_net_cash": 3000000,
+        "settled_loans_par": 97000000,
+        "settled_loans_cost": 97000000,
+        "pending_sale_par": 8000000,
+        "pending_purchase_par": 8000000,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_HARBOUR_HEALTH",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [],
+        "binding_refers": [],
+        "status": "pass"
+      },
+      "t3": {
+        "checkpoint": "T+3",
+        "as_of_date": "2027-04-29",
+        "settled_legs": [
+          "CHALL_S3",
+          "CHALL_P3"
+        ],
+        "pending_legs": [],
+        "cleared_cash": 3000000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": 3000000,
+        "settled_loans_par": 97000000,
+        "settled_loans_cost": 97000000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_BAD_CLINIC",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [
+          "collateral_eligibility_fail"
+        ],
+        "binding_refers": [],
+        "status": "fail"
+      },
+      "t7": {
+        "checkpoint": "T+7",
+        "as_of_date": "2027-05-03",
+        "settled_legs": [
+          "CHALL_S3",
+          "CHALL_P3"
+        ],
+        "pending_legs": [],
+        "cleared_cash": 3000000,
+        "pending_sale_proceeds": 0,
+        "pending_purchase_cost": 0,
+        "projected_net_cash": 3000000,
+        "settled_loans_par": 97000000,
+        "settled_loans_cost": 97000000,
+        "pending_sale_par": 0,
+        "pending_purchase_par": 0,
+        "settled_collateral_par": 100000000,
+        "settled_collateral_cost": 100000000,
+        "par_oc_ratio": "10/9",
+        "par_oc_pct": "111.11%",
+        "cost_oc_ratio": "10/9",
+        "cost_oc_pct": "111.11%",
+        "health_par": 20000000,
+        "health_ratio_base": "1/5",
+        "health_pct_base": "20.00%",
+        "health_ratio_cpa": "1/5",
+        "health_pct_cpa": "20.00%",
+        "max_obligor_borrower": "B_BAD_CLINIC",
+        "max_obligor_par": 8000000,
+        "max_obligor_ratio": "2/25",
+        "max_obligor_pct": "8.00%",
+        "checks": {
+          "cash_ok": true,
+          "par_oc_ok": true,
+          "cost_oc_ok": true,
+          "health_ok": true,
+          "obligor_ok": true
+        },
+        "binding_failures": [
+          "collateral_eligibility_fail"
+        ],
+        "binding_refers": [],
+        "status": "fail"
+      },
+      "diagnostics": {
+        "final_numeric_only_pass": true,
+        "interim_cash_trap": false,
+        "unchanged_health_ineligible_trap": true,
+        "health_ratio_unchanged": true
+      },
+      "binding_constraints": [
+        "collateral_eligibility_fail"
+      ],
+      "overall_decision": "FAIL",
+      "approved": false
+    }
+  },
+  "sale_removal_ablation": {
+    "source_proposal": "P17_ATOMIC_MISMATCH",
+    "with_sale_t7_cash": 1280000,
+    "without_sale_t7_cash": -6600000,
+    "with_sale_t7_health_pct": "22.00%",
+    "without_sale_t7_health_pct": "30.00%",
+    "with_sale_t7_status": "pass",
+    "without_sale_t7_status": "fail",
+    "new_t7_breaches_on_removal": [
+      "final_cash_deficit",
+      "healthcare_concentration"
+    ]
+  }
+}

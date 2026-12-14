@@ -1,0 +1,6 @@
+stage_id,amendment_id,settlement_date,compliance_epoch,status,selected_loans,purchase_cost_usd,closing_principal_cash_usd,closing_interest_cash_usd,post_oc_ratio,post_ic_ratio,post_wal_yrs,healthcare_pct,larch_capital_status,larch_recognized_rwa_usd,reopened_from_hash_preserved
+CYCLE_1,,,,,,,,,,,,,,,
+CYCLE_2A_PRE_SHOCK,,,,,,,,,,,,,,,
+CYCLE_2B_REOPEN_FRESH_FEASIBLE,,,,,,,,,,,,,,,
+CYCLE_2C_REOPEN_NO_FEASIBLE_SET,,,,,,,,,,,,,,,
+SCENARIO_UNKNOWN_CLAUSE_GUARD,,,,,,,,,,,,,,,

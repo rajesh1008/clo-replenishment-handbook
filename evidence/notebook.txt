@@ -1,0 +1,12 @@
+15 {}
+42 {}
+46 {'NQ': {'principal': 400000000, 'interest': 2000000, 'held_gross': 0, 'gross': 402000000}}
+no_cent {'principal': 1, 'interest': 0} True {'principal': 999999999, 'interest': 5000000, 'recovery': 0, 'unresolved': 0}
+timely {'principal': 0, 'interest': 0} False {'principal': 1000000000, 'interest': 5000000, 'recovery': 0, 'unresolved': 0}
+late {'principal': 0, 'interest': 0} True {'principal': 999999999, 'interest': 5000000, 'recovery': 1, 'unresolved': 0}
+D41 800000000 {'principal': 400000000, 'interest': 2000000, 'held_gross': 0, 'gross': 402000000}
+Missing 800000000 {'principal': 400000000, 'interest': 2000000, 'held_gross': 402000000, 'gross': 804000000}
+Matched 1200000000 {'principal': 800000000, 'interest': 4000000, 'held_gross': 0, 'gross': 804000000}
+Conflict 1600000000 {'principal': 400000000, 'interest': 2000000, 'held_gross': 402000000, 'gross': 804000000}
+{'East': {'principal': 120000000, 'interest': 600000, 'held_gross': 0, 'gross': 120600000}, 'West': {'principal': 80000000, 'interest': 400000, 'held_gross': 0, 'gross': 80400000}} ['E-3'] {'East': {'principal': 150000000, 'interest': 750000, 'held_gross': 0, 'gross': 150750000}, 'West': {'principal': 80000000, 'interest': 400000, 'held_gross': 0, 'gross': 80400000}}
+Plain Python notebook cells completed.

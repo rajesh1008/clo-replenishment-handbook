@@ -1,0 +1,29 @@
+DOC_ID: HR1-A3
+INSTRUMENT_ID: HR1-IND-2026
+DEAL_ID: HR1
+DEAL_NAME: Harbour Reach CLO 1 Ltd.
+AMENDMENT_ID: A3
+AMENDMENT_CHAIN: HR1-BASE-2026 -> HR1-A2 -> HR1-A3
+EFFECTIVE_DATE: 2027-05-01T00:00:00Z
+KNOWN_AT: 2027-05-01T00:00:00Z
+SUPERSEDED_BY: NONE
+DOC_ROLE: operative_amendment
+MANAGER: Harbour Reach Credit Partners
+TRUSTEE: Meridian Trust Company
+---
+HARBOUR REACH CLO 1 LTD.
+THIRD SUPPLEMENTAL INDENTURE (AMENDMENT A3)
+Executed: 1 May 2027 | Effective: 1 May 2027 (00:00:00 UTC)
+Deal Perimeter: Applies exclusively to Harbour Reach CLO 1 Ltd. (HR1-IND-2026). Does not govern North Quay 1 CLO Ltd.
+
+SECTION 12.2. REINVESTMENT CRITERIA AND CONCENTRATION EXCEPTIONS
+
+§12.2(a) Cov-Lite Obligation Concentration Cap.
+The Collateral Manager (Harbour Reach Credit Partners) shall not commit Harbour Reach CLO 1 to acquire any Collateral Obligation if, after giving effect to such purchase, the Aggregate Principal Balance of Cov-Lite Obligations exceeds 35.00% (3500 bps) of the Collateral Principal Amount (CPA).
+Exception Proviso (§12.2(a) Proviso): If the Cov-Lite Obligation share already exceeds 35.00% (3500 bps), a replacement purchase is permitted if post-trade Cov-Lite share is maintained or improved (post_cov_lite_bp <= pre_cov_lite_bp).
+
+§12.2(b) Weighted Average Life (WAL) Maintain-or-Improve Exception.
+The Maximum Weighted Average Life Test for Harbour Reach CLO 1 requires portfolio WAL <= 4.00 years (inclusive), with maintain-or-improve permitted during the Reinvestment Period.
+
+§12.2(c) Credit Risk Sale Proceeds Reinvestment Exception.
+Verified Credit Risk sale proceeds in Harbour Reach CLO 1 may be reinvested provided post-trade Class A/B OC remains at or above a 105.00% (10500 bps) floor.

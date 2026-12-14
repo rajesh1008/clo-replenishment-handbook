@@ -1,0 +1,27 @@
+{
+  "B": {
+    "deal": "SR7",
+    "role": "base",
+    "sha": "0f6fc3db58b71f49f30b7f7f3b7f45782889e3dd8dd0e67819932d637cfee002"
+  },
+  "S": {
+    "deal": "SR7",
+    "role": "change",
+    "sha": "5ef1ed03723ea47b69d919de8150b5f30c49b526061cff2e5530d7d9aeaa1f02"
+  },
+  "F": {
+    "deal": "SR8",
+    "role": "base",
+    "sha": "c3af03eb8c03a017e92c50dc0b1d5cc277b3a98da315ecacb18163f44b5bd5fc"
+  },
+  "R": {
+    "deal": "SR7",
+    "role": "report",
+    "sha": "fc17db609ad8cbf1132a30656ee7416d9fef906f4a937aa952f7c2776b450244"
+  },
+  "N": {
+    "deal": "SR7",
+    "role": "note",
+    "sha": "003ac02a00af3265c36c4c431c7e6cd40566e688d3cfd694d29e1ca5828de9bc"
+  }
+}
